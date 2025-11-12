@@ -18,7 +18,6 @@ public class Main {
             Storage s = new Storage(scanResult.getClassesWithAnnotation(Controller.class).getStandardClasses());
 
             var c=s.makeObject("be.kdg.java.controller.Test");
-            var c2=s.makeObject("be.kdg.java.controller.Test");
             System.out.println(c);
         }
 
