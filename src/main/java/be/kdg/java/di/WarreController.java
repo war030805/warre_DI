@@ -1,4 +1,4 @@
-package be.kdg.java.controller;
+package be.kdg.java.di;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
