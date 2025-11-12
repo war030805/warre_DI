@@ -1,13 +1,9 @@
 package be.kdg.java.controller;
 
-import be.kdg.java.di.WarreController;
+import be.kdg.java.di.annotations.Controller;
 
-@WarreController
+@Controller
 public class Test {
-    public void handleFormSubmit() {
-
-    }
-
-    public Test(String s) {
+    public Test(Test2 test2) {
     }
 }
