@@ -1,26 +1,22 @@
 package be.kdg.java.di.dependecy;
 
-import be.kdg.java.di.exceptions.AutoWarredException;
+import be.kdg.java.di.interception.InterceptionManager;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.TypeSignature;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.jgrapht.graph.DefaultEdge;
 import org.jgrapht.graph.SimpleDirectedGraph;
 
 import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
 import java.util.List;
 
-public class LionComponentDependencyRelations implements ComponentMaker {
+public record LionComponentDependencyRelations(MethodInfo methodInfo, List<ComponentMaker> dependencies,
+                                               ComponentMaker configuration) implements ComponentMaker {
 
-    private final MethodInfo methodInfo;
-    private final List<ComponentMaker> dependencies;
-    private final ComponentMaker configuration;
 
-    public LionComponentDependencyRelations(MethodInfo methodInfo, List<ComponentMaker> dependencies, ComponentMaker configuration) {
-        this.methodInfo = methodInfo;
-        this.dependencies = dependencies;
-        this.configuration = configuration;
-    }
-
+    private static Logger logger = LogManager.getLogger(LionComponentDependencyRelations.class);
     @Override
     public void addDependenciesToGraph(SimpleDirectedGraph<String, DefaultEdge> dependencyGraph) {
         dependencies.forEach(dependency -> {
@@ -37,7 +33,13 @@ public class LionComponentDependencyRelations implements ComponentMaker {
             args[i] = dependencies.get(i).makeObject();
         }
 
-        return methodInfo.loadClassAndGetMethod().invoke(configuration.makeObject(), args);
+        var classes = dependencies.stream()
+                .map(ComponentMaker::loadClass)
+                .toArray(Class[]::new);
+
+        logger.debug("made component {} with dependencies {}", configuration.getName(), Arrays.toString(args));
+        var o= methodInfo.loadClassAndGetMethod().invoke(configuration.makeObject(), args);
+        return InterceptionManager.addIntercept(o, classes, args);
     }
 
     @Override

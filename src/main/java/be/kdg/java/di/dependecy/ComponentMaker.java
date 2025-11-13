@@ -13,4 +13,8 @@ public interface ComponentMaker {
     String getName();
 
     Class<?> loadClass();
+
+    default void addInterception() {
+
+    }
 }

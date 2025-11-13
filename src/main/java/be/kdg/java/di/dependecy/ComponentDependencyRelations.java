@@ -1,14 +1,20 @@
 package be.kdg.java.di.dependecy;
 
+import be.kdg.java.di.interception.InterceptionManager;
 import io.github.classgraph.ClassInfo;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.jgrapht.graph.DefaultEdge;
 import org.jgrapht.graph.SimpleDirectedGraph;
 
 import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
 import java.util.List;
 
 public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
                                            ClassInfo classInfo) implements ComponentMaker {
+
+    private static final Logger logger = LogManager.getLogger(ComponentDependencyRelations.class);
 
     @Override
     public void addDependenciesToGraph(SimpleDirectedGraph<String, DefaultEdge> dependencyGraph) {
@@ -35,8 +41,9 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
                 .map(ComponentMaker::loadClass)
                 .toArray(Class[]::new);
 
-
-        return c.getDeclaredConstructor(classes).newInstance(args);
+        logger.debug("made component {} with dependencies {}", classInfo.getName(), Arrays.toString(args));
+        var o= c.getDeclaredConstructor(classes).newInstance(args);
+        return InterceptionManager.addIntercept(o, classes, args);
     }
 
     @Override
