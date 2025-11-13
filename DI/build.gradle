@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'be.kdg.java'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation("org.jgrapht:jgrapht-core:1.5.2")
+
+    implementation("io.github.classgraph:classgraph:4.8.184")
+
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-api', version: '2.16.0'
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.17.1'
+
+    implementation 'org.javassist:javassist:3.29.2-GA'
+}
+
+test {
+    useJUnitPlatform()
+}
