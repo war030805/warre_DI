@@ -6,5 +6,8 @@ import be.kdg.java.di.annotations.Lion;
 @Configuration
 public class Config {
 
-
+    @Lion
+    public Test3 makeTest3(Test4 test4) {
+        return new Test3(test4);
+    }
 }

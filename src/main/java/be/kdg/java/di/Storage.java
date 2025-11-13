@@ -13,9 +13,6 @@ import be.kdg.java.di.exceptions.UnambiguousInjectionException;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.MethodInfo;
-import org.jgrapht.alg.cycle.CycleDetector;
-import org.jgrapht.graph.DefaultEdge;
-import org.jgrapht.graph.SimpleDirectedGraph;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
@@ -32,7 +29,6 @@ public class Storage {
     public Storage(ClassInfoList classInfoList) {
         addAll(classInfoList);
         makeAllDependencies();
-        checkForCycle();
     }
 
     private void addAll(ClassInfoList classInfoList) {
@@ -41,35 +37,33 @@ public class Storage {
     }
 
     private void makeAllDependencies() {
-        components.keySet().forEach(this::makeOrGetDependencies);
-        try {
+        components.keySet().forEach(className -> {
+            try {
+                makeOrGetDependencies(className);
+            } catch (StackOverflowError e) {
+                throw new CycleException("er is een cycle voor "+ className, e);
+            }
+        });
 
-        }catch (CycleException e) {
-//            throw new CycleException("er is een cycle", e);
-        }
     }
 
 
     private ComponentMaker makeOrGetDependencies(String className) {
-        try {
-            if (dependencyRelations.containsKey(className)) {
-                return dependencyRelations.get(className);
-            }
-
-            var classInfo = components.get(className);
-
-            //het kan zijn dat het dan een lion is
-            if (classInfo == null) {
-                return makeLionComponent(className);
-            }
-            var dependencies = getConstructorDependencies(classInfo);
-
-            var componentDependencyRelations = new ComponentDependencyRelations(dependencies, classInfo);
-            dependencyRelations.put(className, componentDependencyRelations);
-            return componentDependencyRelations;
-        } catch (StackOverflowError e) {
-            throw new CycleException("er is een cycle voor "+ className, e);
+        if (dependencyRelations.containsKey(className)) {
+            return dependencyRelations.get(className);
         }
+
+        var classInfo = components.get(className);
+
+        //het kan zijn dat het dan een lion is
+        if (classInfo == null) {
+            return makeLionComponent(className);
+        }
+        var dependencies = getConstructorDependencies(classInfo);
+
+        var componentDependencyRelations = new ComponentDependencyRelations(dependencies, classInfo);
+        dependencyRelations.put(className, componentDependencyRelations);
+        return componentDependencyRelations;
     }
 
 
@@ -121,21 +115,6 @@ public class Storage {
         return Arrays.stream(constructor.getParameterInfo())
                 .map(p -> makeOrGetDependencies(p.getTypeSignatureOrTypeDescriptor().toString()))
                 .toList();
-    }
-
-    public void checkForCycle() {
-        var dependencyGraph = new SimpleDirectedGraph<String, DefaultEdge>(DefaultEdge.class);
-
-        dependencyRelations.keySet().forEach(dependencyGraph::addVertex);
-
-        for (ComponentMaker dependency : dependencyRelations.values()) {
-            dependency.addDependenciesToGraph(dependencyGraph);
-        }
-
-        var cycleDetector = new CycleDetector<>(dependencyGraph);
-        if (cycleDetector.detectCycles()) {
-            throw new CycleException("there is a cycle");
-        }
     }
 
     public Object makeObject(String className) {
