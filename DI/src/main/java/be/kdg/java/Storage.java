@@ -1,9 +1,9 @@
 package be.kdg.java;
 
-import be.kdg.java.di.annotations.Configuration;
-import be.kdg.java.di.dependecy.ComponentMaker;
-import be.kdg.java.di.dependecy.DependencyCreator;
-import be.kdg.java.di.exceptions.AutoWarredException;
+import be.kdg.java.annotations.Configuration;
+import be.kdg.java.dependecy.ComponentMaker;
+import be.kdg.java.dependecy.DependencyCreator;
+import be.kdg.java.exceptions.AutoWarredException;
 import io.github.classgraph.ClassInfoList;
 
 import java.lang.reflect.InvocationTargetException;

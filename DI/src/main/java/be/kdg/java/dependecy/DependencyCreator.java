@@ -1,14 +1,11 @@
 package be.kdg.java.dependecy;
 
-import be.kdg.java.di.ComponentStorage;
-import be.kdg.java.di.annotations.Autowired;
-import be.kdg.java.di.annotations.Lion;
-import be.kdg.java.di.dependecy.ComponentDependencyRelations;
-import be.kdg.java.di.dependecy.ComponentMaker;
-import be.kdg.java.di.dependecy.LionComponentDependencyRelations;
-import be.kdg.java.di.exceptions.CycleException;
-import be.kdg.java.di.exceptions.NotExistsException;
-import be.kdg.java.di.exceptions.UnambiguousInjectionException;
+import be.kdg.java.ComponentStorage;
+import be.kdg.java.annotations.Autowired;
+import be.kdg.java.annotations.Lion;
+import be.kdg.java.exceptions.CycleException;
+import be.kdg.java.exceptions.NotExistsException;
+import be.kdg.java.exceptions.UnambiguousInjectionException;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.MethodInfoList;

@@ -1,10 +1,11 @@
 package be.kdg.java.interception;
 
-import be.kdg.java.di.exceptions.AutoWarredException;
+
+import be.kdg.java.exceptions.AutoWarredException;
 
 import java.lang.reflect.InvocationTargetException;
 
-import static be.kdg.java.di.interception.CacheableManager.addCaching;
+import static be.kdg.java.interception.CacheableManager.addCaching;
 
 public abstract class InterceptionManager {
     public static Object addIntercept(Object intercept, Class<?>[] paramTypes, Object[] args) {

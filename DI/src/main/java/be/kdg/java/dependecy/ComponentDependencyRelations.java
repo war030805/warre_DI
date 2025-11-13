@@ -1,6 +1,6 @@
 package be.kdg.java.dependecy;
 
-import be.kdg.java.di.interception.InterceptionManager;
+import be.kdg.java.interception.InterceptionManager;
 import io.github.classgraph.ClassInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
