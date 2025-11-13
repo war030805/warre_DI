@@ -38,7 +38,8 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
                 .toArray(Class[]::new);
 
         logger.debug("made component {} with dependencies {}", configuration.getName(), Arrays.toString(args));
-        var o= methodInfo.loadClassAndGetMethod().invoke(configuration.makeObject(), args);
+        var confO=configuration.makeObject();
+        var o= methodInfo.loadClassAndGetMethod().invoke(confO, args);
         return InterceptionManager.addIntercept(o, classes, args);
     }
 

@@ -23,7 +23,6 @@ public class Main {
             c.number(3);
             c.number(4);
             c.number(4);
-            System.out.println(c);
         }
 
 

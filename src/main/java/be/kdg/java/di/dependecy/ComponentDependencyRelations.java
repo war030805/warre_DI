@@ -33,13 +33,15 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
         }
         var c = classInfo.loadClass();
 
-        if (dependencies.isEmpty()) {
-            return c.getDeclaredConstructor().newInstance(args);
-        }
-
         var classes = dependencies.stream()
                 .map(ComponentMaker::loadClass)
                 .toArray(Class[]::new);
+
+        if (dependencies.isEmpty()) {
+            var o= c.getDeclaredConstructor().newInstance(args);
+            return InterceptionManager.addIntercept(o, classes, args);
+        }
+
 
         logger.debug("made component {} with dependencies {}", classInfo.getName(), Arrays.toString(args));
         var o= c.getDeclaredConstructor(classes).newInstance(args);
