@@ -1,7 +1,7 @@
 package be.kdg.java;
 
 import be.kdg.java.di.Storage;
-import be.kdg.java.di.annotations.Controller;
+import be.kdg.java.di.annotations.Component;
 import io.github.classgraph.ClassGraph;
 
 
@@ -15,7 +15,7 @@ public class Main {
                 .enableMethodInfo()
                 .acceptPackages("be.kdg.java")
                 .scan()) {
-            Storage s = new Storage(scanResult.getClassesWithAnnotation(Controller.class).getStandardClasses());
+            Storage s = new Storage(scanResult.getClassesWithAnnotation(Component.class).getStandardClasses());
 
             var c=s.makeObject("be.kdg.java.controller.Test");
             System.out.println(c);

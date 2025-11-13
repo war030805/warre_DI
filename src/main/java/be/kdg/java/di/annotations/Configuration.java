@@ -1,5 +1,5 @@
 package be.kdg.java.di.annotations;
 
-@Controller
+@Component
 public @interface Configuration {
 }

@@ -42,6 +42,11 @@ public class Storage {
 
     private void makeAllDependencies() {
         components.keySet().forEach(this::makeOrGetDependencies);
+        try {
+
+        }catch (CycleException e) {
+//            throw new CycleException("er is een cycle", e);
+        }
     }
 
 
@@ -62,8 +67,8 @@ public class Storage {
             var componentDependencyRelations = new ComponentDependencyRelations(dependencies, classInfo);
             dependencyRelations.put(className, componentDependencyRelations);
             return componentDependencyRelations;
-        } catch (NullPointerException e) {
-            throw new NotExistsException(e, className);
+        } catch (StackOverflowError e) {
+            throw new CycleException("er is een cycle voor "+ className, e);
         }
     }
 
