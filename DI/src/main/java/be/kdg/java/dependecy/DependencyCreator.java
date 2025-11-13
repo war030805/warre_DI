@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 public class DependencyCreator {
-    private static Logger logger = LogManager.getLogger(DependencyCreator.class);
+    private static final Logger logger = LogManager.getLogger(DependencyCreator.class);
     private final ComponentStorage components;
     private final ComponentStorage configurations;
 
@@ -34,7 +34,7 @@ public class DependencyCreator {
             try {
                 makeOrGetDependencies(className);
             } catch (StackOverflowError e) {
-                logger.error("Stack overflow while trying to make dependencies for {}", e);
+                logger.error("Stack overflow while trying to make dependencies for {}", e.getMessage());
                 throw new CycleException("er is een cycle voor "+ className, e);
             }
         });
