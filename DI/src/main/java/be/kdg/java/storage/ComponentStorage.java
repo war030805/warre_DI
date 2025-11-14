@@ -1,4 +1,4 @@
-package be.kdg.java;
+package be.kdg.java.storage;
 
 import io.github.classgraph.ClassInfo;
 

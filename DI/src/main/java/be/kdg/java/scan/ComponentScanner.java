@@ -1,7 +1,7 @@
 package be.kdg.java.scan;
 
-import be.kdg.java.ComponentStorage;
-import be.kdg.java.Storage;
+import be.kdg.java.storage.ComponentStorage;
+import be.kdg.java.storage.Storage;
 import be.kdg.java.annotations.AutoWarredApplication;
 import be.kdg.java.annotations.Component;
 import be.kdg.java.annotations.ComponentScan;
@@ -30,15 +30,15 @@ public class ComponentScanner {
             packagee=scanCom.value();
         }
 
-        try (var scanResult = new ClassGraph()
+        //niet closen
+        var scanResult = new ClassGraph()
                 .enableClassInfo()
                 .enableAnnotationInfo()
                 .enableFieldInfo()
                 .enableMethodInfo()
                 .acceptPackages(packagee)
-                .scan()) {
-            return new Storage(scanResult.getClassesWithAnnotation(Component.class).getStandardClasses());
-        }
+                .scan();
+        return new Storage(scanResult);
     }
 
     public static List<Storage> checkScanComponents(ComponentStorage components) {
@@ -50,7 +50,7 @@ public class ComponentScanner {
 
         componentsScanned.addAll(componentsToScan);
 
-        return componentsScanned.parallelStream()
+        return componentsScanned.stream()
                 .map(c -> scanComponents(c.loadClass()))
                 .toList();
     }

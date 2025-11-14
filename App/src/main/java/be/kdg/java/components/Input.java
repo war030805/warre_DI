@@ -1,0 +1,13 @@
+package be.kdg.java.components;
+
+import be.kdg.java.annotations.ConsoleInputMapping;
+import be.kdg.java.annotations.Controller;
+
+@Controller
+public class Input {
+
+    @ConsoleInputMapping("test")
+    public void test() {
+        System.out.println("test");
+    }
+}

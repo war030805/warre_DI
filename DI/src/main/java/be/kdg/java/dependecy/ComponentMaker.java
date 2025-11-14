@@ -8,13 +8,9 @@ import java.lang.reflect.InvocationTargetException;
 public interface ComponentMaker {
 
     void addDependenciesToGraph(SimpleDirectedGraph<String, DefaultEdge> dependencyGraph);
-    Object makeObject() throws InstantiationException, IllegalAccessException, NoSuchMethodException, InvocationTargetException;
+    Object makeObject();
 
     String getName();
 
     Class<?> loadClass();
-
-    default void addInterception() {
-
-    }
 }

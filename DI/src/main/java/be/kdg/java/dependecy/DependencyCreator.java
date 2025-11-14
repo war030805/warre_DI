@@ -1,11 +1,11 @@
 package be.kdg.java.dependecy;
 
-import be.kdg.java.ComponentStorage;
 import be.kdg.java.annotations.Autowired;
 import be.kdg.java.annotations.Lion;
 import be.kdg.java.exceptions.CycleException;
 import be.kdg.java.exceptions.NotExistsException;
 import be.kdg.java.exceptions.UnambiguousInjectionException;
+import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.MethodInfoList;
@@ -14,16 +14,15 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 public class DependencyCreator {
     private static final Logger logger = LogManager.getLogger(DependencyCreator.class);
     private final ComponentStorage components;
     private final ComponentStorage configurations;
 
-    private final Map<String, ComponentMaker> dependencyRelations;
+    private final DependencyStorage dependencyRelations;
 
-    public DependencyCreator(ComponentStorage components, ComponentStorage configurations, Map<String, ComponentMaker> dependencyRelations) {
+    public DependencyCreator(ComponentStorage components, ComponentStorage configurations, DependencyStorage dependencyRelations) {
         this.components = components;
         this.configurations = configurations;
         this.dependencyRelations = dependencyRelations;

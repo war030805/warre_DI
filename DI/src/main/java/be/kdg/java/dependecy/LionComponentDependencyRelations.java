@@ -1,5 +1,6 @@
 package be.kdg.java.dependecy;
 
+import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.TypeSignature;
@@ -26,7 +27,7 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
     }
 
     @Override
-    public Object makeObject() throws InstantiationException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
+    public Object makeObject() {
         Object[] args = new Object[dependencies.size()];
 
         for (int i = 0; i < args.length; i++) {
@@ -38,9 +39,15 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
                 .toArray(Class[]::new);
 
         logger.debug("made component {} with dependencies {}", configuration.getName(), Arrays.toString(args));
-        var confO=configuration.makeObject();
-        var o= methodInfo.loadClassAndGetMethod().invoke(confO, args);
-        return InterceptionManager.addIntercept(o, classes, args);
+        try {
+            var confO=configuration.makeObject();
+            var o= methodInfo.loadClassAndGetMethod().invoke(confO, args);
+            return InterceptionManager.addIntercept(o, classes, args);
+        }  catch (IllegalAccessException | InvocationTargetException e) {
+            throw new AutoWarredException(e);
+        }
+
+
     }
 
     @Override

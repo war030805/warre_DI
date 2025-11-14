@@ -1,5 +1,6 @@
 package be.kdg.java.dependecy;
 
+import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import io.github.classgraph.ClassInfo;
 import org.apache.logging.log4j.LogManager;
@@ -25,7 +26,7 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
     }
 
     @Override
-    public Object makeObject() throws InstantiationException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
+    public Object makeObject() {
         Object[] args = new Object[dependencies.size()];
 
         for (int i = 0; i < args.length; i++) {
@@ -38,14 +39,24 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
                 .toArray(Class[]::new);
 
         if (dependencies.isEmpty()) {
-            var o= c.getDeclaredConstructor().newInstance(args);
-            return InterceptionManager.addIntercept(o, classes, args);
+            try {
+                var o = c.getDeclaredConstructor().newInstance(args);
+                return InterceptionManager.addIntercept(o, classes, args);
+            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+                     NoSuchMethodException e) {
+                throw new AutoWarredException(e);
+            }
+
         }
 
 
         logger.debug("made component {} with dependencies {}", classInfo.getName(), Arrays.toString(args));
-        var o= c.getDeclaredConstructor(classes).newInstance(args);
-        return InterceptionManager.addIntercept(o, classes, args);
+        try {
+            var o = c.getDeclaredConstructor(classes).newInstance(args);
+            return InterceptionManager.addIntercept(o, classes, args);
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+            throw new AutoWarredException(e);
+        }
     }
 
     @Override
