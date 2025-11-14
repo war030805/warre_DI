@@ -1,10 +1,12 @@
 package be.kdg.java;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import be.kdg.java.annotations.AutoWarredApplication;
+import be.kdg.java.run.RunApp;
+
+@AutoWarredApplication
 public class Main {
 
     static void main() {
-
+        RunApp.run(Main.class);
     }
 }
