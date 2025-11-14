@@ -11,7 +11,7 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 
 public abstract class CacheableManager {
-    public final static CacheStorage CACHE_STORAGE = new CacheStorage();
+    private final static CacheStorage CACHE_STORAGE = new CacheStorage();
 
     protected static Object addCaching(Object intercept, Class<?>[] paramTypes, Object[] args)
             throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
