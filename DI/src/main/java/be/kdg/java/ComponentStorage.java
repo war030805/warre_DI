@@ -11,4 +11,8 @@ public class ComponentStorage extends HashMap<String, ClassInfo> {
             this.put(classInfo.getName(), classInfo);
         });
     }
+
+    public void addAll(ComponentStorage components) {
+        this.putAll(components);
+    }
 }
