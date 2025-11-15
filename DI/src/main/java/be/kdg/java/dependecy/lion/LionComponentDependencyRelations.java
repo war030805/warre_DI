@@ -1,7 +1,9 @@
-package be.kdg.java.dependecy;
+package be.kdg.java.dependecy.lion;
 
+import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
+import be.kdg.java.logger.AutoWarredLogger;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.TypeSignature;
 import org.jgrapht.graph.DefaultEdge;
@@ -10,20 +12,13 @@ import org.jgrapht.graph.SimpleDirectedGraph;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Logger;
 
 public record LionComponentDependencyRelations(MethodInfo methodInfo, List<ComponentMaker> dependencies,
                                                ComponentMaker configuration) implements ComponentMaker {
 
 
-    private static final Logger logger =Logger.getLogger(LionComponentDependencyRelations.class.getName());
-    @Override
-    public void addDependenciesToGraph(SimpleDirectedGraph<String, DefaultEdge> dependencyGraph) {
-        dependencies.forEach(dependency -> {
-            dependencyGraph.addEdge(getTypeSignature().toString(), dependency.getName());
-            dependency.addDependenciesToGraph(dependencyGraph);
-        });
-    }
+    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(LionComponentDependencyRelations.class);
+
 
     @Override
     public Object makeObject() {

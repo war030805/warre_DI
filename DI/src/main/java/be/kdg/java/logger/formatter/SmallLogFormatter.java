@@ -1,5 +1,7 @@
 package be.kdg.java.logger.formatter;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.text.MessageFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -11,6 +13,19 @@ public class SmallLogFormatter extends Formatter {
     public String format(LogRecord record) {
         LocalDateTime ldt = LocalDateTime.now();
         String message= MessageFormat.format(record.getMessage(), record.getParameters());
-        return String.format("%s [%s] melding: %s%n",ldt,record.getLevel(),message);
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(String.format("%s: %s [%s]: %s%n",ldt,record.getLevel(), record.getLoggerName(),message));
+
+        Throwable thrown = record.getThrown();
+        if (thrown != null) {
+            StringWriter sw = new StringWriter();
+            PrintWriter pw = new PrintWriter(sw);
+            thrown.printStackTrace(pw);
+            pw.flush();
+            sb.append(sw);
+        }
+
+        return sb.toString();
     }
 }

@@ -1,7 +1,9 @@
-package be.kdg.java.dependecy;
+package be.kdg.java.dependecy.component;
 
+import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
+import be.kdg.java.logger.AutoWarredLogger;
 import io.github.classgraph.ClassInfo;
 import org.jgrapht.graph.DefaultEdge;
 import org.jgrapht.graph.SimpleDirectedGraph;
@@ -9,20 +11,13 @@ import org.jgrapht.graph.SimpleDirectedGraph;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Logger;
 
 public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
                                            ClassInfo classInfo) implements ComponentMaker {
 
-    private static final Logger logger = Logger.getLogger(ComponentDependencyRelations.class.getName());
+    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(ComponentDependencyRelations.class);
 
-    @Override
-    public void addDependenciesToGraph(SimpleDirectedGraph<String, DefaultEdge> dependencyGraph) {
-        dependencies.forEach(dependency -> {
-            dependencyGraph.addEdge(classInfo.getName(), dependency.getName());
-            dependency.addDependenciesToGraph(dependencyGraph);
-        });
-    }
+
 
     @Override
     public Object makeObject() {
@@ -37,7 +32,7 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
                 .map(ComponentMaker::loadClass)
                 .toArray(Class[]::new);
 
-        logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(args)));
+        logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(classes)));
         if (dependencies.isEmpty()) {
             try {
                 var o = c.getDeclaredConstructor().newInstance(args);

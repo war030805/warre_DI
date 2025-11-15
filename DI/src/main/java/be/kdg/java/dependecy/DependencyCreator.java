@@ -2,9 +2,13 @@ package be.kdg.java.dependecy;
 
 import be.kdg.java.annotations.Autowired;
 import be.kdg.java.annotations.Lion;
+import be.kdg.java.dependecy.component.ComponentDependencyRelations;
+import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
+import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
 import be.kdg.java.exceptions.CycleException;
 import be.kdg.java.exceptions.NotExistsException;
 import be.kdg.java.exceptions.UnambiguousInjectionException;
+import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.MethodInfo;
@@ -13,30 +17,36 @@ import io.github.classgraph.ScanResult;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-public record DependencyCreator(
-        ComponentStorage components,
-        ComponentStorage configurations,
-        DependencyStorage dependencyRelations,
-        ScanResult results
-) {
-    private static final Logger logger = Logger.getLogger(DependencyCreator.class.getName());
+public class DependencyCreator {
+    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(DependencyCreator.class);
+    private final ComponentStorage components;
+    private final ComponentStorage configurations;
+    private final DependencyStorage dependencyRelations;
+    private final ScanResult results;
+
+
+
+    public DependencyCreator(ComponentStorage components, ComponentStorage configurations, DependencyStorage dependencyRelations, ScanResult results) {
+        this.components = components;
+        this.configurations = configurations;
+        this.dependencyRelations = dependencyRelations;
+        this.results = results;
+    }
 
     public void makeAllDependencies() {
         components.keySet().forEach(className -> {
             try {
-                makeOrGetDependencies(className);
+                makeOrGetComponent(className);
             } catch (StackOverflowError e) {
-                logger.log(Level.SEVERE, "Stack overflow", e);
+                logger.error("Stack overflow", e);
                 throw new CycleException("er is een cycle voor " + className, e);
             }
         });
 
     }
 
-    private ComponentMaker makeOrGetDependencies(String className) {
+    public ComponentMaker makeOrGetComponent(String className) {
         if (dependencyRelations.containsKey(className)) {
             return dependencyRelations.get(className);
         }
@@ -45,12 +55,7 @@ public record DependencyCreator(
 
         //het kan zijn dat het dan een lion is
         if (classInfo == null) {
-            var componentMaker = makeLionComponent(className);
-            if (componentMaker != null) {
-                return componentMaker;
-            }
-            return makeInterfaceComponent(className);
-
+            return makeOrGetOtherComponent(className);
         }
         var dependencies = getConstructorDependencies(classInfo);
 
@@ -60,30 +65,14 @@ public record DependencyCreator(
     }
 
 
-    private ComponentMaker makeLionComponent(String className) {
-        for (var c : configurations.values()) {
-
-            var methods = c.getDeclaredMethodInfo().filter(f -> f.hasAnnotation(Lion.class));
-
-            for (MethodInfo method : methods) {
-                var mClassName = method.getTypeSignatureOrTypeDescriptor().getResultType().toString();
-                if (!mClassName.equals(className)) {
-                    continue;
-                }
-
-                var dependencies = Arrays.stream(method.getParameterInfo())
-                        .map(p -> makeOrGetDependencies(p.getTypeDescriptor().toString()))
-                        .toList();
-
-                var configuration = makeOrGetDependencies(c.getName());
-
-                var lc = new LionComponentDependencyRelations(method, dependencies, configuration);
-                dependencyRelations.put(className, lc);
-                return lc;
-            }
+    private ComponentMaker makeOrGetOtherComponent(String className) {
+        var componentMaker = makeLionComponent(className);
+        if (componentMaker != null) {
+            return componentMaker;
         }
-        return null;
+        return makeInterfaceComponent(className);
     }
+
 
     private List<ComponentMaker> getConstructorDependencies(ClassInfo classInfo) {
 
@@ -96,7 +85,7 @@ public record DependencyCreator(
         var constructor = constructors.getFirst();
 
         return Arrays.stream(constructor.getParameterInfo())
-                .map(p -> makeOrGetDependencies(p.getTypeSignatureOrTypeDescriptor().toString()))
+                .map(p -> makeOrGetComponent(p.getTypeSignatureOrTypeDescriptor().toString()))
                 .toList();
     }
 
@@ -116,7 +105,30 @@ public record DependencyCreator(
         return constructors;
     }
 
+    public ComponentMaker makeLionComponent(String className) {
+        for (var c : configurations.values()) {
+
+            var methods = c.getDeclaredMethodInfo().filter(f -> f.hasAnnotation(Lion.class));
+
+            for (MethodInfo method : methods) {
+                var mClassName = method.getTypeSignatureOrTypeDescriptor().getResultType().toString();
+                if (!mClassName.equals(className)) {
+                    continue;
+                }
+
+                var dependencies = Arrays.stream(method.getParameterInfo())
+                        .map(p -> makeOrGetComponent(p.getTypeDescriptor().toString()))
+                        .toList();
+
+                var configuration = makeOrGetComponent(c.getName());
+
+                return new LionComponentDependencyRelations(method, dependencies, configuration);
+            }
+        }
+        return null;
+    }
     private ComponentMaker makeInterfaceComponent(String name) {
+        var interfaceClassInfo = results.getClassInfo(name);
         var classes=results.getClassesImplementing(name);
 
         if (classes.isEmpty()) {
@@ -128,15 +140,18 @@ public record DependencyCreator(
             throw new UnambiguousInjectionException("there are to manny class that implements with name " + name);
         }
 
-        ClassInfo interfaceClass = null;
+        ClassInfo interfaceImplementedClass = null;
         if (classes.size() > 1) {
-            interfaceClass = autowired.getFirst();
+            interfaceImplementedClass = autowired.getFirst();
         } else {
-            interfaceClass = classes.getFirst();
+            interfaceImplementedClass = classes.getFirst();
         }
         //die gaat die zowizo vinden
-        var dependencies= makeOrGetDependencies(interfaceClass.getName());
+        var component=makeOrGetComponent(interfaceImplementedClass.getName());
+        var dependencies= new InterfaceComponentDependencyRelations(component, interfaceClassInfo);
         dependencyRelations.put(name, dependencies);
         return dependencies;
     }
+
+
 }

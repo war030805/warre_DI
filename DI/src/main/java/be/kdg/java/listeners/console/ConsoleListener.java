@@ -2,18 +2,18 @@ package be.kdg.java.listeners.console;
 
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.listeners.Listener;
+import be.kdg.java.logger.AutoWarredLogger;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Logger;
 
 import static java.util.stream.Collectors.groupingBy;
 
 public class ConsoleListener implements Runnable {
-    private static final Logger logger = Logger.getLogger(ConsoleListener.class.getName());
+    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(ConsoleListener.class);
     private final Map<String, List<Listener>> listeners;
     private volatile boolean running = true;
 
@@ -47,7 +47,7 @@ public class ConsoleListener implements Runnable {
                 handle(line);
             }
         } catch (IOException | AutoWarredException e) {
-            logger.severe(e.getMessage());
+            logger.error(e);
         }
     }
 }
