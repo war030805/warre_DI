@@ -7,7 +7,8 @@ import be.kdg.java.annotations.Controller;
 public class Input {
 
     @ConsoleInputMapping("test")
-    public void test() {
+    public void test(Test test) {
         System.out.println("test");
+        test.hallo();
     }
 }

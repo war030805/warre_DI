@@ -18,7 +18,6 @@ public class Storage {
 
     private final ScanResult results;
 
-    private ListenerManager listeners;
     public Storage(ScanResult results) {
         this.results = results;
         addAll();
@@ -28,13 +27,13 @@ public class Storage {
     }
 
     private void addAllListeners() {
-        listeners=ListenerManager.getInstance();
+        ListenerManager listeners = ListenerManager.getInstance();
         listeners.addListeners(controllers, dependencyRelations);
         listeners.start();
     }
 
     private void makeAllDependencies() {
-        new DependencyCreator(components, configurations, dependencyRelations).makeAllDependencies();
+        new DependencyCreator(components, configurations, dependencyRelations, results).makeAllDependencies();
     }
 
     private void checkScanComponents() {

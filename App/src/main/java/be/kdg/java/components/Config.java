@@ -13,5 +13,10 @@ public class Config {
     public Test3 makeTest3(Test4 test4) {
         return new Test3(test4);
     }
+
+    @Lion
+    public TestInterface2 makeTestInterface2() {
+        return new Test6();
+    }
 }
 
