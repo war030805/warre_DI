@@ -9,14 +9,15 @@ import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.MethodInfoList;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class DependencyCreator {
-    private static final Logger logger = LogManager.getLogger(DependencyCreator.class);
+    private static final Logger logger = Logger.getLogger(DependencyCreator.class.getName());
     private final ComponentStorage components;
     private final ComponentStorage configurations;
 
@@ -33,7 +34,7 @@ public class DependencyCreator {
             try {
                 makeOrGetDependencies(className);
             } catch (StackOverflowError e) {
-                logger.error("Stack overflow while trying to make dependencies for {}", e.getMessage());
+                logger.log(Level.SEVERE, "Stack overflow", e);
                 throw new CycleException("er is een cycle voor "+ className, e);
             }
         });

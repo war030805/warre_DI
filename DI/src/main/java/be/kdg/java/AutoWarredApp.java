@@ -1,6 +1,7 @@
 package be.kdg.java;
 
 import be.kdg.java.exceptions.StartupException;
+import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.storage.Storage;
 import be.kdg.java.scan.ComponentScanner;
 
@@ -18,6 +19,8 @@ public class AutoWarredApp {
             throw new StartupException("AutoWarredApp already running");
         }
         instance=new AutoWarredApp(ComponentScanner.scanComponents(clazz));
+
+        LogConfigure.configure();
     }
 
 

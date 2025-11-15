@@ -1,11 +1,10 @@
 package be.kdg.java.scan;
 
-import be.kdg.java.storage.ComponentStorage;
-import be.kdg.java.storage.Storage;
 import be.kdg.java.annotations.AutoWarredApplication;
-import be.kdg.java.annotations.Component;
 import be.kdg.java.annotations.ComponentScan;
 import be.kdg.java.exceptions.NotExistsException;
+import be.kdg.java.storage.ComponentStorage;
+import be.kdg.java.storage.Storage;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfo;
 

@@ -4,20 +4,19 @@ import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.TypeSignature;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.jgrapht.graph.DefaultEdge;
 import org.jgrapht.graph.SimpleDirectedGraph;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.logging.Logger;
 
 public record LionComponentDependencyRelations(MethodInfo methodInfo, List<ComponentMaker> dependencies,
                                                ComponentMaker configuration) implements ComponentMaker {
 
 
-    private static Logger logger = LogManager.getLogger(LionComponentDependencyRelations.class);
+    private static final Logger logger =Logger.getLogger(LionComponentDependencyRelations.class.getName());
     @Override
     public void addDependenciesToGraph(SimpleDirectedGraph<String, DefaultEdge> dependencyGraph) {
         dependencies.forEach(dependency -> {
@@ -38,7 +37,7 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
                 .map(ComponentMaker::loadClass)
                 .toArray(Class[]::new);
 
-        logger.debug("made component {} with dependencies {}", configuration.getName(), Arrays.toString(args));
+        logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(args)));
         try {
             var confO=configuration.makeObject();
             var o= methodInfo.loadClassAndGetMethod().invoke(confO, args);
