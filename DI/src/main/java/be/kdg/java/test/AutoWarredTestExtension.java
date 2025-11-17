@@ -1,6 +1,5 @@
 package be.kdg.java.test;
 
-import be.kdg.java.annotations.test.AutoWarredTest;
 import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.storage.Storage;
 import io.github.classgraph.ClassGraph;
@@ -20,8 +19,6 @@ public class AutoWarredTestExtension implements BeforeAllCallback, TestInstanceF
 
     @Override
     public void beforeAll(ExtensionContext context) {
-
-
         var scanResult = new ClassGraph()
                 .enableClassInfo()
                 .enableAnnotationInfo()

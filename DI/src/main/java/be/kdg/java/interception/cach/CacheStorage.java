@@ -4,18 +4,19 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 //eerst de naam dat je geeft
 //dan de klasse
 //dan de arguments
 //dan het object zelf
 public class CacheStorage {
-    private final Map<String, Map<Class<?>, Map<List<Object>,Object>>> cash=new HashMap<>();
+    private final Map<String, Map<Class<?>, Map<List<Object>,Object>>> cash=new ConcurrentHashMap<>();
 
     public void add(String name,Class<?> clazz,Object[] arguments, Object object) {
-        Map<Class<?>, Map<List<Object>, Object>> map = cash.computeIfAbsent(name, _ -> new HashMap<>());
+        Map<Class<?>, Map<List<Object>, Object>> map = cash.computeIfAbsent(name, _ -> new ConcurrentHashMap<>());
 
-        Map<List<Object>, Object> objects = map.computeIfAbsent(clazz, _ -> new HashMap<>());
+        Map<List<Object>, Object> objects = map.computeIfAbsent(clazz, _ -> new ConcurrentHashMap<>());
 
         objects.put(Arrays.asList(arguments),object);
 

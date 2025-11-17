@@ -1,5 +1,7 @@
 package be.kdg.java.annotations;
 
-@Component
+import be.kdg.java.annotations.scope.Singleton;
+
+@Singleton
 public @interface Controller {
 }

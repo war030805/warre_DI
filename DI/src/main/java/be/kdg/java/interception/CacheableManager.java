@@ -10,6 +10,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
+import static be.kdg.java.util.annotation.AnnotationUtil.hasMethodAnnotation;
+
 public abstract class CacheableManager {
     private final static CacheStorage CACHE_STORAGE = new CacheStorage();
 
@@ -20,8 +22,7 @@ public abstract class CacheableManager {
         factory.setSuperclass(intercept.getClass());
 
         factory.setFilter(
-                method -> Arrays.stream(method.getDeclaredAnnotations()).anyMatch(
-                        annotation -> annotation.annotationType() == Cacheable.class)
+                method -> hasMethodAnnotation(method,Cacheable.class)
         );
 
         MethodHandler handler = (_, method, _, arguments) -> {
