@@ -4,6 +4,7 @@ import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
+import be.kdg.java.scope.Scopes;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.TypeSignature;
 
@@ -50,6 +51,11 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
     @Override
     public Class<?> loadClass() {
         return methodInfo.loadClassAndGetMethod().getReturnType();
+    }
+
+    @Override
+    public void destroy(Scopes scopes) {
+        dependencies.forEach(c -> c.destroy(scopes));
     }
 
     public TypeSignature getTypeSignature() {

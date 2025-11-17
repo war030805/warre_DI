@@ -2,6 +2,7 @@ package be.kdg.java.listeners;
 
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
+import be.kdg.java.scope.Scopes;
 import io.github.classgraph.MethodInfo;
 
 import java.lang.reflect.InvocationTargetException;
@@ -16,16 +17,27 @@ public record Listener(ComponentMaker headClass, List<ComponentMaker> dependenci
         for (int i = 0; i < args.length; i++) {
             args[i] = dependencies.get(i).makeObject();
         }
-
         try {
             return methodInfo.loadClassAndGetMethod().invoke(headObject, args);
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new AutoWarredException(e);
         }
+
+
     }
 
     @Override
     public void run() {
         activate();
+    }
+
+    public TreadListener makeThread() {
+        var t= new TreadListener(this);
+        t.start();
+        return t;
+    }
+
+    public void destroy(Scopes scopes) {
+        headClass.destroy(scopes);
     }
 }

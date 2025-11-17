@@ -5,6 +5,7 @@ import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.scope.ScopeManager;
+import be.kdg.java.scope.Scopes;
 import io.github.classgraph.ClassInfo;
 
 import java.lang.reflect.InvocationTargetException;
@@ -72,5 +73,12 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
     @Override
     public Class<?> loadClass() {
         return classInfo.loadClass();
+    }
+
+    @Override
+    public void destroy(Scopes scopes) {
+        ScopeManager.destroy(scopes, loadClass());
+
+        dependencies.forEach(c -> c.destroy(scopes));
     }
 }

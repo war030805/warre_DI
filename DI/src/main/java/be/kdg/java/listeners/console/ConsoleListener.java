@@ -1,9 +1,9 @@
 package be.kdg.java.listeners.console;
 
-import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.exceptions.NotExistsException;
 import be.kdg.java.listeners.Listener;
 import be.kdg.java.logger.AutoWarredLogger;
+import be.kdg.java.scope.Scopes;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -24,13 +24,28 @@ public class ConsoleListener implements Runnable {
     }
 
     public void handle(String line) {
-        new Thread(() -> {
+        var thread=new Thread(() -> {
             var listeners = this.listeners.get(line);
             if (listeners == null) {
                 throw new NotExistsException("No listeners found for line: " + line);
             }
-            listeners.forEach(Listener::activate);
-        }).start();
+            var threads=listeners.stream()
+                    .map(Listener::makeThread)
+                    .toList();
+
+
+            threads.forEach(t -> {
+                try {
+                    t.join();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+            threads.forEach(t -> t.getListener().destroy(Scopes.REQUEST));
+        });
+
+        thread.start();
     }
 
 
