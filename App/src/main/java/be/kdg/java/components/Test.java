@@ -21,8 +21,6 @@ public class Test {
     public void hallo() {
         System.out.println("hallo van test");
         test2.hallo();
-
-        logger.error("error", new Throwable());
     }
 }
 

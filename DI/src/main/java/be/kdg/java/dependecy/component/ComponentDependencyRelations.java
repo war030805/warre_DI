@@ -4,9 +4,8 @@ import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
+import be.kdg.java.scope.ScopeManager;
 import io.github.classgraph.ClassInfo;
-import org.jgrapht.graph.DefaultEdge;
-import org.jgrapht.graph.SimpleDirectedGraph;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
@@ -21,6 +20,10 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
 
     @Override
     public Object makeObject() {
+        Object o= ScopeManager.get(loadClass());
+        if (o != null) {
+            return o;
+        }
         Object[] args = new Object[dependencies.size()];
 
         for (int i = 0; i < args.length; i++) {
@@ -32,11 +35,15 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
                 .map(ComponentMaker::loadClass)
                 .toArray(Class[]::new);
 
+
         logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(classes)));
         if (dependencies.isEmpty()) {
             try {
-                var o = c.getDeclaredConstructor().newInstance(args);
-                return InterceptionManager.addIntercept(o, classes, args);
+                o = c.getDeclaredConstructor().newInstance(args);
+                o= InterceptionManager.addIntercept(o, classes, args);
+
+                ScopeManager.add(o,loadClass());
+                return o;
             } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
                      NoSuchMethodException e) {
                 throw new AutoWarredException(e);
@@ -47,8 +54,11 @@ public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
 
 
         try {
-            var o = c.getDeclaredConstructor(classes).newInstance(args);
-            return InterceptionManager.addIntercept(o, classes, args);
+            o = c.getDeclaredConstructor(classes).newInstance(args);
+            o= InterceptionManager.addIntercept(o, classes, args);
+
+            ScopeManager.add(o, loadClass());
+            return o;
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
             throw new AutoWarredException(e);
         }

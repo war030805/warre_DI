@@ -1,11 +1,11 @@
 package be.kdg.java.annotations.scope;
 
-import be.kdg.java.annotations.Component;
+import be.kdg.java.scope.Scopes;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
 @Retention(RetentionPolicy.RUNTIME)
-@Component
+@Scope(scope = Scopes.SINGLETON)
 public @interface Singleton {
 }

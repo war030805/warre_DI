@@ -6,8 +6,6 @@ import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.TypeSignature;
-import org.jgrapht.graph.DefaultEdge;
-import org.jgrapht.graph.SimpleDirectedGraph;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;

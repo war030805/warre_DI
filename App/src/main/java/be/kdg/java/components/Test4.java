@@ -1,10 +1,10 @@
 package be.kdg.java.components;
 
-import be.kdg.java.annotations.Component;
+import be.kdg.java.annotations.scope.Transient;
 
-@Component
+@Transient
 public class Test4 {
-    private TestInterface testInterface;
+    private final TestInterface testInterface;
     public Test4(TestInterface testInterface) {
         this.testInterface = testInterface;
     }

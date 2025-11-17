@@ -5,7 +5,7 @@ import be.kdg.java.annotations.Component;
 @Component
 public class Test2 {
     private Test3 test3;
-    public Test2(Test3 test3) {
+    public Test2(Test3 test3, Test4 test4) {
         this.test3 = test3;
     }
 

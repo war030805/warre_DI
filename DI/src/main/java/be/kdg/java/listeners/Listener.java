@@ -7,7 +7,7 @@ import io.github.classgraph.MethodInfo;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
-public record Listener(ComponentMaker headClass, List<ComponentMaker> dependencies, MethodInfo methodInfo, String listenerStarter) {
+public record Listener(ComponentMaker headClass, List<ComponentMaker> dependencies, MethodInfo methodInfo, String listenerStarter) implements Runnable {
 
     public Object activate() {
         var headObject= headClass.makeObject();
@@ -22,5 +22,10 @@ public record Listener(ComponentMaker headClass, List<ComponentMaker> dependenci
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new AutoWarredException(e);
         }
+    }
+
+    @Override
+    public void run() {
+        activate();
     }
 }

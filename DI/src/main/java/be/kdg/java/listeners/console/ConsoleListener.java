@@ -24,11 +24,13 @@ public class ConsoleListener implements Runnable {
     }
 
     public void handle(String line) {
-        var listeners = this.listeners.get(line);
-        if (listeners == null) {
-            throw new NotExistsException("No listeners found for line: " + line);
-        }
-        listeners.forEach(Listener::activate);
+        new Thread(() -> {
+            var listeners = this.listeners.get(line);
+            if (listeners == null) {
+                throw new NotExistsException("No listeners found for line: " + line);
+            }
+            listeners.forEach(Listener::activate);
+        }).start();
     }
 
 
