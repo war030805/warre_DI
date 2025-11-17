@@ -1,6 +1,7 @@
 package be.kdg.java.listeners.console;
 
 import be.kdg.java.exceptions.AutoWarredException;
+import be.kdg.java.exceptions.NotExistsException;
 import be.kdg.java.listeners.Listener;
 import be.kdg.java.logger.AutoWarredLogger;
 
@@ -25,14 +26,11 @@ public class ConsoleListener implements Runnable {
     public void handle(String line) {
         var listeners = this.listeners.get(line);
         if (listeners == null) {
-            throw new AutoWarredException("No listeners found for line: " + line);
+            throw new NotExistsException("No listeners found for line: " + line);
         }
         listeners.forEach(Listener::activate);
     }
 
-    public void stop() {
-        this.running = false;
-    }
 
     @Override
     public void run() {
@@ -44,9 +42,14 @@ public class ConsoleListener implements Runnable {
                 if (line == null) {
                     break;
                 }
-                handle(line);
+                try {
+                    handle(line);
+                } catch (NotExistsException e) {
+                    logger.error(e);
+                }
+
             }
-        } catch (IOException | AutoWarredException e) {
+        } catch (IOException e) {
             logger.error(e);
         }
     }

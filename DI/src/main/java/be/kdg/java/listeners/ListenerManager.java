@@ -21,9 +21,6 @@ public class ListenerManager {
     public void start() {
         listeners.forEach(Thread::start);
     }
-    public void stop() {
-        listeners.forEach(Thread::interrupt);
-    }
     public static ListenerManager getInstance() {
         if (instance == null) {
             instance = new ListenerManager();

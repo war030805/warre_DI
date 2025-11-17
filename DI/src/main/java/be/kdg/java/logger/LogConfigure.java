@@ -23,5 +23,18 @@ public class LogConfigure {
         };
         infoConsoleHandler.setLevel(Level.INFO); // INFO, WARNING, SEVERE
         rootLogger.addHandler(infoConsoleHandler);
+
+        Handler errorConsoleHandler = new StreamHandler(System.err, new SmallLogFormatter()) {
+            @Override
+            public synchronized void publish(LogRecord record) {
+                super.publish(record);
+                flush(); // heel belangrijk, anders zie je soms niks
+            }
+        };
+
+        infoConsoleHandler.setFilter(record -> record.getLevel().intValue() < Level.SEVERE.intValue());
+
+        errorConsoleHandler.setLevel(Level.SEVERE);
+        rootLogger.addHandler(errorConsoleHandler);
     }
 }
