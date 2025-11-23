@@ -12,73 +12,90 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.lang.reflect.InvocationTargetException;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 import static java.util.stream.Collectors.toMap;
 
 public class HttpListener extends Thread {
-    private static final AutoWarredLogger logger= AutoWarredLogger.getLogger(HttpListener.class);
+    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(HttpListener.class);
     private final int port;
     private final Map<String, HttpHandeler> httpHandelers;
 
 
     public HttpListener(int port, List<HttpHandeler> httpHandelers) {
         this.port = port;
-        this.httpHandelers = httpHandelers.stream()
-                .collect(toMap(HttpHandeler::getFullPath, Function.identity()));
+        this.httpHandelers = new ConcurrentHashMap<>(httpHandelers.stream()
+                .collect(toMap(HttpHandeler::getFullPath, Function.identity())));
     }
 
 
     public void handle(DataOutputStream dos, HttpRequest httpRequest) {
-        new Thread(() -> {
-            var handeler= httpHandelers.get(httpRequest.method()+" "+httpRequest.url());
-            HttpResponse response;
-            if (handeler == null) {
-                response= HttpResponse.notFound();
-            } else {
-                try {
-                    response=handeler.activate(httpRequest);
-                } catch (InvocationTargetException | IllegalAccessException e) {
-                    logger.error(e);
-                    response= HttpResponse.badRequest(e);
-                }
-            }
+        String fullPath=httpRequest.method().toString() + " " + httpRequest.url();
+        var handeler = httpHandelers.get(fullPath);
+        HttpResponse response;
+        if (handeler == null) {
+            response = HttpResponse.notFound();
+        } else {
             try {
-                dos.write(response.build()
-                        .getBytes(StandardCharsets.UTF_8));
-            } catch (IOException e) {
+                response = handeler.activate(httpRequest);
+            } catch (InvocationTargetException | IllegalAccessException e) {
                 logger.error(e);
-                throw new HttpException(e);
+                response = HttpResponse.badRequest(e);
             }
-        }).start();
+        }
+        try {
+            dos.write(response.build()
+                    .getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            logger.error(e);
+            throw new HttpException(e);
+        }
+
     }
 
     @Override
-    public void run(){
-        var isActive = true;
-
+    public void run() {
         try (var serverSocket = new ServerSocket(this.port)) {
-            while (isActive) {
-                try (var socket = serverSocket.accept()) {
-                    var sb = new StringBuilder();
+            while (true) {
+                var socket = serverSocket.accept(); // NIET in try-with-resources hier
 
-                    try (var reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
-                        while (reader.ready()) {
-                            sb.append(reader.readLine()).append('\n');
+                new Thread(() -> {
+                    try (socket;
+                         var reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                         var dos = new DataOutputStream(socket.getOutputStream())) {
+
+                        var sb = new StringBuilder();
+                        String line;
+
+                        int contentLength=0;
+
+                        while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                            sb.append(line).append("\r\n");
+
+                            contentLength += line.getBytes().length;
+
+                            if (line.contains("Content-Length:")) {
+                                line = line.substring(line.indexOf(":") + 2);
+
+                                contentLength=Integer.parseInt(line);
+                            }
                         }
 
-                        logger.info(sb.toString());
+//                        logger.info(sb.toString());
 
-                        var request= HttpRequest.parse(sb.toString());
+                        var request = HttpRequest.parse(sb.toString());
+                        handle(dos, request); // handle wordt synchroon binnen deze thread
 
-                        try (var dos = new DataOutputStream(socket.getOutputStream())) {
-                            handle(dos, request);
-                        }
+                    } catch (IOException e) {
+                        logger.error(e);
+                        throw new AutoWarredException(e);
                     }
-                }
+                }).start();
             }
         } catch (IOException e) {
             throw new AutoWarredException(e);
