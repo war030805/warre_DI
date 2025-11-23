@@ -1,7 +1,6 @@
 package be.kdg.java.listeners.console;
 
 import be.kdg.java.exceptions.NotExistsException;
-import be.kdg.java.listeners.Listener;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.scope.Scopes;
 
@@ -15,12 +14,12 @@ import static java.util.stream.Collectors.groupingBy;
 
 public class ConsoleListener implements Runnable {
     private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(ConsoleListener.class);
-    private final Map<String, List<Listener>> listeners;
+    private final Map<String, List<ConsoleRunner>> listeners;
     private volatile boolean running = true;
 
-    public ConsoleListener(List<Listener> listeners) {
-        this.listeners = listeners.stream()
-                .collect(groupingBy(Listener::listenerStarter));
+    public ConsoleListener(List<ConsoleRunner> consoleRunners) {
+        this.listeners = consoleRunners.stream()
+                .collect(groupingBy(ConsoleRunner::listenerStarter));
     }
 
     public void handle(String line) {
@@ -30,7 +29,7 @@ public class ConsoleListener implements Runnable {
                 throw new NotExistsException("No listeners found for line: " + line);
             }
             var threads=listeners.stream()
-                    .map(Listener::makeThread)
+                    .map(ConsoleRunner::makeThread)
                     .toList();
 
 

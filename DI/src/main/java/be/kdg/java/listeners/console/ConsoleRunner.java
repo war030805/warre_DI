@@ -1,4 +1,4 @@
-package be.kdg.java.listeners;
+package be.kdg.java.listeners.console;
 
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
@@ -8,7 +8,7 @@ import io.github.classgraph.MethodInfo;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
-public record Listener(ComponentMaker headClass, List<ComponentMaker> dependencies, MethodInfo methodInfo, String listenerStarter) implements Runnable {
+public record ConsoleRunner(ComponentMaker headClass, List<ComponentMaker> dependencies, MethodInfo methodInfo, String listenerStarter) implements Runnable {
 
     public Object activate() {
         var headObject= headClass.makeObject();
@@ -31,8 +31,8 @@ public record Listener(ComponentMaker headClass, List<ComponentMaker> dependenci
         activate();
     }
 
-    public TreadListener makeThread() {
-        var t= new TreadListener(this);
+    public TreadConsoleRunner makeThread() {
+        var t= new TreadConsoleRunner(this);
         t.start();
         return t;
     }

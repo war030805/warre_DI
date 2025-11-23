@@ -2,7 +2,7 @@ package be.kdg.java.storage;
 
 import be.kdg.java.annotations.Component;
 import be.kdg.java.annotations.Configuration;
-import be.kdg.java.annotations.Controller;
+import be.kdg.java.annotations.controller.Controller;
 import be.kdg.java.dependecy.DependencyCreator;
 import be.kdg.java.dependecy.DependencyStorage;
 import be.kdg.java.listeners.ListenerManager;

@@ -1,7 +1,7 @@
 package be.kdg.java.components;
 
 import be.kdg.java.annotations.ConsoleInputMapping;
-import be.kdg.java.annotations.Controller;
+import be.kdg.java.annotations.controller.Controller;
 
 @Controller
 public class Input {
