@@ -1,4 +1,4 @@
-package be.kdg.java.listeners.http.request;
+package be.kdg.java.listeners.http.request.data;
 
 public enum RequestMethod {
     GET,

@@ -1,21 +1,27 @@
 package be.kdg.java.listeners.http.response;
 
+import be.kdg.java.listeners.http.ContentTypeStorage;
+import be.kdg.java.parsing.json.GsonParser;
+
 // Status code? Headers?
 public record HttpResponse(HttpStatus statusCode, Object body, String contentType) {
     public static HttpResponse notFound() {
         return new HttpResponse(HttpStatus.NOT_FOUND, null, null);
     }
 
-    public static HttpResponse ok(String body, String contentType) {
-        return new HttpResponse(HttpStatus.OK, body,contentType);
+    public static HttpResponse ok(Object body) {
+        return new HttpResponse(HttpStatus.OK, body, ContentTypeStorage.get());
+    }
+
+    public static HttpResponse badRequest(Throwable throwable) {
+        return new HttpResponse(HttpStatus.BAD_REQUEST, throwable.getMessage(), "text/plain");
     }
 
 
     public String build() {
-        StringBuilder result = new StringBuilder();
-
-        result.append("HTTP/1.1").append(statusCode.getValue()).append("\n");
-
-        result.append("Content-Type: ").append(contentType).append("\n");
+        return "HTTP/1.1" + statusCode.getValue() + "\n" +
+                "Content-Type: " + contentType + "\n" +
+                "\n" +
+                GsonParser.getJson(body);
     }
 }

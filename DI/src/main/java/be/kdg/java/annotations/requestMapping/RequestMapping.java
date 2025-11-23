@@ -1,6 +1,6 @@
 package be.kdg.java.annotations.requestMapping;
 
-import be.kdg.java.listeners.http.request.RequestMethod;
+import be.kdg.java.listeners.http.request.data.RequestMethod;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

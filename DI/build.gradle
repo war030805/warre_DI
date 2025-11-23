@@ -20,6 +20,8 @@ dependencies {
     implementation("io.github.classgraph:classgraph:4.8.184")
 
     implementation 'org.javassist:javassist:3.29.2-GA'
+
+    implementation 'com.google.code.gson:gson:2.11.0'
 }
 
 test {

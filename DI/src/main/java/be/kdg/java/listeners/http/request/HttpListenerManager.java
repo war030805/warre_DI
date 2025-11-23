@@ -1,5 +1,6 @@
 package be.kdg.java.listeners.http.request;
 
+import be.kdg.java.annotations.RequestBody;
 import be.kdg.java.annotations.controller.RestController;
 import be.kdg.java.annotations.requestMapping.RequestMapping;
 import be.kdg.java.dependecy.DependencyStorage;
@@ -7,6 +8,7 @@ import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.MethodInfo;
 
+import java.util.Arrays;
 import java.util.stream.Stream;
 
 public class HttpListenerManager {
@@ -40,7 +42,21 @@ public class HttpListenerManager {
 
         String fullPath= headPath+ path;
 
-        return new HttpHandeler(method, fullPath, headClass, methodInfo);
+        var bodyParams=Arrays.stream(methodInfo.getParameterInfo())
+                .filter(p -> p.hasAnnotation(RequestBody.class))
+                .toList();
+
+        if(bodyParams.size()>1){
+            throw new IllegalArgumentException("too many bodys for method "+methodInfo.getName());
+        }
+
+        Class<?> methodParameterInfo= null;
+
+        if(!bodyParams.isEmpty()){
+            methodParameterInfo= bodyParams.getFirst().getClass();
+        }
+
+        return new HttpHandeler(method, fullPath, headClass, methodInfo, methodParameterInfo);
     }
 
 }

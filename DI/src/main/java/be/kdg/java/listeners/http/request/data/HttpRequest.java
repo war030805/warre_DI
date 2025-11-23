@@ -1,6 +1,6 @@
-package be.kdg.java.listeners.http.request;
+package be.kdg.java.listeners.http.request.data;
 
-public record HttpRequest(String method, String url, String contentType, String body, String Accept) {
+public record HttpRequest(RequestMethod method, String url, String contentType, String body, String Accept) {
 
     public static HttpRequest parse(String rawRequest) {
         if (rawRequest == null || rawRequest.isBlank()) {
@@ -61,6 +61,6 @@ public record HttpRequest(String method, String url, String contentType, String 
             }
         }
 
-        return new HttpRequest(method, url, contentType, bodyPart, accept);
+        return new HttpRequest(RequestMethod.valueOf(method), url, contentType, bodyPart, accept);
     }
 }
