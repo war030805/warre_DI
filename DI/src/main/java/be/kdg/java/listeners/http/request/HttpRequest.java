@@ -1,0 +1,66 @@
+package be.kdg.java.listeners.http.request;
+
+public record HttpRequest(String method, String url, String contentType, String body, String Accept) {
+
+    public static HttpRequest parse(String rawRequest) {
+        if (rawRequest == null || rawRequest.isBlank()) {
+            throw new IllegalArgumentException("Empty HTTP request");
+        }
+
+        // Zoek scheiding tussen headers en body
+        int sepIndex = rawRequest.indexOf("\r\n\r\n");
+        int sepLen = 4;
+        if (sepIndex < 0) {
+            sepIndex = rawRequest.indexOf("\n\n");
+            sepLen = 2;
+        }
+
+        String headerPart;
+        String bodyPart;
+
+        if (sepIndex >= 0) {
+            headerPart = rawRequest.substring(0, sepIndex);
+            bodyPart = rawRequest.substring(sepIndex + sepLen);
+        } else {
+            // Geen body gevonden
+            headerPart = rawRequest;
+            bodyPart = "";
+        }
+
+        String[] lines = headerPart.split("\\R");
+        if (lines.length == 0) {
+            throw new IllegalArgumentException("Invalid HTTP request: missing request line");
+        }
+
+        // Eerste lijn: "GET /path HTTP/1.1"
+        String requestLine = lines[0].trim();
+        String[] requestParts = requestLine.split("\\s+");
+        if (requestParts.length < 2) {
+            throw new IllegalArgumentException("Invalid request line: " + requestLine);
+        }
+
+        String method = requestParts[0];
+        String url = requestParts[1];
+
+        String contentType = null;
+        String accept = null;
+
+        // Headers parsen
+        for (int i = 1; i < lines.length; i++) {
+            String line = lines[i];
+            int colonIndex = line.indexOf(':');
+            if (colonIndex < 0) continue;
+
+            String name = line.substring(0, colonIndex).trim();
+            String value = line.substring(colonIndex + 1).trim();
+
+            if (name.equalsIgnoreCase("Content-Type")) {
+                contentType = value;
+            } else if (name.equalsIgnoreCase("Accept")) {
+                accept = value;
+            }
+        }
+
+        return new HttpRequest(method, url, contentType, bodyPart, accept);
+    }
+}
