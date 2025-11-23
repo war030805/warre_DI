@@ -13,7 +13,7 @@ import java.lang.reflect.InvocationTargetException;
 public record HttpHandeler(RequestMethod requestMethod, String path, ComponentMaker headClass, MethodInfo methodInfo, Class<?> bodyParam) {
     private static final AutoWarredLogger logger= AutoWarredLogger.getLogger(HttpHandeler.class);
     public String getFullPath() {
-        return requestMethod.name() + path;
+        return requestMethod.name() +" " +path;
     }
 
     public HttpResponse activate(HttpRequest httpRequest) throws InvocationTargetException, IllegalAccessException {
