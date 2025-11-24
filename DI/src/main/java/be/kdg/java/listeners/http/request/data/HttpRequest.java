@@ -66,4 +66,8 @@ public record HttpRequest(RequestMethod method, String url, String contentType, 
         ContentTypeStorage.set(contentType);
         return new HttpRequest(RequestMethod.valueOf(method), url, contentType, bodyPart, accept);
     }
+
+    public String[] getUrlParts() {
+        return url.split("/");
+    }
 }

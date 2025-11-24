@@ -1,4 +1,4 @@
-package be.kdg.java.listeners.http.request;
+package be.kdg.java.listeners.http.request.handeler;
 
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
@@ -10,12 +10,21 @@ import io.github.classgraph.MethodInfo;
 
 import java.lang.reflect.InvocationTargetException;
 
-public record HttpHandeler(RequestMethod requestMethod, String path, ComponentMaker headClass, MethodInfo methodInfo, Class<?> bodyParam) {
-    private static final AutoWarredLogger logger= AutoWarredLogger.getLogger(HttpHandeler.class);
+public class HttpFullPathHandeler extends HttpHandeler {
+    private final String path;
+
+    private static final AutoWarredLogger logger= AutoWarredLogger.getLogger(HttpFullPathHandeler.class);
+
+    public HttpFullPathHandeler(RequestMethod requestMethod, ComponentMaker headClass, MethodInfo methodInfo, Class<?> bodyParam, String path) {
+        super(requestMethod, headClass, methodInfo, bodyParam);
+        this.path = path;
+    }
+
     public String getFullPath() {
         return requestMethod.name() +" " +path;
     }
 
+    @Override
     public HttpResponse activate(HttpRequest httpRequest) throws InvocationTargetException, IllegalAccessException {
         var headObject = headClass.makeObject();
 

@@ -1,8 +1,11 @@
 package be.kdg.java.listeners.http.request;
 
 import be.kdg.java.exceptions.AutoWarredException;
-import be.kdg.java.exceptions.HttpException;
+import be.kdg.java.listeners.http.HttpPathVariableStorage;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
+import be.kdg.java.listeners.http.request.handeler.HttpFullPathHandeler;
+import be.kdg.java.listeners.http.request.handeler.HttpHandeler;
+import be.kdg.java.listeners.http.request.handeler.HttpPathVariableHandeler;
 import be.kdg.java.listeners.http.response.HttpResponse;
 import be.kdg.java.logger.AutoWarredLogger;
 
@@ -12,11 +15,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.lang.reflect.InvocationTargetException;
 import java.net.ServerSocket;
-import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
-import java.util.Stack;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
@@ -26,18 +27,33 @@ public class HttpListener extends Thread {
     private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(HttpListener.class);
     private final int port;
     private final Map<String, HttpHandeler> httpHandelers;
+    private final HttpPathVariableStorage httpPathVariableStorage;
 
 
     public HttpListener(int port, List<HttpHandeler> httpHandelers) {
         this.port = port;
         this.httpHandelers = new ConcurrentHashMap<>(httpHandelers.stream()
-                .collect(toMap(HttpHandeler::getFullPath, Function.identity())));
+                .filter(httpHandeler -> httpHandeler instanceof HttpFullPathHandeler)
+                .map(HttpFullPathHandeler.class::cast)
+                .collect(toMap(HttpFullPathHandeler::getFullPath, Function.identity())));
+
+
+        httpPathVariableStorage = new HttpPathVariableStorage(
+                httpHandelers.stream()
+                        .filter(httpHandeler -> httpHandeler instanceof HttpPathVariableHandeler)
+                        .map(HttpPathVariableHandeler.class::cast)
+                        .toList()
+        );
     }
 
 
     public void handle(DataOutputStream dos, HttpRequest httpRequest) {
-        String fullPath=httpRequest.method().toString() + " " + httpRequest.url();
+        String fullPath = httpRequest.method().toString() + " " + httpRequest.url();
         var handeler = httpHandelers.get(fullPath);
+
+        if (handeler == null) {
+            handeler= httpPathVariableStorage.getHttpHandeler(httpRequest);
+        }
         HttpResponse response;
         if (handeler == null) {
             response = HttpResponse.notFound();
@@ -72,7 +88,6 @@ public class HttpListener extends Thread {
 
                         var headerSb = new StringBuilder();
                         String line;
-
 
 
                         while ((line = reader.readLine()) != null && !line.isEmpty()) {

@@ -4,6 +4,9 @@ import be.kdg.java.annotations.RequestBody;
 import be.kdg.java.annotations.controller.RestController;
 import be.kdg.java.annotations.requestMapping.RequestMapping;
 import be.kdg.java.dependecy.DependencyStorage;
+import be.kdg.java.listeners.http.request.handeler.HttpFullPathHandeler;
+import be.kdg.java.listeners.http.request.handeler.HttpHandeler;
+import be.kdg.java.listeners.http.request.handeler.HttpPathVariableHandeler;
 import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.MethodInfo;
@@ -57,11 +60,20 @@ public class HttpListenerManager {
         if(!bodyParams.isEmpty()){
 //            var bodyParamInfo = bodyParams.getFirst();
 
-            // Haal het type van die parameter uit de Java Method
-            methodParameterInfo = reflectiveMethod.getParameterTypes()[0]; //voor nu altijd 0
+            var params= reflectiveMethod.getParameters();
+            for (java.lang.reflect.Parameter param : params) {
+                if (param.isAnnotationPresent(RequestBody.class)) {
+                    methodParameterInfo = param.getType();
+                    break;
+                }
+
+            }
         }
 
-        return new HttpHandeler(method, fullPath, headClass, methodInfo, methodParameterInfo);
+        if (path.contains("{")) {
+            return new HttpPathVariableHandeler(method, headClass,methodInfo,methodParameterInfo, fullPath);
+        }
+        return new HttpFullPathHandeler(method, headClass, methodInfo, methodParameterInfo, fullPath);
     }
 
 }

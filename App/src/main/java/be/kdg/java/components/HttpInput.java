@@ -1,5 +1,6 @@
 package be.kdg.java.components;
 
+import be.kdg.java.annotations.PathVariable;
 import be.kdg.java.annotations.RequestBody;
 import be.kdg.java.annotations.controller.RestController;
 import be.kdg.java.annotations.requestMapping.RequestMapping;
@@ -9,11 +10,12 @@ import be.kdg.java.listeners.http.request.data.RequestMethod;
 @RequestMapping(path = "/api/test")
 public class HttpInput {
 
-    @RequestMapping(method = RequestMethod.PUT, path = "/hallo")
-    public Hallo hall(
+    @RequestMapping(method = RequestMethod.PUT, path = "/{text}/hallo")
+    public Hallo hallo(
+            @PathVariable("text") String text,
             @RequestBody Hallo hallo
     ) {
-        hallo.addHallo(" hallo terug");
+        hallo.addHallo(text);
         return hallo;
     }
 
