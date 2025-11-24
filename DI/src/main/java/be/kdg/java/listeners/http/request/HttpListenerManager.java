@@ -36,6 +36,8 @@ public class HttpListenerManager {
         var name= classInfo.getName();
         var headClass= dependencyRelations.get(name);
 
+        var reflectiveMethod = methodInfo.loadClassAndGetMethod();
+
         var annotation=methodInfo.loadClassAndGetMethod().getAnnotation(RequestMapping.class);
         var method= annotation.method();
         var path= String.join("/", annotation.path());
@@ -53,7 +55,10 @@ public class HttpListenerManager {
         Class<?> methodParameterInfo= null;
 
         if(!bodyParams.isEmpty()){
-            methodParameterInfo= bodyParams.getFirst().getClass();
+//            var bodyParamInfo = bodyParams.getFirst();
+
+            // Haal het type van die parameter uit de Java Method
+            methodParameterInfo = reflectiveMethod.getParameterTypes()[0]; //voor nu altijd 0
         }
 
         return new HttpHandeler(method, fullPath, headClass, methodInfo, methodParameterInfo);

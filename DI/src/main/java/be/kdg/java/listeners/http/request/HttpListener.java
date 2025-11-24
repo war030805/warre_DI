@@ -16,6 +16,7 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.Stack;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
@@ -49,11 +50,11 @@ public class HttpListener extends Thread {
             }
         }
         try {
-            dos.write(response.build()
-                    .getBytes(StandardCharsets.UTF_8));
+            var bytes = response.build().getBytes(StandardCharsets.UTF_8);
+            dos.write(bytes);
+            dos.flush();
         } catch (IOException e) {
             logger.error(e);
-            throw new HttpException(e);
         }
 
     }
@@ -62,43 +63,71 @@ public class HttpListener extends Thread {
     public void run() {
         try (var serverSocket = new ServerSocket(this.port)) {
             while (true) {
-                var socket = serverSocket.accept(); // NIET in try-with-resources hier
+                var socket = serverSocket.accept();
 
                 new Thread(() -> {
                     try (socket;
                          var reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                          var dos = new DataOutputStream(socket.getOutputStream())) {
 
-                        var sb = new StringBuilder();
+                        var headerSb = new StringBuilder();
                         String line;
 
-                        int contentLength=0;
+
 
                         while ((line = reader.readLine()) != null && !line.isEmpty()) {
-                            sb.append(line).append("\r\n");
+                            headerSb.append(line).append("\r\n");
 
-                            contentLength += line.getBytes().length;
-
-                            if (line.contains("Content-Length:")) {
-                                line = line.substring(line.indexOf(":") + 2);
-
-                                contentLength=Integer.parseInt(line);
-                            }
                         }
 
-//                        logger.info(sb.toString());
+                        if (headerSb.isEmpty()) {
+                            return;
+                        }
 
-                        var request = HttpRequest.parse(sb.toString());
-                        handle(dos, request); // handle wordt synchroon binnen deze thread
+                        // 2. Content-Length uit headers halen (optioneel)
+                        int contentLength = extractContentLength(headerSb.toString());
+
+                        // 3. Body lezen (als Content-Length > 0)
+                        String body = "";
+                        if (contentLength > 0) {
+                            char[] buf = new char[contentLength];
+                            int totalRead = 0;
+                            while (totalRead < contentLength) {
+                                int r = reader.read(buf, totalRead, contentLength - totalRead);
+                                if (r == -1) break; // onverwacht einde
+                                totalRead += r;
+                            }
+                            body = new String(buf, 0, totalRead);
+                        }
+
+                        // 4. Volledig raw request opbouwen (headers + lege lijn + body)
+                        var rawRequest = headerSb.append("\r\n").append(body).toString();
+
+                        // 5. Parson & afhandelen
+                        var request = HttpRequest.parse(rawRequest);
+                        handle(dos, request);
 
                     } catch (IOException e) {
                         logger.error(e);
-                        throw new AutoWarredException(e);
                     }
                 }).start();
             }
         } catch (IOException e) {
+            logger.error(e);
             throw new AutoWarredException(e);
         }
+    }
+
+    private static int extractContentLength(String headers) {
+        for (String headerLine : headers.split("\r\n")) {
+            if (headerLine.toLowerCase().startsWith("content-length:")) {
+                var value = headerLine.substring("content-length:".length()).trim();
+                try {
+                    return Integer.parseInt(value);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return 0;
     }
 }

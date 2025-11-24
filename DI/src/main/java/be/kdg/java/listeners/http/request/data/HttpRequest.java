@@ -1,5 +1,7 @@
 package be.kdg.java.listeners.http.request.data;
 
+import be.kdg.java.listeners.http.ContentTypeStorage;
+
 public record HttpRequest(RequestMethod method, String url, String contentType, String body, String Accept) {
 
     public static HttpRequest parse(String rawRequest) {
@@ -61,6 +63,7 @@ public record HttpRequest(RequestMethod method, String url, String contentType, 
             }
         }
 
+        ContentTypeStorage.set(contentType);
         return new HttpRequest(RequestMethod.valueOf(method), url, contentType, bodyPart, accept);
     }
 }
