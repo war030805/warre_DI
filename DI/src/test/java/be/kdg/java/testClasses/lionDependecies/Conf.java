@@ -7,7 +7,7 @@ import be.kdg.java.annotations.Lion;
 public class Conf {
 
     @Lion
-    public TestDep1 testDep1() {
-        return new TestDep1();
+    public TestDep2 testDep2() {
+        return new TestDep2();
     }
 }

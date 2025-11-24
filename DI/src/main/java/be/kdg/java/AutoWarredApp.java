@@ -2,8 +2,8 @@ package be.kdg.java;
 
 import be.kdg.java.exceptions.StartupException;
 import be.kdg.java.logger.LogConfigure;
-import be.kdg.java.storage.Storage;
 import be.kdg.java.scan.ComponentScanner;
+import be.kdg.java.storage.Storage;
 
 public class AutoWarredApp {
 
@@ -12,6 +12,10 @@ public class AutoWarredApp {
 
     public AutoWarredApp(Storage storage) {
         this.storage = storage;
+    }
+
+    private void addAllListeners() {
+        storage.addAllListeners();
     }
 
     public static void run(Class<?> clazz) {

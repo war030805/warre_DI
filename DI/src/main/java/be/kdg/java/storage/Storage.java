@@ -10,24 +10,33 @@ import be.kdg.java.scan.ComponentScanner;
 import io.github.classgraph.ScanResult;
 
 public class Storage {
-    private final ComponentStorage components = new ComponentStorage();
-    private final ComponentStorage configurations = new ComponentStorage();
-    private final ComponentStorage controllers = new ComponentStorage();
+    private final ComponentStorage components;
+    private final ComponentStorage configurations;
+    private final ComponentStorage controllers;
 
-    private final DependencyStorage dependencyRelations = new DependencyStorage();
+    private final DependencyStorage dependencyRelations;
 
 
     public Storage(ScanResult results) {
+        this();
         addAll(results);
         makeAllDependencies(results);
         checkScanComponents();
-        addAllListeners();
     }
 
-    private void addAllListeners() {
-        ListenerManager listeners = ListenerManager.getInstance();
-        listeners.addListeners(controllers, dependencyRelations);
-        listeners.start();
+    private Storage() {
+        components = new ComponentStorage();
+        configurations = new ComponentStorage();
+        controllers = new ComponentStorage();
+        dependencyRelations = new DependencyStorage();
+    }
+
+    public Storage(ComponentStorage components, ComponentStorage configurations, ComponentStorage controllers,
+                   DependencyStorage dependencyRelations) {
+        this.components=components;
+        this.configurations=configurations;
+        this.controllers=controllers;
+        this.dependencyRelations=dependencyRelations;
     }
 
     private void makeAllDependencies(ScanResult results) {
@@ -52,4 +61,9 @@ public class Storage {
         return dependencyRelations.get(className).makeObject();
     }
 
+    public void addAllListeners() {
+        ListenerManager listeners = ListenerManager.getInstance();
+        listeners.addListeners(controllers, dependencyRelations);
+        listeners.start();
+    }
 }

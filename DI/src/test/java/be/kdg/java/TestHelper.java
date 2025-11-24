@@ -1,5 +1,6 @@
 package be.kdg.java;
 
+import be.kdg.java.listeners.ListenerManager;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ScanResult;
 
@@ -13,9 +14,5 @@ public class TestHelper {
                 .enableMethodInfo()
                 .acceptPackages(packageName)
                 .scan();
-    }
-
-    public static void restStatic() {
-
     }
 }

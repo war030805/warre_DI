@@ -129,7 +129,10 @@ public class DependencyCreator {
 
                 var configuration = makeOrGetComponent(c.getName(), namesSeen);
 
-                return new LionComponentDependencyRelations(method, dependencies, configuration);
+                var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration);
+
+                dependencyRelations.put(className, lionComponentDependencyRelations);
+                return lionComponentDependencyRelations;
             }
         }
         return null;
@@ -155,9 +158,9 @@ public class DependencyCreator {
         }
         //die gaat die zowizo vinden
         var component=makeOrGetComponent(interfaceImplementedClass.getName(), namesSeen);
-        var dependencies= new InterfaceComponentDependencyRelations(component, interfaceClassInfo);
-        dependencyRelations.put(name, dependencies);
-        return dependencies;
+        var interfaceComponentDependencyRelations= new InterfaceComponentDependencyRelations(component, interfaceClassInfo);
+        dependencyRelations.put(name, interfaceComponentDependencyRelations);
+        return interfaceComponentDependencyRelations;
     }
 
 

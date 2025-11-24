@@ -129,7 +129,6 @@ public class HttpListener extends Thread {
             }
         } catch (IOException e) {
             logger.error(e);
-            throw new AutoWarredException(e);
         }
     }
 
