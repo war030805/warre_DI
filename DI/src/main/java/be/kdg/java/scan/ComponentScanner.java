@@ -2,11 +2,11 @@ package be.kdg.java.scan;
 
 import be.kdg.java.annotations.AutoWarredApplication;
 import be.kdg.java.annotations.ComponentScan;
+import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.exceptions.NotExistsException;
 import be.kdg.java.storage.ComponentStorage;
 import be.kdg.java.storage.Storage;
 import io.github.classgraph.ClassGraph;
-import io.github.classgraph.ClassInfo;
 
 import java.util.HashSet;
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.Set;
 
 public class ComponentScanner {
 
-    private static final Set<ClassInfo> componentsScanned= new HashSet<>();
+    private static final Set<AutoWarredClassInfo> componentsScanned= new HashSet<>();
     public static Storage scanComponents(Class<?> clazz) {
 
         var scanCom=clazz.getAnnotation(ComponentScan.class);
@@ -29,15 +29,19 @@ public class ComponentScanner {
             packagee=scanCom.value();
         }
 
-        //niet closen
-        var scanResult = new ClassGraph()
+
+
+        try (var scanResult = new ClassGraph()
                 .enableClassInfo()
                 .enableAnnotationInfo()
                 .enableFieldInfo()
                 .enableMethodInfo()
                 .acceptPackages(packagee)
-                .scan();
-        return new Storage(scanResult);
+                .scan()) {
+
+            return new Storage(scanResult);
+        }
+
     }
 
     public static List<Storage> checkScanComponents(ComponentStorage components) {

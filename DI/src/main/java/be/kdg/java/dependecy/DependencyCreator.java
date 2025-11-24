@@ -2,6 +2,9 @@ package be.kdg.java.dependecy;
 
 import be.kdg.java.annotations.Autowired;
 import be.kdg.java.annotations.Lion;
+import be.kdg.java.classInfo.AutoWarredClassInfo;
+import be.kdg.java.classInfo.AutoWarredConstructorInfo;
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.component.ComponentDependencyRelations;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
@@ -11,11 +14,9 @@ import be.kdg.java.exceptions.UnambiguousInjectionException;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
-import io.github.classgraph.MethodInfo;
-import io.github.classgraph.MethodInfoList;
 import io.github.classgraph.ScanResult;
 
-import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 
 public class DependencyCreator {
@@ -36,17 +37,17 @@ public class DependencyCreator {
 
     public void makeAllDependencies() {
         components.keySet().forEach(className -> {
-            try {
-                makeOrGetComponent(className);
-            } catch (StackOverflowError e) {
-                logger.error("Stack overflow", e);
-                throw new CycleException("er is een cycle voor " + className, e);
-            }
+            makeOrGetComponent(className, new HashSet<>());
         });
 
     }
 
-    public ComponentMaker makeOrGetComponent(String className) {
+    public ComponentMaker makeOrGetComponent(String className, HashSet<String> namesSeen) {
+        if (namesSeen.contains(className)) {
+            throw new CycleException("er is een cycle voor " + className);
+        }
+
+        namesSeen.add(className);
         if (dependencyRelations.containsKey(className)) {
             return dependencyRelations.get(className);
         }
@@ -55,9 +56,9 @@ public class DependencyCreator {
 
         //het kan zijn dat het dan een lion is
         if (classInfo == null) {
-            return makeOrGetOtherComponent(className);
+            return makeOrGetOtherComponent(className, namesSeen);
         }
-        var dependencies = getConstructorDependencies(classInfo);
+        var dependencies = getConstructorDependencies(classInfo, namesSeen);
 
         var componentDependencyRelations = new ComponentDependencyRelations(dependencies, classInfo);
         dependencyRelations.put(className, componentDependencyRelations);
@@ -65,18 +66,18 @@ public class DependencyCreator {
     }
 
 
-    private ComponentMaker makeOrGetOtherComponent(String className) {
-        var componentMaker = makeLionComponent(className);
+    private ComponentMaker makeOrGetOtherComponent(String className, HashSet<String> namesSeen) {
+        var componentMaker = makeLionComponent(className, namesSeen);
         if (componentMaker != null) {
             return componentMaker;
         }
-        return makeInterfaceComponent(className);
+        return makeInterfaceComponent(className, namesSeen);
     }
 
 
-    private List<ComponentMaker> getConstructorDependencies(ClassInfo classInfo) {
+    private List<ComponentMaker> getConstructorDependencies(AutoWarredClassInfo classInfo, HashSet<String> namesSeen) {
 
-        var constructors = getConstructors(classInfo);
+        var constructors = getConstructors(classInfo, namesSeen);
 
         if (constructors.isEmpty()) {
             return List.of();
@@ -84,15 +85,19 @@ public class DependencyCreator {
 
         var constructor = constructors.getFirst();
 
-        return Arrays.stream(constructor.getParameterInfo())
-                .map(p -> makeOrGetComponent(p.getTypeSignatureOrTypeDescriptor().toString()))
+        //MethodParameterInfo
+        return constructor.getParameterInfo().stream()
+                .map(p -> makeOrGetComponent(p.getReturn(), namesSeen))
                 .toList();
     }
 
-    private static MethodInfoList getConstructors(ClassInfo classInfo) {
+    private static List<AutoWarredConstructorInfo> getConstructors(AutoWarredClassInfo classInfo,HashSet<String> namesSeen) {
+        //MethodInfoList
         var constructors = classInfo.getConstructorInfo();
 
-        var autoWiredConstructors = constructors.filter(ctorInfo -> ctorInfo.hasAnnotation(Autowired.class));
+        var autoWiredConstructors = constructors.stream()
+                .filter(ctorInfo -> ctorInfo.hasAnnotation(Autowired.class))
+                .toList();
 
         //als die meer dan 1 autowired heeft dan mogen er ook niet meer dan 1 normale constructors zijn
         if (autoWiredConstructors.size() > 1 && constructors.size() > 1) {
@@ -105,30 +110,32 @@ public class DependencyCreator {
         return constructors;
     }
 
-    public ComponentMaker makeLionComponent(String className) {
+    public ComponentMaker makeLionComponent(String className,HashSet<String> namesSeen) {
         for (var c : configurations.values()) {
 
-            var methods = c.getDeclaredMethodInfo().filter(f -> f.hasAnnotation(Lion.class));
+            var methods = c.getDeclaredMethodInfo().stream()
+                    .filter(f -> f.hasAnnotation(Lion.class))
+                    .toList();
 
-            for (MethodInfo method : methods) {
-                var mClassName = method.getTypeSignatureOrTypeDescriptor().getResultType().toString();
+            for (var method : methods) {
+                var mClassName = method.getTypeSignatureOrTypeDescriptor();
                 if (!mClassName.equals(className)) {
                     continue;
                 }
 
-                var dependencies = Arrays.stream(method.getParameterInfo())
-                        .map(p -> makeOrGetComponent(p.getTypeDescriptor().toString()))
+                var dependencies = method.getParameterInfo().stream()
+                        .map(p -> makeOrGetComponent(p.getReturn(), namesSeen))
                         .toList();
 
-                var configuration = makeOrGetComponent(c.getName());
+                var configuration = makeOrGetComponent(c.getName(), namesSeen);
 
                 return new LionComponentDependencyRelations(method, dependencies, configuration);
             }
         }
         return null;
     }
-    private ComponentMaker makeInterfaceComponent(String name) {
-        var interfaceClassInfo = results.getClassInfo(name);
+    private ComponentMaker makeInterfaceComponent(String name, HashSet<String> namesSeen) {
+        var interfaceClassInfo = AutoWarredClassInfo.create(results.getClassInfo(name));
         var classes=results.getClassesImplementing(name);
 
         if (classes.isEmpty()) {
@@ -147,7 +154,7 @@ public class DependencyCreator {
             interfaceImplementedClass = classes.getFirst();
         }
         //die gaat die zowizo vinden
-        var component=makeOrGetComponent(interfaceImplementedClass.getName());
+        var component=makeOrGetComponent(interfaceImplementedClass.getName(), namesSeen);
         var dependencies= new InterfaceComponentDependencyRelations(component, interfaceClassInfo);
         dependencyRelations.put(name, dependencies);
         return dependencies;

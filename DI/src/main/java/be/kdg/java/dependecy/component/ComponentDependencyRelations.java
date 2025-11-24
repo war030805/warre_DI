@@ -1,19 +1,20 @@
 package be.kdg.java.dependecy.component;
 
+import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.scope.ScopeManager;
 import be.kdg.java.scope.Scopes;
-import io.github.classgraph.ClassInfo;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
 
-public record ComponentDependencyRelations(List<ComponentMaker> dependencies,
-                                           ClassInfo classInfo) implements ComponentMaker {
+public record ComponentDependencyRelations(
+        List<ComponentMaker> dependencies,
+        AutoWarredClassInfo classInfo) implements ComponentMaker {
 
     private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(ComponentDependencyRelations.class);
 

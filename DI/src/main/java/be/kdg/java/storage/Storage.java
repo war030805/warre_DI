@@ -16,12 +16,10 @@ public class Storage {
 
     private final DependencyStorage dependencyRelations = new DependencyStorage();
 
-    private final ScanResult results;
 
     public Storage(ScanResult results) {
-        this.results = results;
-        addAll();
-        makeAllDependencies();
+        addAll(results);
+        makeAllDependencies(results);
         checkScanComponents();
         addAllListeners();
     }
@@ -32,7 +30,7 @@ public class Storage {
         listeners.start();
     }
 
-    private void makeAllDependencies() {
+    private void makeAllDependencies(ScanResult results) {
         new DependencyCreator(components, configurations, dependencyRelations, results).makeAllDependencies();
     }
 
@@ -44,7 +42,7 @@ public class Storage {
                     dependencyRelations.putAll(storage.dependencyRelations);
                 });
     }
-    private void addAll() {
+    private void addAll(ScanResult results) {
         components.addAll(results.getClassesWithAnnotation(Component.class).getStandardClasses());
         configurations.addAll(results.getClassesWithAnnotation(Configuration.class).getStandardClasses());
         controllers.addAll(results.getClassesWithAnnotation(Controller.class).getStandardClasses());

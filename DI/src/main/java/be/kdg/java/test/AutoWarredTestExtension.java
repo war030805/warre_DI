@@ -16,22 +16,21 @@ public class AutoWarredTestExtension implements BeforeAllCallback, TestInstanceF
     private static final String CONTEXT_KEY = "LION_CONTEXT";
 
 
-
     @Override
     public void beforeAll(ExtensionContext context) {
-        var scanResult = new ClassGraph()
+        try (var scanResult = new ClassGraph()
                 .enableClassInfo()
                 .enableAnnotationInfo()
                 .enableFieldInfo()
                 .enableMethodInfo()
                 .acceptPackages()
-                .scan();
+                .scan()) {
 
-
-        LogConfigure.configure();
-        var storage= new Storage(scanResult);
-        // In JUnit-store steken zodat we hem later terugvinden
-        context.getRoot().getStore(NAMESPACE).put(CONTEXT_KEY, storage);
+            LogConfigure.configure();
+            var storage = new Storage(scanResult);
+            // In JUnit-store steken zodat we hem later terugvinden
+            context.getRoot().getStore(NAMESPACE).put(CONTEXT_KEY, storage);
+        }
     }
 
     @Override

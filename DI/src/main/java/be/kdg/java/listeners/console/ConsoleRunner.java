@@ -1,14 +1,14 @@
 package be.kdg.java.listeners.console;
 
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.scope.Scopes;
-import io.github.classgraph.MethodInfo;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
-public record ConsoleRunner(ComponentMaker headClass, List<ComponentMaker> dependencies, MethodInfo methodInfo, String listenerStarter) implements Runnable {
+public record ConsoleRunner(ComponentMaker headClass, List<ComponentMaker> dependencies, AutoWarredMethodInfo methodInfo, String listenerStarter) implements Runnable {
 
     public Object activate() {
         var headObject= headClass.makeObject();

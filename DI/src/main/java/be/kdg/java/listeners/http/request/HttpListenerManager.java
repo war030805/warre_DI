@@ -3,15 +3,14 @@ package be.kdg.java.listeners.http.request;
 import be.kdg.java.annotations.RequestBody;
 import be.kdg.java.annotations.controller.RestController;
 import be.kdg.java.annotations.requestMapping.RequestMapping;
+import be.kdg.java.classInfo.AutoWarredClassInfo;
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.DependencyStorage;
 import be.kdg.java.listeners.http.request.handeler.HttpFullPathHandeler;
 import be.kdg.java.listeners.http.request.handeler.HttpHandeler;
 import be.kdg.java.listeners.http.request.handeler.HttpPathVariableHandeler;
 import be.kdg.java.storage.ComponentStorage;
-import io.github.classgraph.ClassInfo;
-import io.github.classgraph.MethodInfo;
 
-import java.util.Arrays;
 import java.util.stream.Stream;
 
 public class HttpListenerManager {
@@ -24,14 +23,14 @@ public class HttpListenerManager {
         return new HttpListener(8090, listeners);
     }
 
-    private static Stream<HttpHandeler> getHttpHandelers(ClassInfo classInfo, DependencyStorage dependencyRelations) {
+    private static Stream<HttpHandeler> getHttpHandelers(AutoWarredClassInfo classInfo, DependencyStorage dependencyRelations) {
         return classInfo.getDeclaredMethodInfo()
                 .stream()
                 .filter(m -> m.hasAnnotation(RequestMapping.class))
                 .map(m -> makeHttpHandeler(classInfo, m, dependencyRelations));
     }
 
-    private static HttpHandeler makeHttpHandeler(ClassInfo classInfo, MethodInfo methodInfo,
+    private static HttpHandeler makeHttpHandeler(AutoWarredClassInfo classInfo, AutoWarredMethodInfo methodInfo,
                                                  DependencyStorage dependencyRelations) {
 
         var headAnnotation= classInfo.loadClass().getAnnotation(RequestMapping.class);
@@ -47,7 +46,7 @@ public class HttpListenerManager {
 
         String fullPath= headPath+ path;
 
-        var bodyParams=Arrays.stream(methodInfo.getParameterInfo())
+        var bodyParams=methodInfo.getParameterInfo().stream()
                 .filter(p -> p.hasAnnotation(RequestBody.class))
                 .toList();
 
@@ -58,7 +57,6 @@ public class HttpListenerManager {
         Class<?> methodParameterInfo= null;
 
         if(!bodyParams.isEmpty()){
-//            var bodyParamInfo = bodyParams.getFirst();
 
             var params= reflectiveMethod.getParameters();
             for (java.lang.reflect.Parameter param : params) {

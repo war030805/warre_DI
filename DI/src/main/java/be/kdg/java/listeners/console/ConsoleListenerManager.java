@@ -2,12 +2,11 @@ package be.kdg.java.listeners.console;
 
 import be.kdg.java.annotations.ConsoleInputMapping;
 import be.kdg.java.annotations.controller.ConsoleController;
+import be.kdg.java.classInfo.AutoWarredClassInfo;
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.DependencyStorage;
 import be.kdg.java.storage.ComponentStorage;
-import io.github.classgraph.ClassInfo;
-import io.github.classgraph.MethodInfo;
 
-import java.util.Arrays;
 import java.util.stream.Stream;
 
 public class ConsoleListenerManager {
@@ -21,21 +20,21 @@ public class ConsoleListenerManager {
         return new ConsoleListener(listeners);
     }
 
-    private static Stream<ConsoleRunner> getListeners(ClassInfo classInfo, DependencyStorage dependencyRelations) {
+    private static Stream<ConsoleRunner> getListeners(AutoWarredClassInfo classInfo, DependencyStorage dependencyRelations) {
         return classInfo.getDeclaredMethodInfo()
                 .stream()
                 .filter(m -> m.hasAnnotation(ConsoleInputMapping.class))
                 .map(m -> makeListener(classInfo, m, dependencyRelations));
     }
 
-    private static ConsoleRunner makeListener(ClassInfo classInfo, MethodInfo methodInfo, DependencyStorage dependencyRelations) {
+    private static ConsoleRunner makeListener(AutoWarredClassInfo classInfo, AutoWarredMethodInfo methodInfo, DependencyStorage dependencyRelations) {
         var annotation=methodInfo.loadClassAndGetMethod().getAnnotation(ConsoleInputMapping.class);
         var value= annotation.value();
         var name= classInfo.getName();
         var headClass= dependencyRelations.get(name);
 
-        var dependencies = Arrays.stream(methodInfo.getParameterInfo())
-                .map(p -> dependencyRelations.get(p.getTypeDescriptor().toString()))
+        var dependencies = methodInfo.getParameterInfo().stream()
+                .map(p -> dependencyRelations.get(p.getReturn()))
                 .toList();
 
         return new ConsoleRunner(headClass, dependencies, methodInfo, value);

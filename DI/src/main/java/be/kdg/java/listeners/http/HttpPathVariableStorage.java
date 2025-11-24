@@ -1,6 +1,5 @@
 package be.kdg.java.listeners.http;
 
-import be.kdg.java.exceptions.HttpException;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
 import be.kdg.java.listeners.http.request.handeler.HttpHandeler;
 import be.kdg.java.listeners.http.request.handeler.HttpPathVariableHandeler;

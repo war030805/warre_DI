@@ -1,12 +1,12 @@
 package be.kdg.java.listeners.http.request.handeler;
 
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
 import be.kdg.java.listeners.http.request.data.RequestMethod;
 import be.kdg.java.listeners.http.response.HttpResponse;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.parsing.json.GsonParser;
-import io.github.classgraph.MethodInfo;
 
 import java.lang.reflect.InvocationTargetException;
 
@@ -15,7 +15,7 @@ public class HttpFullPathHandeler extends HttpHandeler {
 
     private static final AutoWarredLogger logger= AutoWarredLogger.getLogger(HttpFullPathHandeler.class);
 
-    public HttpFullPathHandeler(RequestMethod requestMethod, ComponentMaker headClass, MethodInfo methodInfo, Class<?> bodyParam, String path) {
+    public HttpFullPathHandeler(RequestMethod requestMethod, ComponentMaker headClass, AutoWarredMethodInfo methodInfo, Class<?> bodyParam, String path) {
         super(requestMethod, headClass, methodInfo, bodyParam);
         this.path = path;
     }

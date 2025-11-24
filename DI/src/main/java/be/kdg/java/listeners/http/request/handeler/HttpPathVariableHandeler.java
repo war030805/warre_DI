@@ -1,6 +1,7 @@
 package be.kdg.java.listeners.http.request.handeler;
 
 import be.kdg.java.annotations.PathVariable;
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
@@ -11,7 +12,6 @@ import be.kdg.java.listeners.http.request.handeler.pathVariable.VariablePathVari
 import be.kdg.java.listeners.http.response.HttpResponse;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.parsing.json.GsonParser;
-import io.github.classgraph.MethodInfo;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -34,17 +34,11 @@ public class HttpPathVariableHandeler extends HttpHandeler {
     private final int parameterLengt;
 
 
-    public HttpPathVariableHandeler(RequestMethod requestMethod, ComponentMaker headClass, MethodInfo methodInfo,
+    public HttpPathVariableHandeler(RequestMethod requestMethod, ComponentMaker headClass, AutoWarredMethodInfo methodInfo,
                                     Class<?> bodyParam, String path) {
         super(requestMethod, headClass, methodInfo, bodyParam);
 
         pathVariableSavers = new ArrayList<>();
-//        pathVariableSavers= Arrays.stream(path.split("/"))
-//                .map(pathVariable -> {
-//                    var pathVar=makePathVariable(pathVariable, methodInfo);
-//                    return pathVar;
-//                })
-//                .toList();
 
         var pathParts = path.split("/");
         for (int i = 0; i < pathParts.length; i++) {
@@ -75,7 +69,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
 
     }
 
-    private PathVariableSaver makePathVariable(String pathPart, MethodInfo methodInfo, int index) {
+    private PathVariableSaver makePathVariable(String pathPart, AutoWarredMethodInfo methodInfo, int index) {
 
         if (!pathPart.startsWith("{") || !pathPart.endsWith("}")) {
             return new StringPathVariableSaver(pathPart, index);

@@ -1,12 +1,12 @@
 package be.kdg.java.dependecy.inteface;
 
+import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.scope.Scopes;
-import io.github.classgraph.ClassInfo;
 
 public record InterfaceComponentDependencyRelations(
         ComponentMaker parent,
-        ClassInfo interfaceClassInfo) implements ComponentMaker {
+        AutoWarredClassInfo interfaceClassInfo) implements ComponentMaker {
 
     @Override
     public Object makeObject() {

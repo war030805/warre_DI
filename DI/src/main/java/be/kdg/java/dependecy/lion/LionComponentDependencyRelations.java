@@ -1,18 +1,17 @@
 package be.kdg.java.dependecy.lion;
 
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.scope.Scopes;
-import io.github.classgraph.MethodInfo;
-import io.github.classgraph.TypeSignature;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
 
-public record LionComponentDependencyRelations(MethodInfo methodInfo, List<ComponentMaker> dependencies,
+public record LionComponentDependencyRelations(AutoWarredMethodInfo methodInfo, List<ComponentMaker> dependencies,
                                                ComponentMaker configuration) implements ComponentMaker {
 
 
@@ -34,6 +33,7 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
         logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(args)));
         try {
             var confO=configuration.makeObject();
+            //Method
             var o= methodInfo.loadClassAndGetMethod().invoke(confO, args);
             return InterceptionManager.addIntercept(o, classes, args);
         }  catch (IllegalAccessException | InvocationTargetException e) {
@@ -45,7 +45,7 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
 
     @Override
     public String getName() {
-        return getTypeSignature().toString();
+        return getTypeSignature();
     }
 
     @Override
@@ -58,8 +58,8 @@ public record LionComponentDependencyRelations(MethodInfo methodInfo, List<Compo
         dependencies.forEach(c -> c.destroy(scopes));
     }
 
-    public TypeSignature getTypeSignature() {
-        return methodInfo.getTypeSignatureOrTypeDescriptor().getResultType();
+    public String getTypeSignature() {
+        return methodInfo.getTypeSignatureOrTypeDescriptor();
     }
 
 }

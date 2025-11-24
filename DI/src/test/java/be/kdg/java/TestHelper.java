@@ -14,4 +14,8 @@ public class TestHelper {
                 .acceptPackages(packageName)
                 .scan();
     }
+
+    public static void restStatic() {
+
+    }
 }
