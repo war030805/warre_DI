@@ -12,6 +12,7 @@ public class AutoWarredApp {
 
     public AutoWarredApp(Storage storage) {
         this.storage = storage;
+        addAllListeners();
     }
 
     private void addAllListeners() {

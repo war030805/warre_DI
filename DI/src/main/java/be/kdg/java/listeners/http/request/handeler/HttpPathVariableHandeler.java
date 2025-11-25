@@ -12,6 +12,8 @@ import be.kdg.java.listeners.http.request.handeler.pathVariable.VariablePathVari
 import be.kdg.java.listeners.http.response.HttpResponse;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.parsing.json.GsonParser;
+import be.kdg.java.scope.ScopeManager;
+import be.kdg.java.scope.Scopes;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -132,6 +134,9 @@ public class HttpPathVariableHandeler extends HttpHandeler {
 
         try {
             var object = methodInfo.loadClassAndGetMethod().invoke(headObject, args);
+
+            ScopeManager.destroy(Scopes.REQUEST);
+
             if (object instanceof HttpResponse httpResponse) {
                 return httpResponse;
             }

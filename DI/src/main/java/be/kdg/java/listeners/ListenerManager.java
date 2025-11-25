@@ -7,6 +7,8 @@ import be.kdg.java.storage.ComponentStorage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class ListenerManager {
 
@@ -14,6 +16,11 @@ public class ListenerManager {
     private final List<Runnable> listeners = new ArrayList<>();
     private final List<Thread> threads = new ArrayList<>();
 
+    private final ExecutorService executor;
+
+    public ListenerManager() {
+        this.executor = Executors.newFixedThreadPool(10);
+    }
 
     public void addListeners(ComponentStorage controllers, DependencyStorage dependencyRelations) {
         listeners.add(ConsoleListenerManager.makeConsoleListener(controllers, dependencyRelations));
@@ -38,5 +45,9 @@ public class ListenerManager {
             instance = new ListenerManager();
         }
         return instance;
+    }
+
+    public void submit(Runnable runnable) {
+        executor.submit(runnable);
     }
 }

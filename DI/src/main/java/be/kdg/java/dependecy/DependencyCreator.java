@@ -43,22 +43,21 @@ public class DependencyCreator {
     }
 
     public ComponentMaker makeOrGetComponent(String className, HashSet<String> namesSeen) {
-        if (namesSeen.contains(className)) {
-            throw new CycleException("er is een cycle voor " + className);
-        }
-
-        namesSeen.add(className);
         if (dependencyRelations.containsKey(className)) {
             return dependencyRelations.get(className);
         }
 
+        if (namesSeen.contains(className)) {
+            throw new CycleException("er is een cycle voor " + className);
+        }
+        namesSeen.add(className);
         var classInfo = components.get(className);
 
         //het kan zijn dat het dan een lion is
         if (classInfo == null) {
             return makeOrGetOtherComponent(className, namesSeen);
         }
-        var dependencies = getConstructorDependencies(classInfo, namesSeen);
+        var dependencies = getConstructorDependencies(classInfo, new HashSet<>(namesSeen));
 
         var componentDependencyRelations = new ComponentDependencyRelations(dependencies, classInfo);
         dependencyRelations.put(className, componentDependencyRelations);
@@ -87,7 +86,7 @@ public class DependencyCreator {
 
         //MethodParameterInfo
         return constructor.getParameterInfo().stream()
-                .map(p -> makeOrGetComponent(p.getReturn(), namesSeen))
+                .map(p -> makeOrGetComponent(p.getReturn(), new HashSet<>(namesSeen)))
                 .toList();
     }
 
@@ -124,10 +123,10 @@ public class DependencyCreator {
                 }
 
                 var dependencies = method.getParameterInfo().stream()
-                        .map(p -> makeOrGetComponent(p.getReturn(), namesSeen))
+                        .map(p -> makeOrGetComponent(p.getReturn(), new HashSet<>(namesSeen)))
                         .toList();
 
-                var configuration = makeOrGetComponent(c.getName(), namesSeen);
+                var configuration = makeOrGetComponent(c.getName(), new HashSet<>(namesSeen));
 
                 var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration);
 
@@ -157,7 +156,7 @@ public class DependencyCreator {
             interfaceImplementedClass = classes.getFirst();
         }
         //die gaat die zowizo vinden
-        var component=makeOrGetComponent(interfaceImplementedClass.getName(), namesSeen);
+        var component=makeOrGetComponent(interfaceImplementedClass.getName(), new HashSet<>(namesSeen));
         var interfaceComponentDependencyRelations= new InterfaceComponentDependencyRelations(component, interfaceClassInfo);
         dependencyRelations.put(name, interfaceComponentDependencyRelations);
         return interfaceComponentDependencyRelations;
