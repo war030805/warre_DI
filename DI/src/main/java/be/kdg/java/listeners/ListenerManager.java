@@ -18,7 +18,7 @@ public class ListenerManager {
 
     private final ExecutorService executor;
 
-    public ListenerManager() {
+    private ListenerManager() {
         this.executor = Executors.newFixedThreadPool(10);
     }
 

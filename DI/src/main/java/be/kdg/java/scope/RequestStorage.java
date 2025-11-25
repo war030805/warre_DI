@@ -1,6 +1,6 @@
 package be.kdg.java.scope;
 
-public class RequestStorage {
+public abstract class RequestStorage {
     private static final ThreadLocal<SingletonStorage> storage = new ThreadLocal<>();
 
     public static void add(Object obj, Class<?> clazz) {

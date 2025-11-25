@@ -4,7 +4,7 @@ import be.kdg.java.logger.formatter.SmallLogFormatter;
 
 import java.util.logging.*;
 
-public class LogConfigure {
+public abstract class LogConfigure {
 
     public static void configure() {
         // Reset alle bestaande JUL-configuratie

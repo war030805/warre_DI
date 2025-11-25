@@ -7,6 +7,7 @@ import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.scope.ScopeManager;
 import be.kdg.java.scope.Scopes;
+import be.kdg.java.value.ValueStorage;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
@@ -42,7 +43,12 @@ public record ComponentDependencyRelations(
         if (dependencies.isEmpty()) {
             try {
                 o = c.getDeclaredConstructor().newInstance(args);
+
+                ValueStorage.setValues(o,classInfo);
+
                 o= InterceptionManager.addIntercept(o, classes, args);
+
+
 
                 ScopeManager.add(o,loadClass());
                 return o;

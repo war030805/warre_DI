@@ -4,10 +4,10 @@ import be.kdg.java.annotations.Autowired;
 import be.kdg.java.annotations.Lion;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredConstructorInfo;
-import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.component.ComponentDependencyRelations;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
+import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.exceptions.CycleException;
 import be.kdg.java.exceptions.NotExistsException;
 import be.kdg.java.exceptions.UnambiguousInjectionException;
@@ -76,10 +76,10 @@ public class DependencyCreator {
 
     private List<ComponentMaker> getConstructorDependencies(AutoWarredClassInfo classInfo, HashSet<String> namesSeen) {
 
-        var constructors = getConstructors(classInfo, namesSeen);
+        var constructors = getConstructors(classInfo);
 
         if (constructors.isEmpty()) {
-            return List.of();
+            throw new AutoWarredException(classInfo.getName() + " has no available constructors");
         }
 
         var constructor = constructors.getFirst();
@@ -90,7 +90,7 @@ public class DependencyCreator {
                 .toList();
     }
 
-    private static List<AutoWarredConstructorInfo> getConstructors(AutoWarredClassInfo classInfo,HashSet<String> namesSeen) {
+    private static List<AutoWarredConstructorInfo> getConstructors(AutoWarredClassInfo classInfo) {
         //MethodInfoList
         var constructors = classInfo.getConstructorInfo();
 
@@ -128,7 +128,8 @@ public class DependencyCreator {
 
                 var configuration = makeOrGetComponent(c.getName(), new HashSet<>(namesSeen));
 
-                var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration);
+                var classInfo = AutoWarredClassInfo.create(results.getClassInfo(className));
+                var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration, classInfo);
 
                 dependencyRelations.put(className, lionComponentDependencyRelations);
                 return lionComponentDependencyRelations;
@@ -149,7 +150,7 @@ public class DependencyCreator {
             throw new UnambiguousInjectionException("there are to manny class that implements with name " + name);
         }
 
-        ClassInfo interfaceImplementedClass = null;
+        ClassInfo interfaceImplementedClass;
         if (classes.size() > 1) {
             interfaceImplementedClass = autowired.getFirst();
         } else {

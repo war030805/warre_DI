@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class ComponentScanner {
+public abstract class ComponentScanner {
 
     private static final Set<AutoWarredClassInfo> componentsScanned= new HashSet<>();
     public static Storage scanComponents(Class<?> clazz) {

@@ -5,7 +5,7 @@ import com.google.gson.GsonBuilder;
 
 import java.time.LocalDate;
 
-public class GsonParser {
+public abstract class GsonParser {
     public static String getJson(Object o) {
         Gson gson = getGson();
         return gson.toJson(o);

@@ -26,6 +26,8 @@ public class AutoWarredApp {
         instance=new AutoWarredApp(ComponentScanner.scanComponents(clazz));
 
         LogConfigure.configure();
+
+
     }
 
 

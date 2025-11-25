@@ -5,8 +5,8 @@ import be.kdg.java.annotations.scope.Singleton;
 
 import static be.kdg.java.util.annotation.AnnotationUtil.hasClassAnnotation;
 
-public class ScopeManager {
-    private static SingletonStorage singletonStorage= new SingletonStorage();
+public abstract class ScopeManager {
+    private static final SingletonStorage singletonStorage= new SingletonStorage();
 
     public static synchronized void add(Object object, Class<?> clazz) {
         if (hasClassAnnotation(clazz, Singleton.class)) {

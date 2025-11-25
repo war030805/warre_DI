@@ -10,17 +10,25 @@ import be.kdg.java.listeners.http.request.handeler.HttpFullPathHandeler;
 import be.kdg.java.listeners.http.request.handeler.HttpHandeler;
 import be.kdg.java.listeners.http.request.handeler.HttpPathVariableHandeler;
 import be.kdg.java.storage.ComponentStorage;
+import be.kdg.java.value.ValueStorage;
 
 import java.util.stream.Stream;
 
-public class HttpListenerManager {
+public abstract class HttpListenerManager {
     public static HttpListener makeHttpListener(ComponentStorage controllers,DependencyStorage dependencyRelations) {
         var listeners= controllers.values()
                 .stream()
                 .filter(c -> c.hasAnnotation(RestController.class))
                 .flatMap(c -> getHttpHandelers(c, dependencyRelations))
                 .toList();
-        return new HttpListener(8090, listeners);
+
+        try {
+            var port= Integer.parseInt(ValueStorage.getValue("server.port"));
+
+            return new HttpListener(port, listeners);
+        } catch (NumberFormatException e) {
+            return new HttpListener(8090, listeners);
+        }
     }
 
     private static Stream<HttpHandeler> getHttpHandelers(AutoWarredClassInfo classInfo, DependencyStorage dependencyRelations) {

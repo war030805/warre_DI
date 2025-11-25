@@ -9,6 +9,8 @@ import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
 import be.kdg.java.exceptions.CycleException;
 import be.kdg.java.logger.LogConfigure;
+import be.kdg.java.testClasses.autoWired.AutoWiredDep1;
+import be.kdg.java.testClasses.autoWired.AutoWiredDep2;
 import be.kdg.java.testClasses.interfaceDependencies.ImplementingDep1;
 import be.kdg.java.testClasses.interfaceDependencies.InterfaceDep1;
 import be.kdg.java.testClasses.interfaceDependencies.InterfaceTestDep1;
@@ -21,6 +23,7 @@ import java.util.List;
 
 import static be.kdg.java.interception.InterceptionManager.addIntercept;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class StorageTest {
@@ -113,7 +116,8 @@ public class StorageTest {
             var depRelationsTestDep2= new LionComponentDependencyRelations(
                     AutoWarredMethodInfo.create(confLionMethod),
                     List.of(),
-                    depRelationsConf
+                    depRelationsConf,
+                    AutoWarredClassInfo.create(testDep2)
                     );
 
             var depRelationsTestDep1= new ComponentDependencyRelations(List.of(depRelationsTestDep2),
@@ -142,7 +146,6 @@ public class StorageTest {
             var object= storage.makeObject(pack+".InterfaceTestDep1");
 
             // Assert
-
             var implementingDep1=(ImplementingDep1) addIntercept(new ImplementingDep1(),new Class<?>[0], new Object[0]);
             var interfaceTestDep1= addIntercept(
                     new InterfaceTestDep1(implementingDep1),
@@ -179,6 +182,75 @@ public class StorageTest {
             assertThat(object)
                     .usingRecursiveComparison()
                     .isEqualTo(interfaceTestDep1);
+        }
+    }
+
+    @Test
+    public void shouldCreateOneObjectWithSingleton() {
+        // Arrange
+        var pack="be.kdg.java.testClasses.singleton";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            var storage= new Storage(scan);
+
+            // Act
+            var object= storage.makeObject(pack+".SingletonTester");
+            var object2= storage.makeObject(pack+".SingletonTester");
+
+            // assert
+            assertSame(object, object2);
+        }
+    }
+
+    @Test
+    public void shouldMakeDepAutoWired() {
+        // arrange
+        var pack="be.kdg.java.testClasses.autoWired";
+
+        try (var scan= TestHelper.scanPackage(pack)) {
+
+            // act
+            var storage= new Storage(scan);
+
+
+            // Assert
+            var components= new ComponentStorage();
+
+            var autoWiredDep1ClassInfo= scan.getClassInfo(pack+".AutoWiredDep1");
+            var autoWiredDep2ClassInfo= scan.getClassInfo(pack+".AutoWiredDep2");
+
+            components.addAll(List.of(autoWiredDep1ClassInfo,autoWiredDep2ClassInfo));
+
+            ComponentStorage configurations= new ComponentStorage();
+
+            DependencyStorage dependencyStorage= new DependencyStorage();
+
+
+            var depRelationsAutoWiredDep2=
+                    new ComponentDependencyRelations(List.of(),AutoWarredClassInfo.create(autoWiredDep2ClassInfo));
+
+            var depRelationsAutoWiredDep1=
+                    new ComponentDependencyRelations(List.of(depRelationsAutoWiredDep2),AutoWarredClassInfo.create(autoWiredDep1ClassInfo));
+
+
+            dependencyStorage.put(autoWiredDep1ClassInfo.getName(), depRelationsAutoWiredDep1);
+            dependencyStorage.put(autoWiredDep2ClassInfo.getName(), depRelationsAutoWiredDep2);
+
+            var testStorage= new Storage(components,configurations, new ComponentStorage(),dependencyStorage);
+
+
+            assertThat(storage)
+                    .usingRecursiveComparison()
+                    .isEqualTo(testStorage);
+
+            var autoWiredDep2= (AutoWiredDep2) addIntercept(new AutoWiredDep2(),new Class<?>[0], new Object[0]);
+
+            var autoWiredDep1= addIntercept(new AutoWiredDep1(autoWiredDep2),new Class<?>[]{AutoWiredDep2.class}, new Object[]{autoWiredDep2});
+
+            var object= testStorage.makeObject(pack+".AutoWiredDep1");
+
+            assertThat(object)
+                    .usingRecursiveComparison()
+                    .isEqualTo(autoWiredDep1);
         }
     }
 

@@ -1,6 +1,6 @@
 package be.kdg.java.listeners.http;
 
-public class ContentTypeStorage {
+public abstract class ContentTypeStorage {
     private static final ThreadLocal<String> storage = new ThreadLocal<>();
 
     public static void set(String contentType) {

@@ -8,10 +8,11 @@ import java.util.List;
 
 public record AutoWarredMethodInfo(
         List<AutoWarredAnnotationInfo> annotationInfoList,
-        String returnType,
+        String returnTypeStr,
         List<AutoWarredParameterInfo> parameterInfos,
         Method method,
-        String name
+        String name,
+        Class<?> returnType
 ) {
 
     public boolean hasAnnotation(Class<?> clazz) {
@@ -26,12 +27,13 @@ public record AutoWarredMethodInfo(
                 methodInfo.getTypeSignatureOrTypeDescriptor().getResultType().toString(),
                 Arrays.stream(methodInfo.getParameterInfo()).map(AutoWarredParameterInfo::create).toList(),
                 methodInfo.loadClassAndGetMethod(),
-                methodInfo.getName()
+                methodInfo.getName(),
+                methodInfo.loadClassAndGetMethod().getReturnType()
         );
     }
 
     public String getTypeSignatureOrTypeDescriptor() {
-        return returnType;
+        return returnTypeStr;
     }
 
     public List<AutoWarredParameterInfo> getParameterInfo() {

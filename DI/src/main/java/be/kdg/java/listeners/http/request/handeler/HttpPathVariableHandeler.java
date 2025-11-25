@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static be.kdg.java.listeners.http.request.handeler.pathVariable.VariablePathVariableSaver.parsePathVariable;
+import static be.kdg.java.parsing.data.ParseData.parseStringToObject;
 
 public class HttpPathVariableHandeler extends HttpHandeler {
 
@@ -164,7 +164,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
             }
             var pathPart = pathParts[parameter.getIndex()];
 
-            args[i] = parsePathVariable(pathPart);
+            args[i] = parseStringToObject(pathPart);
         }
 
 

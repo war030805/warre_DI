@@ -9,7 +9,7 @@ import be.kdg.java.storage.ComponentStorage;
 
 import java.util.stream.Stream;
 
-public class ConsoleListenerManager {
+public abstract class ConsoleListenerManager {
 
     public static ConsoleListener makeConsoleListener(ComponentStorage controllers, DependencyStorage dependencyRelations) {
         var listeners= controllers.values()

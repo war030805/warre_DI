@@ -38,27 +38,24 @@ public record HttpResponse(HttpStatus statusCode, Object body, String contentTyp
         // 3. Reason phrase (pas aan indien je HttpStatus.getReasonPhrase() hebt)
         String reasonPhrase = statusCode.name().replace('_', ' '); // bv. OK, NOT FOUND
 
-        var sb = new StringBuilder();
-
         // 4. Status line — LET OP SPATIE NA "HTTP/1.1"
-        sb.append("HTTP/1.1 ")
-                .append(statusCode.getValue())   // 200, 404, ...
-                .append(" ")
-                .append(reasonPhrase)            // OK, NOT FOUND, ...
-                .append("\r\n");
 
-        // 5. Headers
-        sb.append("Content-Type: ").append(ct).append("\r\n");
-        sb.append("Content-Length: ").append(bodyBytes.length).append("\r\n");
-        // eventueel:
-        // sb.append("Connection: close\r\n");
+        return "HTTP/1.1 " +
+                statusCode.getValue() +   // 200, 404, ...
+                " " +
+                reasonPhrase +            // OK, NOT FOUND, ...
+                "\r\n" +
 
-        // 6. Lege regel scheidt headers van body
-        sb.append("\r\n");
+                // 5. Headers
+                "Content-Type: " + ct + "\r\n" +
+                "Content-Length: " + bodyBytes.length + "\r\n" +
+                // eventueel:
+                // sb.append("Connection: close\r\n");
 
-        // 7. Body
-        sb.append(bodyString);
+                // 6. Lege regel scheidt headers van body
+                "\r\n" +
 
-        return sb.toString();
+                // 7. Body
+                bodyString;
     }
 }

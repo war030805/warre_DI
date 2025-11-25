@@ -1,6 +1,5 @@
 package be.kdg.java.listeners.http.request;
 
-import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.listeners.ListenerManager;
 import be.kdg.java.listeners.http.HttpPathVariableStorage;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
