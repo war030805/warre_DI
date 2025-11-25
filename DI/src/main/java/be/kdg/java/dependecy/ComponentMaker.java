@@ -8,6 +8,4 @@ public interface ComponentMaker {
     String getName();
 
     Class<?> loadClass();
-
-    void destroy(Scopes scopes);
 }

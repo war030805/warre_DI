@@ -53,11 +53,6 @@ public record LionComponentDependencyRelations(AutoWarredMethodInfo methodInfo, 
         return methodInfo.loadClassAndGetMethod().getReturnType();
     }
 
-    @Override
-    public void destroy(Scopes scopes) {
-        dependencies.forEach(c -> c.destroy(scopes));
-    }
-
     public String getTypeSignature() {
         return methodInfo.getTypeSignatureOrTypeDescriptor();
     }

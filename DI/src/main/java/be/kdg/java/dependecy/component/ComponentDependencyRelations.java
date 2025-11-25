@@ -75,11 +75,4 @@ public record ComponentDependencyRelations(
     public Class<?> loadClass() {
         return classInfo.loadClass();
     }
-
-    @Override
-    public void destroy(Scopes scopes) {
-        ScopeManager.destroy(scopes, loadClass());
-
-        dependencies.forEach(c -> c.destroy(scopes));
-    }
 }

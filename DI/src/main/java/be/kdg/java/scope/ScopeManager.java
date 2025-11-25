@@ -25,7 +25,7 @@ public class ScopeManager {
         return null;
     }
 
-    public static synchronized void destroy(Scopes scopes, Class<?> clazz) {
+    public static synchronized void destroy(Scopes scopes) {
         switch (scopes) {
             case REQUEST: RequestStorage.remove(); break;
             default: throw new IllegalArgumentException("Unsupported destroy of scope " + scopes);

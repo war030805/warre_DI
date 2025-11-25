@@ -22,9 +22,4 @@ public record InterfaceComponentDependencyRelations(
     public Class<?> loadClass() {
         return interfaceClassInfo.loadClass();
     }
-
-    @Override
-    public void destroy(Scopes scopes) {
-        parent.destroy(scopes);
-    }
 }

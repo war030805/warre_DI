@@ -4,10 +4,10 @@ import be.kdg.java.annotations.Configuration;
 import be.kdg.java.annotations.Lion;
 
 @Configuration
-public class Conf {
+public class LionConf {
 
     @Lion
-    public TestDep2 testDep2() {
-        return new TestDep2();
+    public LionTestDep2 testDep2() {
+        return new LionTestDep2();
     }
 }

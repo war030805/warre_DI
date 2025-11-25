@@ -3,6 +3,7 @@ package be.kdg.java.listeners.console;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
+import be.kdg.java.scope.ScopeManager;
 import be.kdg.java.scope.Scopes;
 
 import java.lang.reflect.InvocationTargetException;
@@ -38,6 +39,6 @@ public record ConsoleRunner(ComponentMaker headClass, List<ComponentMaker> depen
     }
 
     public void destroy(Scopes scopes) {
-        headClass.destroy(scopes);
+        ScopeManager.destroy(scopes);
     }
 }

@@ -8,10 +8,16 @@ import be.kdg.java.dependecy.component.ComponentDependencyRelations;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
 import be.kdg.java.exceptions.CycleException;
+import be.kdg.java.testClasses.interfaceDependencies.ImplementingDep1;
+import be.kdg.java.testClasses.interfaceDependencies.InterfaceDep1;
+import be.kdg.java.testClasses.interfaceDependencies.InterfaceTestDep1;
+import be.kdg.java.testClasses.lionDependecies.LionTestDep1;
+import be.kdg.java.testClasses.lionDependecies.LionTestDep2;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static be.kdg.java.interception.InterceptionManager.addIntercept;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -39,7 +45,7 @@ public class StorageTest {
 
 
             var implementingDep1=scan.getClassInfo(pack+".ImplementingDep1");
-            var testDep1=scan.getClassInfo(pack+".TestDep1");
+            var testDep1=scan.getClassInfo(pack+".InterfaceTestDep1");
             var interfaceDep1=scan.getClassInfo(pack+".InterfaceDep1");
 
             components.addAll(List.of(implementingDep1,testDep1));
@@ -81,9 +87,9 @@ public class StorageTest {
             // Assert
             var components= new ComponentStorage();
 
-            var conf= scan.getClassInfo(pack+".Conf");
-            var testDep1=scan.getClassInfo(pack+".TestDep1");
-            var testDep2=scan.getClassInfo(pack+".TestDep2");
+            var conf= scan.getClassInfo(pack+".LionConf");
+            var testDep1=scan.getClassInfo(pack+".LionTestDep1");
+            var testDep2=scan.getClassInfo(pack+".LionTestDep2");
 
             components.addAll(List.of(conf,testDep1));
 
@@ -115,6 +121,57 @@ public class StorageTest {
             assertThat(storage)
                     .usingRecursiveComparison()
                     .isEqualTo(testStorage);
+        }
+    }
+
+    @Test
+    public void shouldCreateObjectWithDependenciesInterface() {
+        // Arrange
+        var pack="be.kdg.java.testClasses.interfaceDependencies";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            var storage= new Storage(scan);
+
+            // Act
+            var object= storage.makeObject(pack+".InterfaceTestDep1");
+
+            // Assert
+
+            var implementingDep1=(ImplementingDep1) addIntercept(new ImplementingDep1(),new Class<?>[0], new Object[0]);
+            var interfaceTestDep1= addIntercept(
+                    new InterfaceTestDep1(implementingDep1),
+                    new Class<?>[]{InterfaceDep1.class},
+                    new Object[]{implementingDep1});
+
+
+            assertThat(object)
+                    .usingRecursiveComparison()
+                    .isEqualTo(interfaceTestDep1);
+        }
+    }
+
+    @Test
+    public void shouldCreateObjectWithDependenciesLion() {
+        // Arrange
+        var pack="be.kdg.java.testClasses.lionDependecies";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            var storage= new Storage(scan);
+
+            // Act
+            var object= storage.makeObject(pack+".LionTestDep1");
+
+            // Assert
+
+            var lionTestDep2=(LionTestDep2) addIntercept(new LionTestDep2(),new Class<?>[0], new Object[0]);
+
+            var interfaceTestDep1= addIntercept(
+                    new LionTestDep1(lionTestDep2),
+                    new Class<?>[]{LionTestDep2.class},
+                    new Object[]{lionTestDep2});
+
+
+            assertThat(object)
+                    .usingRecursiveComparison()
+                    .isEqualTo(interfaceTestDep1);
         }
     }
 

@@ -1,5 +1,5 @@
 package be.kdg.java.testClasses.lionDependecies;
 
-public class TestDep2 {
+public class LionTestDep2 {
 
 }
