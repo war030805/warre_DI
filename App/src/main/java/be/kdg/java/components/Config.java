@@ -4,6 +4,7 @@ package be.kdg.java.components;
 import be.kdg.java.annotations.Cacheable;
 import be.kdg.java.annotations.Configuration;
 import be.kdg.java.annotations.Lion;
+import be.kdg.java.annotations.Value;
 
 @Configuration
 public class Config {
@@ -17,6 +18,11 @@ public class Config {
     @Lion
     public TestInterface2 makeTestInterface2() {
         return new Test6();
+    }
+
+    @Value("server.port")
+    public void setPort(int port) {
+        System.out.println(port);
     }
 }
 

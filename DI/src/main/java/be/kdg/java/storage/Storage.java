@@ -3,6 +3,7 @@ package be.kdg.java.storage;
 import be.kdg.java.annotations.Component;
 import be.kdg.java.annotations.Configuration;
 import be.kdg.java.annotations.controller.Controller;
+import be.kdg.java.annotations.scope.Singleton;
 import be.kdg.java.dependecy.DependencyCreator;
 import be.kdg.java.dependecy.DependencyStorage;
 import be.kdg.java.listeners.ListenerManager;
@@ -13,6 +14,7 @@ public class Storage {
     private final ComponentStorage components;
     private final ComponentStorage configurations;
     private final ComponentStorage controllers;
+    private final ComponentStorage singletons;
 
     private final DependencyStorage dependencyRelations;
 
@@ -20,14 +22,17 @@ public class Storage {
     public Storage(ScanResult results) {
         this();
         addAll(results);
-        makeAllDependencies(results);
         checkScanComponents();
+        makeAllDependencies(results);
+        makeSingletons();
     }
 
     private Storage() {
         components = new ComponentStorage();
         configurations = new ComponentStorage();
         controllers = new ComponentStorage();
+        singletons = new ComponentStorage();
+
         dependencyRelations = new DependencyStorage();
     }
 
@@ -37,6 +42,14 @@ public class Storage {
         this.configurations=configurations;
         this.controllers=controllers;
         this.dependencyRelations=dependencyRelations;
+
+        singletons= new ComponentStorage();
+
+        singletons.addAllAutoWarredClassInfo(
+                components.values().stream()
+                .filter(c -> c.hasAnnotation(Singleton.class))
+                .toList());
+
     }
 
     private void makeAllDependencies(ScanResult results) {
@@ -55,6 +68,7 @@ public class Storage {
         components.addAll(results.getClassesWithAnnotation(Component.class).getStandardClasses());
         configurations.addAll(results.getClassesWithAnnotation(Configuration.class).getStandardClasses());
         controllers.addAll(results.getClassesWithAnnotation(Controller.class).getStandardClasses());
+        singletons.addAll(results.getClassesWithAnnotation(Singleton.class).getStandardClasses());
     }
 
     public Object makeObject(String className) {
@@ -65,5 +79,11 @@ public class Storage {
         ListenerManager listeners = ListenerManager.getInstance();
         listeners.addListeners(controllers, dependencyRelations);
         listeners.start();
+    }
+
+    public void makeSingletons() {
+        singletons.keySet().forEach(name -> {
+            dependencyRelations.get(name).makeObject();
+        });
     }
 }

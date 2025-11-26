@@ -20,8 +20,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static be.kdg.java.parsing.data.ParseData.parseStringToObject;
-
 public class HttpPathVariableHandeler extends HttpHandeler {
 
 
@@ -31,7 +29,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
     /**
      * als null is betekent dat daar de body moet
      */
-    private final PathVariableSaver[] parameterVariablePlaces;
+    private final VariablePathVariableSaver[] parameterVariablePlaces;
 
     private final int parameterLengt;
 
@@ -51,7 +49,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
         var reflectiveMethod = methodInfo.loadClassAndGetMethod();
 
         var parameters = reflectiveMethod.getParameters();
-        parameterVariablePlaces = new PathVariableSaver[parameters.length];
+        parameterVariablePlaces = new VariablePathVariableSaver[parameters.length];
 
         parameterLengt = parameters.length;
 
@@ -150,8 +148,6 @@ public class HttpPathVariableHandeler extends HttpHandeler {
     }
 
     public Object[] getArgs(HttpRequest httpRequest) {
-        methodInfo.loadClassAndGetMethod().getParameters();
-
         var args = new Object[parameterLengt];
 
         var pathParts = httpRequest.getUrlParts();
@@ -162,9 +158,10 @@ public class HttpPathVariableHandeler extends HttpHandeler {
                 args[i] = GsonParser.readJson(httpRequest.body(), bodyParam);;
                 continue;
             }
+
             var pathPart = pathParts[parameter.getIndex()];
 
-            args[i] = parseStringToObject(pathPart);
+            args[i]= parameter.clazz().cast(pathPart);
         }
 
 

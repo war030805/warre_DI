@@ -2,6 +2,7 @@ package be.kdg.java.classInfo;
 
 import io.github.classgraph.ClassInfo;
 
+import java.util.HashMap;
 import java.util.List;
 
 public record AutoWarredClassInfo(
@@ -12,8 +13,13 @@ public record AutoWarredClassInfo(
         List<AutoWarredConstructorInfo> constructors
 ) {
 
+    private static final HashMap<String, AutoWarredClassInfo> autoWarredClassInfoHashMap = new HashMap<>();
+
     public static AutoWarredClassInfo create(ClassInfo classInfo) {
-        return new AutoWarredClassInfo(
+        if (autoWarredClassInfoHashMap.containsKey(classInfo.getName())) {
+            return autoWarredClassInfoHashMap.get(classInfo.getName());
+        }
+        var autoWarredClassInfo =new AutoWarredClassInfo(
                 classInfo.getName(),
                 classInfo.getAnnotationInfo().stream()
                         .map(AutoWarredAnnotationInfo::create)
@@ -26,6 +32,9 @@ public record AutoWarredClassInfo(
                         .map(AutoWarredConstructorInfo::create)
                         .toList()
                 );
+
+        autoWarredClassInfoHashMap.put(classInfo.getName(), autoWarredClassInfo);
+        return autoWarredClassInfo;
     }
 
     public boolean hasAnnotation(Class<?> aClass) {

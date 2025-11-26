@@ -4,15 +4,18 @@ import be.kdg.java.annotations.Value;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.exceptions.StartupException;
 import be.kdg.java.exceptions.ValueException;
+import be.kdg.java.logger.AutoWarredLogger;
+import be.kdg.java.parsing.data.ParseData;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Properties;
 
-import static be.kdg.java.parsing.data.ParseData.parseStringToObject;
+import static be.kdg.java.parsing.data.ParseData.parseToType;
 
 public class ValueStorage {
+    private static AutoWarredLogger logger= AutoWarredLogger.getLogger(ValueStorage.class);
     private final Properties properties = new Properties();
 
     private static ValueStorage instance;
@@ -28,7 +31,7 @@ public class ValueStorage {
 
     public void read(Class<?> clazz) {
         InputStream inputStream =
-                clazz.getResourceAsStream("application.properties");
+                clazz.getResourceAsStream("/application.properties");
 
         if (inputStream == null) {
             return;
@@ -56,7 +59,12 @@ public class ValueStorage {
                         throw new ValueException("too many parameters for "+ m.name()+ " in " + classInfo.getName());
                     }
 
-                    var parseValue= parseStringToObject(value);
+                    logger.info(String.valueOf(m.method().getParameterTypes()[0]));
+
+                    var paramType=  m.method().getParameterTypes()[0];
+                    var parseValue= parseToType(value, paramType);
+
+                    logger.info("done");
                     try {
                         m.loadClassAndGetMethod().invoke(object, parseValue);
                     } catch (IllegalAccessException | InvocationTargetException e) {

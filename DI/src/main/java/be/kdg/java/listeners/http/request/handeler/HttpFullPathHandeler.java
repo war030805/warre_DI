@@ -46,15 +46,22 @@ public class HttpFullPathHandeler extends HttpHandeler {
 
         var arg= GsonParser.readJson(httpRequest.body(), bodyParam);
 
-        var object= methodInfo.loadClassAndGetMethod().invoke(headObject, arg);
+        try {
+            var object= methodInfo.loadClassAndGetMethod().invoke(headObject, arg);
 
-        ScopeManager.destroy(Scopes.REQUEST);
+            ScopeManager.destroy(Scopes.REQUEST);
 
-        if (object instanceof HttpResponse httpResponse) {
-            return httpResponse;
+            if (object instanceof HttpResponse httpResponse) {
+                return httpResponse;
+            }
+
+
+            return HttpResponse.ok(object);
+        } catch (Exception e) {
+            logger.error(e);
+            return HttpResponse.badRequest(e);
         }
 
 
-        return HttpResponse.ok(object);
     }
 }
