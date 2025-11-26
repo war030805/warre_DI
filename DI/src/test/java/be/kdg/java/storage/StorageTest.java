@@ -11,6 +11,7 @@ import be.kdg.java.exceptions.CycleException;
 import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep1;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep2;
+import be.kdg.java.testClasses.cashInterception.TestCache1;
 import be.kdg.java.testClasses.interfaceDependencies.ImplementingDep1;
 import be.kdg.java.testClasses.interfaceDependencies.InterfaceDep1;
 import be.kdg.java.testClasses.interfaceDependencies.InterfaceTestDep1;
@@ -23,8 +24,7 @@ import java.util.List;
 
 import static be.kdg.java.interception.InterceptionManager.addIntercept;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class StorageTest {
 
@@ -251,6 +251,36 @@ public class StorageTest {
             assertThat(object)
                     .usingRecursiveComparison()
                     .isEqualTo(autoWiredDep1);
+        }
+    }
+
+    @Test
+    public void shouldReturnSameObjectWithSameArgumentsWhenCashing() {
+        var pack="be.kdg.java.testClasses.cashInterception";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            var storage= new Storage(scan);
+
+            var testCache1= (TestCache1) storage.makeObject(pack+".TestCache1");
+
+            var money1= testCache1.calcMoney(10);
+            var money2= testCache1.calcMoney(10);
+
+            assertSame(money1, money2);
+        }
+    }
+
+    @Test
+    public void shouldReturnNotSameObjectWithNotSameArgumentsWhenCashing() {
+        var pack="be.kdg.java.testClasses.cashInterception";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            var storage= new Storage(scan);
+
+            var testCache1= (TestCache1) storage.makeObject(pack+".TestCache1");
+
+            var money1= testCache1.calcMoney(10);
+            var money2= testCache1.calcMoney(20);
+
+            assertNotSame(money1, money2);
         }
     }
 

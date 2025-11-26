@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static be.kdg.java.parsing.data.ParseData.parseToType;
+
 public class HttpPathVariableHandeler extends HttpHandeler {
 
 
@@ -61,9 +63,9 @@ public class HttpPathVariableHandeler extends HttpHandeler {
                 parameterVariablePlaces[i] = pathVariableSavers.stream()
                         .filter(p -> p instanceof VariablePathVariableSaver)
                         .map(p -> (VariablePathVariableSaver) p)
-                        .filter(p -> p.name().equals(parameter.getAnnotation(PathVariable.class).value()))
+                        .filter(p -> p.name().equals(pathVariable.value()))
                         .findFirst()
-                        .orElseThrow(AutoWarredException::new);
+                        .orElseThrow(() -> new AutoWarredException("Parameter " + pathVariable.value() + " not found"));
             }
         }
 
@@ -161,7 +163,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
 
             var pathPart = pathParts[parameter.getIndex()];
 
-            args[i]= parameter.clazz().cast(pathPart);
+            args[i]= parseToType(pathPart, parameter.clazz());
         }
 
 
