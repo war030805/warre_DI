@@ -1,13 +1,14 @@
 package be.kdg.java;
 
 import be.kdg.java.exceptions.StartupException;
+import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.scan.ComponentScanner;
 import be.kdg.java.storage.Storage;
 import be.kdg.java.value.ValueStorage;
 
 public class AutoWarredApp {
-
+    public static AutoWarredLogger autoWarredLogger= AutoWarredLogger.getLogger(AutoWarredApp.class);
     private static AutoWarredApp instance;
     private final Storage storage;
 
@@ -32,7 +33,7 @@ public class AutoWarredApp {
         instance=new AutoWarredApp(ComponentScanner.scanComponents(clazz));
 
 
-
+        autoWarredLogger.info("AutoWarredApp started");
     }
 
 

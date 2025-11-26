@@ -55,16 +55,18 @@ public class ValueStorage {
                     var valueAnn=m.method().getAnnotation(Value.class);
                     var value=getValue(valueAnn.value());
 
+                    if (value== null) {
+                        throw new ValueException("value not found for "+ valueAnn.value());
+                    }
+
                     if (m.parameterInfos().size()>1) {
                         throw new ValueException("too many parameters for "+ m.name()+ " in " + classInfo.getName());
                     }
 
-                    logger.info(String.valueOf(m.method().getParameterTypes()[0]));
 
                     var paramType=  m.method().getParameterTypes()[0];
                     var parseValue= parseToType(value, paramType);
 
-                    logger.info("done");
                     try {
                         m.loadClassAndGetMethod().invoke(object, parseValue);
                     } catch (IllegalAccessException | InvocationTargetException e) {

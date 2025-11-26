@@ -1,17 +1,18 @@
-### test1
-PUT http://localhost:8091/api/test/hallo terug/hallo HTTP/1.1
-Content-Type: application/json
+### get all users
+GET http://localhost:8091/api/user HTTP/1.1
 Accept: application/json
 
-{
-  "hallo": "hallo"
-}
 
-### test2
-PUT http://localhost:8091/api/test/hallo terug/maak/maak HTTP/1.1
-Content-Type: application/json
+### make user
+POST localhost:8091/api/user HTTP/1.1
 Accept: application/json
+Content-Type: application/json
 
 {
-  "hallo": "hallo"
+  "username": "name",
+  "email": "email"
 }
+
+### add game to user
+PUT localhost:8091/api/user/5/game/5
+Accept: application/json
