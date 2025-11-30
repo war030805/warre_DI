@@ -21,7 +21,7 @@ public abstract class ConsoleListenerManager {
     }
 
     private static Stream<ConsoleRunner> getListeners(AutoWarredClassInfo classInfo, DependencyStorage dependencyRelations) {
-        return classInfo.getDeclaredMethodInfo()
+        return classInfo.methodInfos()
                 .stream()
                 .filter(m -> m.hasAnnotation(ConsoleInputMapping.class))
                 .map(m -> makeListener(classInfo, m, dependencyRelations));
@@ -30,7 +30,7 @@ public abstract class ConsoleListenerManager {
     private static ConsoleRunner makeListener(AutoWarredClassInfo classInfo, AutoWarredMethodInfo methodInfo, DependencyStorage dependencyRelations) {
         var annotation=methodInfo.loadClassAndGetMethod().getAnnotation(ConsoleInputMapping.class);
         var value= annotation.value();
-        var name= classInfo.getName();
+        var name= classInfo.name();
         var headClass= dependencyRelations.get(name);
 
         var dependencies = methodInfo.getParameterInfo().stream()

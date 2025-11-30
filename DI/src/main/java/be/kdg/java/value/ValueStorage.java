@@ -49,7 +49,7 @@ public class ValueStorage {
 
 
     public static void setValues(Object object, AutoWarredClassInfo classInfo) {
-        classInfo.getDeclaredMethodInfo().stream()
+        classInfo.methodInfos().stream()
                 .filter(m -> m.hasAnnotation(Value.class))
                 .forEach(m -> {
                     var valueAnn=m.method().getAnnotation(Value.class);
@@ -60,7 +60,7 @@ public class ValueStorage {
                     }
 
                     if (m.parameterInfos().size()>1) {
-                        throw new ValueException("too many parameters for "+ m.name()+ " in " + classInfo.getName());
+                        throw new ValueException("too many parameters for "+ m.name()+ " in " + classInfo.name());
                     }
 
 

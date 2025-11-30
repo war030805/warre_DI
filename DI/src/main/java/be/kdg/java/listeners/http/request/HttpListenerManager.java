@@ -32,7 +32,7 @@ public abstract class HttpListenerManager {
     }
 
     private static Stream<HttpHandeler> getHttpHandelers(AutoWarredClassInfo classInfo, DependencyStorage dependencyRelations) {
-        return classInfo.getDeclaredMethodInfo()
+        return classInfo.methodInfos()
                 .stream()
                 .filter(m -> m.hasAnnotation(RequestMapping.class))
                 .map(m -> makeHttpHandeler(classInfo, m, dependencyRelations));
@@ -43,7 +43,7 @@ public abstract class HttpListenerManager {
 
         var headAnnotation= classInfo.loadClass().getAnnotation(RequestMapping.class);
         var headPath= String.join("/", headAnnotation.path());
-        var name= classInfo.getName();
+        var name= classInfo.name();
         var headClass= dependencyRelations.get(name);
 
         var reflectiveMethod = methodInfo.loadClassAndGetMethod();

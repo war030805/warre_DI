@@ -79,7 +79,7 @@ public class DependencyCreator {
         var constructors = getConstructors(classInfo);
 
         if (constructors.isEmpty()) {
-            throw new AutoWarredException(classInfo.getName() + " has no available constructors");
+            throw new AutoWarredException(classInfo.name() + " has no available constructors");
         }
 
         var constructor = constructors.getFirst();
@@ -92,7 +92,7 @@ public class DependencyCreator {
 
     private static List<AutoWarredConstructorInfo> getConstructors(AutoWarredClassInfo classInfo) {
         //MethodInfoList
-        var constructors = classInfo.getConstructorInfo();
+        var constructors = classInfo.constructors();
 
         var autoWiredConstructors = constructors.stream()
                 .filter(ctorInfo -> ctorInfo.hasAnnotation(Autowired.class))
@@ -112,7 +112,7 @@ public class DependencyCreator {
     public ComponentMaker makeLionComponent(String className,HashSet<String> namesSeen) {
         for (var c : configurations.values()) {
 
-            var methods = c.getDeclaredMethodInfo().stream()
+            var methods = c.methodInfos().stream()
                     .filter(f -> f.hasAnnotation(Lion.class))
                     .toList();
 
@@ -126,7 +126,7 @@ public class DependencyCreator {
                         .map(p -> makeOrGetComponent(p.getReturn(), new HashSet<>(namesSeen)))
                         .toList();
 
-                var configuration = makeOrGetComponent(c.getName(), new HashSet<>(namesSeen));
+                var configuration = makeOrGetComponent(c.name(), new HashSet<>(namesSeen));
 
                 var classInfo = AutoWarredClassInfo.create(results.getClassInfo(className));
                 var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration, classInfo);

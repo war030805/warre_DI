@@ -43,19 +43,7 @@ public record AutoWarredClassInfo(
                         autoWarredAnnotationInfo.clazz().equals(aClass));
     }
 
-    public List<AutoWarredMethodInfo> getDeclaredMethodInfo() {
-        return methodInfos;
-    }
-
     public Class<?> loadClass() {
         return aClass;
-    }
-
-    public List<AutoWarredConstructorInfo> getConstructorInfo() {
-        return constructors;
-    }
-
-    public String getName() {
-        return name;
     }
 }

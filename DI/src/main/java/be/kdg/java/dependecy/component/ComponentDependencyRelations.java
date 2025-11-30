@@ -74,7 +74,7 @@ public record ComponentDependencyRelations(
 
     @Override
     public String getName() {
-        return classInfo.getName();
+        return classInfo.name();
     }
 
     @Override

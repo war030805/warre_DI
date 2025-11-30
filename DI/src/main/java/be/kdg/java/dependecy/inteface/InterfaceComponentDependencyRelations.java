@@ -15,7 +15,7 @@ public record InterfaceComponentDependencyRelations(
 
     @Override
     public String getName() {
-        return interfaceClassInfo.getName();
+        return interfaceClassInfo.name();
     }
 
     @Override

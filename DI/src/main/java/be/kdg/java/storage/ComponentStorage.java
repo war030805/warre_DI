@@ -15,7 +15,7 @@ public class ComponentStorage extends ConcurrentHashMap<String, AutoWarredClassI
 
     public void addAllAutoWarredClassInfo(List<AutoWarredClassInfo> classes) {
         classes.forEach(classInfo -> {
-            this.put(classInfo.getName(), classInfo);
+            this.put(classInfo.name(), classInfo);
         });
     }
 
