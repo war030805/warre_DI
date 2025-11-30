@@ -1,6 +1,6 @@
 package be.kdg.java.testClasses.lionDependecies;
 
-import be.kdg.java.annotations.Component;
+import be.kdg.java.dependecy.annotations.Component;
 
 @Component
 public class LionTestDep1 {

@@ -3,6 +3,7 @@ package be.kdg.java.dependecy.lion;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.ComponentMaker;
+import be.kdg.java.dependecy.exceptions.ObjectCreationException;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
@@ -45,7 +46,7 @@ public record LionComponentDependencyRelations(
             ValueStorage.setValues(o,returnClass);
             return InterceptionManager.addIntercept(o, classes, args);
         } catch (IllegalAccessException | InvocationTargetException e) {
-            throw new AutoWarredException(e);
+            throw new ObjectCreationException(e);
         }
 
 

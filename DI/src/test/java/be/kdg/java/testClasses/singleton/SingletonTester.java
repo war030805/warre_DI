@@ -1,6 +1,6 @@
 package be.kdg.java.testClasses.singleton;
 
-import be.kdg.java.annotations.scope.Singleton;
+import be.kdg.java.scope.annotations.Singleton;
 
 @Singleton
 public class SingletonTester {

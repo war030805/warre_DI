@@ -1,9 +1,8 @@
 package be.kdg.java.listeners.console;
 
-import be.kdg.java.exceptions.NotExistsException;
 import be.kdg.java.listeners.ListenerManager;
+import be.kdg.java.listeners.console.exceptions.ConsoleException;
 import be.kdg.java.logger.AutoWarredLogger;
-import be.kdg.java.scope.Scopes;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -27,7 +26,7 @@ public class ConsoleListener implements Runnable {
         ListenerManager.getInstance().submit(() -> {
             var listeners = this.listeners.get(line);
             if (listeners == null) {
-                throw new NotExistsException("No listeners found for line: " + line);
+                throw new ConsoleException("No listeners found for line: " + line);
             }
 
 
@@ -48,7 +47,7 @@ public class ConsoleListener implements Runnable {
                 }
                 try {
                     handle(line);
-                } catch (NotExistsException e) {
+                } catch (ConsoleException e) {
                     logger.error(e);
                 }
 

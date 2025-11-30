@@ -1,6 +1,6 @@
 package be.kdg.java.components;
 
-import be.kdg.java.annotations.test.AutoWarredTest;
+import be.kdg.java.test.annotations.AutoWarredTest;
 import org.junit.jupiter.api.Test;
 
 @AutoWarredTest

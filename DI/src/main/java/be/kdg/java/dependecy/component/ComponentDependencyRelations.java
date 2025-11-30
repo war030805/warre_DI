@@ -2,6 +2,7 @@ package be.kdg.java.dependecy.component;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.dependecy.ComponentMaker;
+import be.kdg.java.dependecy.exceptions.ObjectCreationException;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
@@ -38,37 +39,19 @@ public record ComponentDependencyRelations(
                 .map(ComponentMaker::loadClass)
                 .toArray(Class[]::new);
 
-
-        logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(classes)));
-        if (dependencies.isEmpty()) {
-            try {
-                o = c.getDeclaredConstructor().newInstance(args);
-
-                ValueStorage.setValues(o,classInfo);
-
-                o= InterceptionManager.addIntercept(o, classes, args);
-
-
-
-                ScopeManager.add(o,loadClass());
-                return o;
-            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                     NoSuchMethodException e) {
-                throw new AutoWarredException(e);
-            }
-
-        }
-
-
-
         try {
             o = c.getDeclaredConstructor(classes).newInstance(args);
+
+            ValueStorage.setValues(o,classInfo);
+
             o= InterceptionManager.addIntercept(o, classes, args);
 
             ScopeManager.add(o, loadClass());
+
+            logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(classes)));
             return o;
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-            throw new AutoWarredException(e);
+            throw new ObjectCreationException(e);
         }
     }
 

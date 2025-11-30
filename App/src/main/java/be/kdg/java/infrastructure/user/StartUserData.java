@@ -1,6 +1,6 @@
 package be.kdg.java.infrastructure.user;
 
-import be.kdg.java.annotations.scope.Singleton;
+import be.kdg.java.scope.annotations.Singleton;
 import be.kdg.java.domain.user.User;
 import be.kdg.java.domain.user.UserId;
 

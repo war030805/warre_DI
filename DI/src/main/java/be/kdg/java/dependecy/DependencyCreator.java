@@ -1,16 +1,16 @@
 package be.kdg.java.dependecy;
 
-import be.kdg.java.annotations.Autowired;
-import be.kdg.java.annotations.Lion;
+import be.kdg.java.dependecy.annotations.Autowired;
+import be.kdg.java.dependecy.lion.Lion;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredConstructorInfo;
 import be.kdg.java.dependecy.component.ComponentDependencyRelations;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
 import be.kdg.java.exceptions.AutoWarredException;
-import be.kdg.java.exceptions.CycleException;
-import be.kdg.java.exceptions.NotExistsException;
-import be.kdg.java.exceptions.UnambiguousInjectionException;
+import be.kdg.java.dependecy.exceptions.CycleException;
+import be.kdg.java.dependecy.exceptions.NotExistsException;
+import be.kdg.java.dependecy.exceptions.UnambiguousInjectionException;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;

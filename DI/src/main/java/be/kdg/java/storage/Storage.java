@@ -1,9 +1,9 @@
 package be.kdg.java.storage;
 
-import be.kdg.java.annotations.Component;
-import be.kdg.java.annotations.Configuration;
-import be.kdg.java.annotations.controller.Controller;
-import be.kdg.java.annotations.scope.Singleton;
+import be.kdg.java.dependecy.annotations.Component;
+import be.kdg.java.dependecy.annotations.Configuration;
+import be.kdg.java.listeners.annotations.Controller;
+import be.kdg.java.scope.annotations.Singleton;
 import be.kdg.java.dependecy.DependencyCreator;
 import be.kdg.java.dependecy.DependencyStorage;
 import be.kdg.java.listeners.ListenerManager;

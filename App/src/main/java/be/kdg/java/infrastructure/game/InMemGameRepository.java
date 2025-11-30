@@ -1,6 +1,6 @@
 package be.kdg.java.infrastructure.game;
 
-import be.kdg.java.annotations.scope.Singleton;
+import be.kdg.java.scope.annotations.Singleton;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.domain.game.GameId;
 import be.kdg.java.domain.game.GameRepository;
@@ -33,6 +33,12 @@ public class InMemGameRepository implements GameRepository {
         return games.stream()
                 .filter(games::contains)
                 .map(this.games::get)
+                .toList();
+    }
+
+    @Override
+    public List<Game> findAll() {
+        return games.values().stream()
                 .toList();
     }
 }

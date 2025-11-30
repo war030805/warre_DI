@@ -1,11 +1,10 @@
 package be.kdg.java.value;
 
-import be.kdg.java.annotations.Value;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.exceptions.StartupException;
-import be.kdg.java.exceptions.ValueException;
 import be.kdg.java.logger.AutoWarredLogger;
-import be.kdg.java.parsing.data.ParseData;
+import be.kdg.java.value.annotations.Value;
+import be.kdg.java.value.exceptions.ValueException;
 
 import java.io.IOException;
 import java.io.InputStream;

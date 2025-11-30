@@ -1,7 +1,7 @@
 package be.kdg.java.testClasses.cashInterception;
 
-import be.kdg.java.annotations.Cacheable;
-import be.kdg.java.annotations.Component;
+import be.kdg.java.interception.cach.annotations.Cacheable;
+import be.kdg.java.dependecy.annotations.Component;
 
 @Component
 public class TestCache1 {

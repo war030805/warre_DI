@@ -1,5 +1,6 @@
 package be.kdg.java.domain.user;
 
+import be.kdg.java.config.ConfUserSettings;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.domain.game.GameId;
 
@@ -14,6 +15,10 @@ public class User {
     private final List<GameId> games;
 
     public User(UserId userId, String username, String email, List<GameId> games) {
+        if (username.length()> ConfUserSettings.getUserNameMaxLength()) {
+            throw new IllegalArgumentException("Username too long");
+        }
+
         this.username = username;
         this.email = email;
         this.games = games;

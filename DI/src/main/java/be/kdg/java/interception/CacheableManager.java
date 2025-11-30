@@ -1,7 +1,7 @@
 package be.kdg.java.interception;
 
 
-import be.kdg.java.annotations.Cacheable;
+import be.kdg.java.interception.cach.annotations.Cacheable;
 import be.kdg.java.interception.cach.CacheStorage;
 import javassist.util.proxy.MethodHandler;
 import javassist.util.proxy.ProxyFactory;

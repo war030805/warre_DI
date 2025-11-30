@@ -7,7 +7,7 @@ import be.kdg.java.dependecy.DependencyStorage;
 import be.kdg.java.dependecy.component.ComponentDependencyRelations;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
-import be.kdg.java.exceptions.CycleException;
+import be.kdg.java.dependecy.exceptions.CycleException;
 import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep1;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep2;

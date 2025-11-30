@@ -1,24 +1,24 @@
 package be.kdg.java.application;
 
-import be.kdg.java.annotations.Component;
+import be.kdg.java.scope.annotations.Transient;
 import be.kdg.java.api.dto.user.UserWithGamesDto;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.domain.game.GameId;
-import be.kdg.java.domain.game.GameRepository;
 import be.kdg.java.domain.user.User;
 import be.kdg.java.domain.user.UserId;
 import be.kdg.java.domain.user.UserRepository;
 
 import java.util.List;
 
-@Component
+@Transient
 public class UserService {
     private final UserRepository userRepository;
-    private final GameRepository gameRepository;
 
-    public UserService(UserRepository userRepository, GameRepository gameRepository) {
+    private final GameService gameService;
+
+    public UserService(UserRepository userRepository, GameService gameService) {
         this.userRepository = userRepository;
-        this.gameRepository = gameRepository;
+        this.gameService = gameService;
     }
 
 
@@ -35,14 +35,22 @@ public class UserService {
     }
 
     public UserWithGamesDto addGameToUser(UserId userId, GameId gameId) {
-        Game game= gameRepository.findById(gameId);
+        Game game= gameService.findById(gameId);
 
         var user= userRepository.findById(userId);
 
         user.addGame(game);
         userRepository.save(user);
 
-        List<Game> games= gameRepository.findAllById(user.getGames());
+        List<Game> games= gameService.findAllById(user.getGames());
+
+        return UserWithGamesDto.fromDomain(user, games);
+    }
+
+    public UserWithGamesDto getUserWithGames(UserId userId) {
+        var user= userRepository.findById(userId);
+
+        List<Game> games= gameService.findAllById(user.getGames());
 
         return UserWithGamesDto.fromDomain(user, games);
     }

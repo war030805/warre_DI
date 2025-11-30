@@ -28,40 +28,15 @@ public class HttpFullPathHandeler extends HttpHandeler {
 
     @Override
     public HttpResponse activate(HttpRequest httpRequest) throws InvocationTargetException, IllegalAccessException {
-        var headObject = headClass.makeObject();
+        Object[] args;
 
         if (bodyParam==null) {
-            try {
-                var object= methodInfo.method().invoke(headObject);
-                if (object instanceof HttpResponse httpResponse) {
-                    return httpResponse;
-                }
-
-                return HttpResponse.ok(object);
-            } catch (Exception e) {
-                logger.error(e);
-                return HttpResponse.badRequest(e);
-            }
+            args = new Object[0];
+        } else {
+            var arg= GsonParser.readJson(httpRequest.body(), bodyParam);
+            args = new Object[]{arg};
         }
 
-        var arg= GsonParser.readJson(httpRequest.body(), bodyParam);
-
-        try {
-            var object= methodInfo.method().invoke(headObject, arg);
-
-            ScopeManager.destroy(Scopes.REQUEST);
-
-            if (object instanceof HttpResponse httpResponse) {
-                return httpResponse;
-            }
-
-
-            return HttpResponse.ok(object);
-        } catch (Exception e) {
-            logger.error(e);
-            return HttpResponse.badRequest(e);
-        }
-
-
+        return activate(args);
     }
 }

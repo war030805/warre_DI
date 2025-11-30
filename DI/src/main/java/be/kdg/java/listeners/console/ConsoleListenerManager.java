@@ -1,10 +1,10 @@
 package be.kdg.java.listeners.console;
 
-import be.kdg.java.annotations.ConsoleInputMapping;
-import be.kdg.java.annotations.controller.ConsoleController;
+import be.kdg.java.listeners.console.annotations.ConsoleInputMapping;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.DependencyStorage;
+import be.kdg.java.listeners.console.annotations.ConsoleController;
 import be.kdg.java.storage.ComponentStorage;
 
 import java.util.stream.Stream;

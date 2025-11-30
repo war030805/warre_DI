@@ -1,6 +1,6 @@
 package be.kdg.java.domain.user;
 
-import be.kdg.java.annotations.scope.Singleton;
+import be.kdg.java.scope.annotations.Singleton;
 
 import java.util.List;
 

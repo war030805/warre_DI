@@ -8,4 +8,6 @@ public interface GameRepository {
     Game findById(GameId gameId);
 
     List<Game> findAllById(List<GameId> games);
+
+    List<Game> findAll();
 }

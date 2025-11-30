@@ -1,7 +1,7 @@
 package be.kdg.java.scope;
 
-import be.kdg.java.annotations.scope.Transient;
-import be.kdg.java.annotations.scope.Singleton;
+import be.kdg.java.scope.annotations.Transient;
+import be.kdg.java.scope.annotations.Singleton;
 
 import static be.kdg.java.util.annotation.AnnotationUtil.hasClassAnnotation;
 

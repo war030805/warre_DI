@@ -1,6 +1,7 @@
 package be.kdg.java.listeners.http.request;
 
 import be.kdg.java.listeners.ListenerManager;
+import be.kdg.java.listeners.http.ContentTypeStorage;
 import be.kdg.java.listeners.http.HttpPathVariableStorage;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
 import be.kdg.java.listeners.http.request.handeler.HttpFullPathHandeler;
@@ -124,10 +125,13 @@ public class HttpListener extends Thread {
             var rawRequest = headerSb.append("\r\n").append(body).toString();
 
             var request = HttpRequest.parse(rawRequest);
+            ContentTypeStorage.set(request.contentType());
             handle(dos, request);
 
-        } catch (IOException e) {
+        } catch (IOException | IllegalArgumentException e) {
             logger.error("Error handling connection", e);
+        } finally {
+            ContentTypeStorage.clear();
         }
     }
     private static int extractContentLength(String headers) {
