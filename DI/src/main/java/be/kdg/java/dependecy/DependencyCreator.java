@@ -86,7 +86,7 @@ public class DependencyCreator {
 
         //MethodParameterInfo
         return constructor.parameterInfosList().stream()
-                .map(p -> makeOrGetComponent(p.getReturn(), new HashSet<>(namesSeen)))
+                .map(p -> makeOrGetComponent(p.returnType(), new HashSet<>(namesSeen)))
                 .toList();
     }
 
@@ -123,7 +123,7 @@ public class DependencyCreator {
                 }
 
                 var dependencies = method.parameterInfos().stream()
-                        .map(p -> makeOrGetComponent(p.getReturn(), new HashSet<>(namesSeen)))
+                        .map(p -> makeOrGetComponent(p.returnType(), new HashSet<>(namesSeen)))
                         .toList();
 
                 var configuration = makeOrGetComponent(c.name(), new HashSet<>(namesSeen));

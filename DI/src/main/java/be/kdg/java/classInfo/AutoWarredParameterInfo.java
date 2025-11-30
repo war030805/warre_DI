@@ -19,10 +19,6 @@ public record AutoWarredParameterInfo(
         );
     }
 
-    public String getReturn() {
-        return returnType;
-    }
-
     public boolean hasAnnotation(Class<?> aClass) {
         return annotationInfoList.stream().anyMatch(a -> a.clazz().equals(aClass));
     }

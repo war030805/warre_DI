@@ -34,7 +34,7 @@ public abstract class ConsoleListenerManager {
         var headClass= dependencyRelations.get(name);
 
         var dependencies = methodInfo.parameterInfos().stream()
-                .map(p -> dependencyRelations.get(p.getReturn()))
+                .map(p -> dependencyRelations.get(p.returnType()))
                 .toList();
 
         return new ConsoleRunner(headClass, dependencies, methodInfo, value);
