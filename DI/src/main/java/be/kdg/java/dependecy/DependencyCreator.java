@@ -85,7 +85,7 @@ public class DependencyCreator {
         var constructor = constructors.getFirst();
 
         //MethodParameterInfo
-        return constructor.getParameterInfo().stream()
+        return constructor.parameterInfosList().stream()
                 .map(p -> makeOrGetComponent(p.getReturn(), new HashSet<>(namesSeen)))
                 .toList();
     }

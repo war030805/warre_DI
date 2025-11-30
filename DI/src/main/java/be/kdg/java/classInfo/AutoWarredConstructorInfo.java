@@ -21,8 +21,4 @@ public record AutoWarredConstructorInfo(
                 .anyMatch(autoWarredAnnotationInfo ->
                         autoWarredAnnotationInfo.clazz().equals(clazz));
     }
-
-    public List<AutoWarredParameterInfo> getParameterInfo() {
-        return parameterInfosList;
-    }
 }
