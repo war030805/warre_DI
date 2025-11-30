@@ -31,13 +31,4 @@ public record AutoWarredMethodInfo(
                 methodInfo.loadClassAndGetMethod().getReturnType()
         );
     }
-
-
-    public Method loadClassAndGetMethod() {
-        return method;
-    }
-
-    public String getName() {
-        return name;
-    }
 }

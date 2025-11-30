@@ -48,7 +48,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
             pathVariableSavers.add(makePathVariable(pathPart, methodInfo, i));
         }
 
-        var reflectiveMethod = methodInfo.loadClassAndGetMethod();
+        var reflectiveMethod = methodInfo.method();
 
         var parameters = reflectiveMethod.getParameters();
         parameterVariablePlaces = new VariablePathVariableSaver[parameters.length];
@@ -78,7 +78,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
         }
 
         var var= pathPart.replace("{", "").replace("}", "");
-        var reflectiveMethod = methodInfo.loadClassAndGetMethod();
+        var reflectiveMethod = methodInfo.method();
 
         var parametersWithPath = Arrays.stream(reflectiveMethod.getParameters())
                 .filter(parameter -> parameter.getAnnotation(PathVariable.class) != null)
@@ -133,7 +133,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
         var args = getArgs(httpRequest);
 
         try {
-            var object = methodInfo.loadClassAndGetMethod().invoke(headObject, args);
+            var object = methodInfo.method().invoke(headObject, args);
 
             ScopeManager.destroy(Scopes.REQUEST);
 

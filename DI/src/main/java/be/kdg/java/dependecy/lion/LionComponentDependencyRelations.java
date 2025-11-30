@@ -39,7 +39,7 @@ public record LionComponentDependencyRelations(
         try {
             var confO = configuration.makeObject();
             //Method
-            var o = methodInfo.loadClassAndGetMethod().invoke(confO, args);
+            var o = methodInfo.method().invoke(confO, args);
 
 
             ValueStorage.setValues(o,returnClass);
@@ -58,7 +58,7 @@ public record LionComponentDependencyRelations(
 
     @Override
     public Class<?> loadClass() {
-        return methodInfo.loadClassAndGetMethod().getReturnType();
+        return methodInfo.method().getReturnType();
     }
 
 }

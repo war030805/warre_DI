@@ -19,7 +19,7 @@ public record ConsoleRunner(ComponentMaker headClass, List<ComponentMaker> depen
             args[i] = dependencies.get(i).makeObject();
         }
         try {
-            return methodInfo.loadClassAndGetMethod().invoke(headObject, args);
+            return methodInfo.method().invoke(headObject, args);
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new AutoWarredException(e);
         }

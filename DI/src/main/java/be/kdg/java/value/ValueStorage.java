@@ -68,7 +68,7 @@ public class ValueStorage {
                     var parseValue= parseToType(value, paramType);
 
                     try {
-                        m.loadClassAndGetMethod().invoke(object, parseValue);
+                        m.method().invoke(object, parseValue);
                     } catch (IllegalAccessException | InvocationTargetException e) {
                         throw new ValueException(e);
                     }

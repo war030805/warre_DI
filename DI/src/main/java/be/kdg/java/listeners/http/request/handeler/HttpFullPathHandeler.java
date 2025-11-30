@@ -32,7 +32,7 @@ public class HttpFullPathHandeler extends HttpHandeler {
 
         if (bodyParam==null) {
             try {
-                var object= methodInfo.loadClassAndGetMethod().invoke(headObject);
+                var object= methodInfo.method().invoke(headObject);
                 if (object instanceof HttpResponse httpResponse) {
                     return httpResponse;
                 }
@@ -47,7 +47,7 @@ public class HttpFullPathHandeler extends HttpHandeler {
         var arg= GsonParser.readJson(httpRequest.body(), bodyParam);
 
         try {
-            var object= methodInfo.loadClassAndGetMethod().invoke(headObject, arg);
+            var object= methodInfo.method().invoke(headObject, arg);
 
             ScopeManager.destroy(Scopes.REQUEST);
 

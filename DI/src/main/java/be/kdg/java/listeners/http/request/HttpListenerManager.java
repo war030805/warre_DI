@@ -46,9 +46,9 @@ public abstract class HttpListenerManager {
         var name= classInfo.name();
         var headClass= dependencyRelations.get(name);
 
-        var reflectiveMethod = methodInfo.loadClassAndGetMethod();
+        var reflectiveMethod = methodInfo.method();
 
-        var annotation=methodInfo.loadClassAndGetMethod().getAnnotation(RequestMapping.class);
+        var annotation=methodInfo.method().getAnnotation(RequestMapping.class);
         var method= annotation.method();
         var path= String.join("/", annotation.path());
 
@@ -59,7 +59,7 @@ public abstract class HttpListenerManager {
                 .toList();
 
         if(bodyParams.size()>1){
-            throw new IllegalArgumentException("too many bodys for method "+methodInfo.getName());
+            throw new IllegalArgumentException("too many bodys for method "+methodInfo.name());
         }
 
         Class<?> methodParameterInfo= null;

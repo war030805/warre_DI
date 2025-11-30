@@ -28,7 +28,7 @@ public abstract class ConsoleListenerManager {
     }
 
     private static ConsoleRunner makeListener(AutoWarredClassInfo classInfo, AutoWarredMethodInfo methodInfo, DependencyStorage dependencyRelations) {
-        var annotation=methodInfo.loadClassAndGetMethod().getAnnotation(ConsoleInputMapping.class);
+        var annotation=methodInfo.method().getAnnotation(ConsoleInputMapping.class);
         var value= annotation.value();
         var name= classInfo.name();
         var headClass= dependencyRelations.get(name);
