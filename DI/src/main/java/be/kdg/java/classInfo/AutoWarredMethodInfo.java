@@ -32,13 +32,6 @@ public record AutoWarredMethodInfo(
         );
     }
 
-    public String getTypeSignatureOrTypeDescriptor() {
-        return returnTypeStr;
-    }
-
-    public List<AutoWarredParameterInfo> getParameterInfo() {
-        return parameterInfos;
-    }
 
     public Method loadClassAndGetMethod() {
         return method;

@@ -53,16 +53,12 @@ public record LionComponentDependencyRelations(
 
     @Override
     public String getName() {
-        return getTypeSignature();
+        return methodInfo.returnTypeStr();
     }
 
     @Override
     public Class<?> loadClass() {
         return methodInfo.loadClassAndGetMethod().getReturnType();
-    }
-
-    public String getTypeSignature() {
-        return methodInfo.getTypeSignatureOrTypeDescriptor();
     }
 
 }

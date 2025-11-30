@@ -54,7 +54,7 @@ public abstract class HttpListenerManager {
 
         String fullPath= headPath+ path;
 
-        var bodyParams=methodInfo.getParameterInfo().stream()
+        var bodyParams=methodInfo.parameterInfos().stream()
                 .filter(p -> p.hasAnnotation(RequestBody.class))
                 .toList();
 

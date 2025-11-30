@@ -117,12 +117,12 @@ public class DependencyCreator {
                     .toList();
 
             for (var method : methods) {
-                var mClassName = method.getTypeSignatureOrTypeDescriptor();
+                var mClassName = method.returnTypeStr();
                 if (!mClassName.equals(className)) {
                     continue;
                 }
 
-                var dependencies = method.getParameterInfo().stream()
+                var dependencies = method.parameterInfos().stream()
                         .map(p -> makeOrGetComponent(p.getReturn(), new HashSet<>(namesSeen)))
                         .toList();
 
