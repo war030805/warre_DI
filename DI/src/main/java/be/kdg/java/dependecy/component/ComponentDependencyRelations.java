@@ -64,4 +64,9 @@ public record ComponentDependencyRelations(
     public Class<?> loadClass() {
         return classInfo.loadClass();
     }
+
+    @Override
+    public AutoWarredClassInfo getClassInfo() {
+        return classInfo;
+    }
 }

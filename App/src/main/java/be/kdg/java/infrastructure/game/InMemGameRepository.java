@@ -1,23 +1,21 @@
 package be.kdg.java.infrastructure.game;
 
-import be.kdg.java.scope.annotations.Singleton;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.domain.game.GameId;
 import be.kdg.java.domain.game.GameRepository;
+import be.kdg.java.scope.annotations.Singleton;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Singleton
 public class InMemGameRepository implements GameRepository {
-    private final Map<GameId, Game> games = new HashMap<>();
+    private final Map<GameId, Game> games = new ConcurrentHashMap<>();
 
-    public InMemGameRepository(StartGameData startGameData) {
-        games.putAll(startGameData.getGames());
+    public InMemGameRepository() {
+
     }
-
-
     @Override
     public void save(Game game) {
         games.put(game.getGameId(), game);

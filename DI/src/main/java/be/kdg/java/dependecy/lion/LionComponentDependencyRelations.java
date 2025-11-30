@@ -62,4 +62,9 @@ public record LionComponentDependencyRelations(
         return methodInfo.method().getReturnType();
     }
 
+    @Override
+    public AutoWarredClassInfo getClassInfo() {
+        return returnClass;
+    }
+
 }

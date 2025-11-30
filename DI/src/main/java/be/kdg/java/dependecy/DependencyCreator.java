@@ -36,6 +36,8 @@ public class DependencyCreator {
     }
 
     public void makeAllDependencies() {
+        makeLionComponents();
+
         components.keySet().forEach(className -> {
             makeOrGetComponent(className, new HashSet<>());
         });
@@ -163,5 +165,30 @@ public class DependencyCreator {
         return interfaceComponentDependencyRelations;
     }
 
+    public void makeLionComponents() {
+        for (var c : configurations.values()) {
+            var methods = c.methodInfos().stream()
+                    .filter(f -> f.hasAnnotation(Lion.class))
+                    .toList();
 
+            for (var method : methods) {
+                var className = method.returnTypeStr();
+
+                if (dependencyRelations.containsKey(className)) {
+                    continue;
+                }
+
+                var dependencies = method.parameterInfos().stream()
+                        .map(p -> makeOrGetComponent(p.returnType(), new HashSet<>()))
+                        .toList();
+
+                var configuration = makeOrGetComponent(c.name(), new HashSet<>());
+
+                var classInfo = AutoWarredClassInfo.create(results.getClassInfo(className));
+                var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration, classInfo);
+
+                dependencyRelations.put(className, lionComponentDependencyRelations);
+            }
+        }
+    }
 }

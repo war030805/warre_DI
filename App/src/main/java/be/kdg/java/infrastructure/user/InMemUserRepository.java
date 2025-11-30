@@ -1,20 +1,20 @@
 package be.kdg.java.infrastructure.user;
 
-import be.kdg.java.scope.annotations.Singleton;
 import be.kdg.java.domain.user.User;
 import be.kdg.java.domain.user.UserId;
 import be.kdg.java.domain.user.UserRepository;
+import be.kdg.java.scope.annotations.Singleton;
 
-import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Singleton
 public class InMemUserRepository implements UserRepository {
 
-    private final HashMap<UserId, User> users = new HashMap<>();
+    private final Map<UserId, User> users = new ConcurrentHashMap<>();
 
-    public InMemUserRepository(StartUserData startUserData) {
-        users.putAll(startUserData.getUsers());
+    public InMemUserRepository() {
     }
 
 

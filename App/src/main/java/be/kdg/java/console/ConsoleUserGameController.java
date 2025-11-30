@@ -20,7 +20,7 @@ public class ConsoleUserGameController {
         this.gameService = gameService;
     }
 
-    @ConsoleInputMapping("/makeUserWithAllGames")
+    @ConsoleInputMapping("makeUserWithAllGames")
     public void userWithGameService(UserAllGameAdder userAllGameAdder) {
         var userId=userAllGameAdder.addUserAndGame();
         UserWithGamesDto userWithGamesDto=userService.getUserWithGames(userId);

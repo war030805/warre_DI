@@ -12,6 +12,9 @@ public class SmallLogFormatter extends Formatter {
     @Override
     public String format(LogRecord record) {
         LocalDateTime ldt = LocalDateTime.now();
+        if (record.getMessage()==null || record.getMessage().isEmpty()) {
+            return "";
+        }
         String message= MessageFormat.format(record.getMessage(), record.getParameters());
         StringBuilder sb = new StringBuilder();
 

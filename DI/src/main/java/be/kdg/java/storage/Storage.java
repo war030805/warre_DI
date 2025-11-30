@@ -1,5 +1,6 @@
 package be.kdg.java.storage;
 
+import be.kdg.java.afterAppStartUp.AfterStartUpManager;
 import be.kdg.java.dependecy.annotations.Component;
 import be.kdg.java.dependecy.annotations.Configuration;
 import be.kdg.java.listeners.annotations.Controller;
@@ -76,9 +77,10 @@ public class Storage {
     }
 
     public void addAllListeners() {
-        ListenerManager listeners = ListenerManager.getInstance();
-        listeners.addListeners(controllers, dependencyRelations);
-        listeners.start();
+        AfterStartUpManager.createAfterStartup(dependencyRelations);
+        ListenerManager listener = ListenerManager.getInstance();
+        listener.addListeners(controllers, dependencyRelations);
+        listener.start();
     }
 
     public void makeSingletons() {

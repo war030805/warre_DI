@@ -10,6 +10,8 @@ import be.kdg.java.application.GameService;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.listeners.http.request.data.RequestMethod;
 
+import java.util.List;
+
 @RestController
 @RequestMapping(path = "/api/game")
 public class GameController {
@@ -27,5 +29,13 @@ public class GameController {
         Game game=gameService.createGame(createGame.name());
 
         return GameDto.fromDomain(game);
+    }
+
+    @RequestMapping(method = RequestMethod.GET)
+    public List<GameDto> getAllGames() {
+        List<Game> games=gameService.getAllGames();
+        return games.stream()
+                .map(GameDto::fromDomain)
+                .toList();
     }
 }

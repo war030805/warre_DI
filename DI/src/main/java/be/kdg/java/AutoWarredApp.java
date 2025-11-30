@@ -1,5 +1,6 @@
 package be.kdg.java;
 
+import be.kdg.java.afterAppStartUp.AfterStartUpManager;
 import be.kdg.java.exceptions.StartupException;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.logger.LogConfigure;
@@ -15,11 +16,13 @@ public class AutoWarredApp {
     public AutoWarredApp(Storage storage) {
         this.storage = storage;
         addAllListeners();
+
     }
 
     private void addAllListeners() {
         storage.addAllListeners();
     }
+
 
     public static void run(Class<?> clazz) {
         if (instance != null) {
@@ -32,8 +35,9 @@ public class AutoWarredApp {
 
         instance=new AutoWarredApp(ComponentScanner.scanComponents(clazz));
 
-
         autoWarredLogger.info("AutoWarredApp started");
+
+        AfterStartUpManager.run();
     }
 
 

@@ -22,4 +22,9 @@ public record InterfaceComponentDependencyRelations(
     public Class<?> loadClass() {
         return interfaceClassInfo.loadClass();
     }
+
+    @Override
+    public AutoWarredClassInfo getClassInfo() {
+        return interfaceClassInfo;
+    }
 }

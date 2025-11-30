@@ -1,4 +1,4 @@
-package be.kdg.java.afterAppStartUp;
+package be.kdg.java.afterAppStartUp.annotations;
 
 
 import java.lang.annotation.ElementType;

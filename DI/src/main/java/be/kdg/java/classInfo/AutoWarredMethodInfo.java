@@ -1,7 +1,9 @@
 package be.kdg.java.classInfo;
 
+import be.kdg.java.exceptions.AutoWarredException;
 import io.github.classgraph.MethodInfo;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
@@ -30,5 +32,13 @@ public record AutoWarredMethodInfo(
                 methodInfo.getName(),
                 methodInfo.loadClassAndGetMethod().getReturnType()
         );
+    }
+
+    public Object invoke(Object object, Object... args) {
+        try {
+            return method.invoke(object, args);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            throw new AutoWarredException(e);
+        }
     }
 }
