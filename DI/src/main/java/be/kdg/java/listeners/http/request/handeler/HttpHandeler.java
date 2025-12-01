@@ -17,13 +17,13 @@ public abstract class HttpHandeler {
     protected RequestMethod requestMethod;
     protected ComponentMaker headClass;
     protected AutoWarredMethodInfo methodInfo;
-    protected Class<?> bodyParam;
+    protected Class<?> bodyParamClass;
 
-    public HttpHandeler(RequestMethod requestMethod, ComponentMaker headClass, AutoWarredMethodInfo methodInfo, Class<?> bodyParam) {
+    public HttpHandeler(RequestMethod requestMethod, ComponentMaker headClass, AutoWarredMethodInfo methodInfo, Class<?> bodyParamClass) {
         this.requestMethod = requestMethod;
         this.headClass = headClass;
         this.methodInfo = methodInfo;
-        this.bodyParam = bodyParam;
+        this.bodyParamClass = bodyParamClass;
     }
 
     public abstract HttpResponse activate(HttpRequest httpRequest) throws InvocationTargetException, IllegalAccessException;

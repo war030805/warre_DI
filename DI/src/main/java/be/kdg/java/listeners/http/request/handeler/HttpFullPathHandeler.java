@@ -6,9 +6,6 @@ import be.kdg.java.listeners.http.request.data.HttpRequest;
 import be.kdg.java.listeners.http.request.data.RequestMethod;
 import be.kdg.java.listeners.http.response.HttpResponse;
 import be.kdg.java.logger.AutoWarredLogger;
-import be.kdg.java.parsing.json.GsonParser;
-import be.kdg.java.scope.ScopeManager;
-import be.kdg.java.scope.Scopes;
 
 import java.lang.reflect.InvocationTargetException;
 
@@ -30,10 +27,10 @@ public class HttpFullPathHandeler extends HttpHandeler {
     public HttpResponse activate(HttpRequest httpRequest) throws InvocationTargetException, IllegalAccessException {
         Object[] args;
 
-        if (bodyParam==null) {
+        if (bodyParamClass ==null) {
             args = new Object[0];
         } else {
-            var arg= GsonParser.readJson(httpRequest.body(), bodyParam);
+            var arg= httpRequest.bodyToObject(bodyParamClass);
             args = new Object[]{arg};
         }
 

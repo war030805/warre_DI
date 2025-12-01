@@ -125,7 +125,7 @@ public class HttpListener extends Thread {
             var rawRequest = headerSb.append("\r\n").append(body).toString();
 
             var request = HttpRequest.parse(rawRequest);
-            ContentTypeStorage.set(request.contentType());
+            ContentTypeStorage.set(request.Accept());
             handle(dos, request);
 
         } catch (IOException | IllegalArgumentException e) {

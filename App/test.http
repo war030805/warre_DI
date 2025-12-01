@@ -14,5 +14,14 @@ Content-Type: application/json
 }
 
 ### add game to user
-PUT localhost:8091/api/user/1/game/1
+PUT localhost:8091/api/user/1/game/100
 Accept: application/json
+
+### add game
+POST localhost:8091/api/game HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "jep"
+}

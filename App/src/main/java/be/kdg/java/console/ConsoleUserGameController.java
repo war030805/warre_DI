@@ -13,11 +13,8 @@ public class ConsoleUserGameController {
     private static final AutoWarredLogger logger=AutoWarredLogger.getLogger(ConsoleUserGameController.class);
     private final UserService userService;
 
-    private GameService gameService;
-
-    public ConsoleUserGameController(UserService userService, GameService gameService) {
+    public ConsoleUserGameController(UserService userService) {
         this.userService = userService;
-        this.gameService = gameService;
     }
 
     @ConsoleInputMapping("makeUserWithAllGames")

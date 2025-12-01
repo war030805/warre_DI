@@ -138,7 +138,7 @@ public class HttpPathVariableHandeler extends HttpHandeler {
         for (int i = 0; i < parameterVariablePlaces.length; i++) {
             var parameter = parameterVariablePlaces[i];
             if (parameter==null) {
-                args[i] = GsonParser.readJson(httpRequest.body(), bodyParam);;
+                args[i] = httpRequest.bodyToObject(bodyParamClass);
                 continue;
             }
 

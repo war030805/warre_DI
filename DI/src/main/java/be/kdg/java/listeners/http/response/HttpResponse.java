@@ -1,14 +1,14 @@
 package be.kdg.java.listeners.http.response;
 
 import be.kdg.java.listeners.http.ContentTypeStorage;
+import be.kdg.java.listeners.http.MediaType;
 import be.kdg.java.parsing.json.GsonParser;
 
 import java.nio.charset.StandardCharsets;
 
-public record HttpResponse(HttpStatus statusCode, Object body, String contentType) {
+public record HttpResponse(HttpStatus statusCode, Object body, MediaType contentType) {
     public static HttpResponse notFound() {
-        // contentType null is gevaarlijk; beter defaulten naar iets
-        return new HttpResponse(HttpStatus.NOT_FOUND, null, "text/plain");
+        return new HttpResponse(HttpStatus.NOT_FOUND, null, ContentTypeStorage.get());
     }
 
     public static HttpResponse ok(Object body) {
@@ -16,21 +16,20 @@ public record HttpResponse(HttpStatus statusCode, Object body, String contentTyp
     }
 
     public static HttpResponse badRequest(Throwable throwable) {
-        return new HttpResponse(HttpStatus.BAD_REQUEST, throwable.getMessage(), "text/plain");
+        var o=ContentTypeStorage.get().makeFromThrowable(throwable);
+        return new HttpResponse(HttpStatus.BAD_REQUEST, o, ContentTypeStorage.get());
     }
 
     public String build() {
         // 1. Content-Type bepalen
-        String ct = contentType != null ? contentType : "application/json";
+
 
         // 2. Body naar string
         String bodyString;
         if (body == null) {
             bodyString = "";
-        } else if (ct.startsWith("application/json")) {
-            bodyString = GsonParser.getJson(body);
         } else {
-            bodyString = body.toString();
+            bodyString= contentType.fromObjectToSting(body);
         }
 
         byte[] bodyBytes = bodyString.getBytes(StandardCharsets.UTF_8);
@@ -47,7 +46,7 @@ public record HttpResponse(HttpStatus statusCode, Object body, String contentTyp
                 "\r\n" +
 
                 // 5. Headers
-                "Content-Type: " + ct + "\r\n" +
+                "Content-Type: " + contentType.getText() + "\r\n" +
                 "Content-Length: " + bodyBytes.length + "\r\n" +
                 // eventueel:
                 // sb.append("Connection: close\r\n");

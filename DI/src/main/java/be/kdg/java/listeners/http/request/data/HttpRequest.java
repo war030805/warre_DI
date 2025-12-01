@@ -1,6 +1,8 @@
 package be.kdg.java.listeners.http.request.data;
 
-public record HttpRequest(RequestMethod method, String url, String contentType, String body, String Accept) {
+import be.kdg.java.listeners.http.MediaType;
+
+public record HttpRequest(RequestMethod method, String url, MediaType contentType, String body, MediaType Accept) {
 
     public static HttpRequest parse(String rawRequest) {
         if (rawRequest == null || rawRequest.isBlank()) {
@@ -61,10 +63,15 @@ public record HttpRequest(RequestMethod method, String url, String contentType, 
             }
         }
 
-        return new HttpRequest(RequestMethod.valueOf(method), url, contentType, bodyPart, accept);
+        return new HttpRequest(RequestMethod.valueOf(method), url, MediaType.parse(contentType), bodyPart, MediaType.parse(accept));
     }
 
     public String[] getUrlParts() {
         return url.split("/");
+    }
+
+
+    public Object bodyToObject(Class<?> bodyParam) {
+        return contentType.toObject(body, bodyParam);
     }
 }
