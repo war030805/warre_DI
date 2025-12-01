@@ -5,15 +5,14 @@ import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependecy.DependencyStorage;
 import be.kdg.java.dependecy.component.ComponentDependencyRelations;
+import be.kdg.java.dependecy.exceptions.CycleException;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
-import be.kdg.java.dependecy.exceptions.CycleException;
 import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep1;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep2;
 import be.kdg.java.testClasses.cashInterception.TestCache1;
 import be.kdg.java.testClasses.interfaceDependencies.ImplementingDep1;
-import be.kdg.java.testClasses.interfaceDependencies.InterfaceDep1;
 import be.kdg.java.testClasses.interfaceDependencies.InterfaceTestDep1;
 import be.kdg.java.testClasses.lionDependecies.LionTestDep1;
 import be.kdg.java.testClasses.lionDependecies.LionTestDep2;
@@ -22,7 +21,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static be.kdg.java.interception.InterceptionManager.addIntercept;
+import static be.kdg.java.TestHelper.addIntercept;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -146,11 +145,15 @@ public class StorageTest {
             var object= storage.makeObject(pack+".InterfaceTestDep1");
 
             // Assert
-            var implementingDep1=(ImplementingDep1) addIntercept(new ImplementingDep1(),new Class<?>[0], new Object[0]);
-            var interfaceTestDep1= addIntercept(
-                    new InterfaceTestDep1(implementingDep1),
-                    new Class<?>[]{InterfaceDep1.class},
-                    new Object[]{implementingDep1});
+            var implementingDep1=(ImplementingDep1) addIntercept(
+                    new ImplementingDep1(),
+                    new Class<?>[0],
+                    new Object[0],
+                    scan
+            );
+
+
+            var interfaceTestDep1= new InterfaceTestDep1(implementingDep1);
 
 
             assertThat(object)
@@ -171,17 +174,24 @@ public class StorageTest {
 
             // Assert
 
-            var lionTestDep2=(LionTestDep2) addIntercept(new LionTestDep2(),new Class<?>[0], new Object[0]);
+            var lionTestDep2=(LionTestDep2) addIntercept(
+                    new LionTestDep2(),
+                    new Class<?>[0],
+                    new Object[0],
+                    scan
+                    );
 
-            var interfaceTestDep1= addIntercept(
+            var lionTestDep1= addIntercept(
                     new LionTestDep1(lionTestDep2),
                     new Class<?>[]{LionTestDep2.class},
-                    new Object[]{lionTestDep2});
+                    new Object[]{lionTestDep2},
+                    scan
+                    );
 
 
             assertThat(object)
                     .usingRecursiveComparison()
-                    .isEqualTo(interfaceTestDep1);
+                    .isEqualTo(lionTestDep1);
         }
     }
 
@@ -242,9 +252,19 @@ public class StorageTest {
                     .usingRecursiveComparison()
                     .isEqualTo(testStorage);
 
-            var autoWiredDep2= (AutoWiredDep2) addIntercept(new AutoWiredDep2(),new Class<?>[0], new Object[0]);
+            var autoWiredDep2= (AutoWiredDep2) addIntercept(
+                    new AutoWiredDep2(),
+                    new Class<?>[0],
+                    new Object[0],
+                    scan
+            );
 
-            var autoWiredDep1= addIntercept(new AutoWiredDep1(autoWiredDep2),new Class<?>[]{AutoWiredDep2.class}, new Object[]{autoWiredDep2});
+            var autoWiredDep1= addIntercept(
+                    new AutoWiredDep1(autoWiredDep2),
+                    new Class<?>[]{AutoWiredDep2.class},
+                    new Object[]{autoWiredDep2},
+                    scan
+            );
 
             var object= testStorage.makeObject(pack+".AutoWiredDep1");
 
