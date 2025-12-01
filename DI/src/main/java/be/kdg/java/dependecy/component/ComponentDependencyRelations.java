@@ -44,7 +44,7 @@ public record ComponentDependencyRelations(
 
             ValueStorage.setValues(o,classInfo);
 
-            o= InterceptionManager.addIntercept(o, classes, args);
+            o= InterceptionManager.addIntercept(o, classes, args, classInfo);
 
             ScopeManager.add(o, loadClass());
 

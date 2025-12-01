@@ -44,7 +44,7 @@ public record LionComponentDependencyRelations(
 
 
             ValueStorage.setValues(o,returnClass);
-            return InterceptionManager.addIntercept(o, classes, args);
+            return InterceptionManager.addIntercept(o, classes, args, returnClass);
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new ObjectCreationException(e);
         }

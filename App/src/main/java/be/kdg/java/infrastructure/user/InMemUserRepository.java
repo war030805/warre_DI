@@ -3,6 +3,7 @@ package be.kdg.java.infrastructure.user;
 import be.kdg.java.domain.user.User;
 import be.kdg.java.domain.user.UserId;
 import be.kdg.java.domain.user.UserRepository;
+import be.kdg.java.interception.logged.annotations.Logged;
 import be.kdg.java.scope.annotations.Singleton;
 
 import java.util.List;
@@ -14,10 +15,8 @@ public class InMemUserRepository implements UserRepository {
 
     private final Map<UserId, User> users = new ConcurrentHashMap<>();
 
-    public InMemUserRepository() {
-    }
 
-
+    @Logged
     @Override
     public void save(User user) {
         users.put(user.getUserId(), user);

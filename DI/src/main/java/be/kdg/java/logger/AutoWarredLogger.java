@@ -19,7 +19,7 @@ public class AutoWarredLogger {
         logger.log(Level.SEVERE, message, cause);
     }
     public void error(Throwable cause) {
-        error(cause.getMessage(), cause);
+        error(cause.getMessage()==null? " " : cause.getMessage(), cause);
     }
     public void warn(String message) {
         logger.log(Level.WARNING, message);

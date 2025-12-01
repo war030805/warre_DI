@@ -1,6 +1,7 @@
 package be.kdg.java.classInfo;
 
 import be.kdg.java.exceptions.AutoWarredException;
+import be.kdg.java.logger.AutoWarredLogger;
 import io.github.classgraph.MethodInfo;
 
 import java.lang.reflect.InvocationTargetException;
@@ -17,6 +18,7 @@ public record AutoWarredMethodInfo(
         Class<?> returnType
 ) {
 
+    private final static AutoWarredLogger logger= AutoWarredLogger.getLogger(AutoWarredMethodInfo.class);
     public boolean hasAnnotation(Class<?> clazz) {
         return annotationInfoList.stream().anyMatch(annotation -> annotation.clazz().equals(clazz));
     }
@@ -38,6 +40,7 @@ public record AutoWarredMethodInfo(
         try {
             return method.invoke(object, args);
         } catch (IllegalAccessException | InvocationTargetException e) {
+            logger.error(e);
             throw new AutoWarredException(e);
         }
     }

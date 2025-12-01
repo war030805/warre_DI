@@ -1,5 +1,6 @@
 package be.kdg.java.application;
 
+import be.kdg.java.interception.logged.annotations.Logged;
 import be.kdg.java.scope.annotations.Transient;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.domain.game.GameId;
@@ -15,7 +16,7 @@ public class GameService {
         this.gameRepository = gameRepository;
     }
 
-
+    @Logged
     public Game createGame(String name) {
         var game= new Game(GameId.getNextId(), name);
 

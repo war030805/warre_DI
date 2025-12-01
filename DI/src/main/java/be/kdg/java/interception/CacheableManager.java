@@ -1,8 +1,9 @@
 package be.kdg.java.interception;
 
 
-import be.kdg.java.interception.cach.annotations.Cacheable;
+import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.interception.cach.CacheStorage;
+import be.kdg.java.interception.cach.annotations.Cacheable;
 import javassist.util.proxy.MethodHandler;
 import javassist.util.proxy.ProxyFactory;
 
@@ -15,8 +16,12 @@ import static be.kdg.java.util.annotation.AnnotationUtil.hasMethodAnnotation;
 public abstract class CacheableManager {
     private final static CacheStorage CACHE_STORAGE = new CacheStorage();
 
-    protected static Object addCaching(Object intercept, Class<?>[] paramTypes, Object[] args)
+    protected static Object addCaching(Object intercept, Class<?>[] paramTypes, Object[] args, AutoWarredClassInfo classInfo)
             throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+
+        if (!classInfo.aMethodHasAnnotation(Cacheable.class)) {
+            return intercept;
+        }
 
         ProxyFactory factory = new ProxyFactory();
         factory.setSuperclass(intercept.getClass());
@@ -25,7 +30,7 @@ public abstract class CacheableManager {
                 method -> hasMethodAnnotation(method,Cacheable.class)
         );
 
-        MethodHandler handler = (_, method, _, arguments) -> {
+        MethodHandler handler = (self, method, proceed, arguments) -> {
 
             var name = getCacheName(method);
             var o = CACHE_STORAGE.get(name, method.getReturnType(), arguments);
@@ -34,7 +39,7 @@ public abstract class CacheableManager {
                 return o;
             }
 
-            o= method.invoke(intercept, arguments);
+            o= proceed.invoke(self, arguments);
             CACHE_STORAGE.add(name, method.getReturnType(), arguments, o);
 
             return o;

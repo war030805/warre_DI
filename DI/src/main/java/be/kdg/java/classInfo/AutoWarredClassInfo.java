@@ -46,4 +46,10 @@ public record AutoWarredClassInfo(
     public Class<?> loadClass() {
         return aClass;
     }
+
+    public boolean aMethodHasAnnotation(Class<?> loggedClass) {
+        return methodInfos.stream()
+                .flatMap(m -> m.annotationInfoList().stream())
+                .anyMatch(annotationInfo -> annotationInfo.clazz().equals(loggedClass));
+    }
 }

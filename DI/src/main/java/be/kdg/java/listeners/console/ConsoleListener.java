@@ -40,7 +40,6 @@ public class ConsoleListener implements Runnable {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
 
             while (running) {
-                System.out.print("> ");
                 String line = reader.readLine();
                 if (line == null) {
                     break;

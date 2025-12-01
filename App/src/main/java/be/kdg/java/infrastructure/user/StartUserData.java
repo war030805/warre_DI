@@ -14,7 +14,8 @@ public class StartUserData {
         this.inMemUserRepository = inMemUserRepository;
     }
 
-    private void AddUser(String username) {
+
+    public void AddUser(String username) {
         var userId = getNextId();
         inMemUserRepository.save(new User(userId, username));
     }
