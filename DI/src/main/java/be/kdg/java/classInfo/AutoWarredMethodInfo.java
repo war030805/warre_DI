@@ -20,7 +20,10 @@ public record AutoWarredMethodInfo(
 
     private final static AutoWarredLogger logger= AutoWarredLogger.getLogger(AutoWarredMethodInfo.class);
     public boolean hasAnnotation(Class<?> clazz) {
-        return annotationInfoList.stream().anyMatch(annotation -> annotation.clazz().equals(clazz));
+        return annotationInfoList.stream().anyMatch(annotation -> {
+            if (annotation.clazz()==null) return false;
+            return annotation.clazz().equals(clazz);
+        });
     }
 
     public static AutoWarredMethodInfo create(MethodInfo methodInfo) {

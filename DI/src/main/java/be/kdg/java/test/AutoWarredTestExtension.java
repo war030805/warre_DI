@@ -2,6 +2,7 @@ package be.kdg.java.test;
 
 import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.storage.Storage;
+import be.kdg.java.value.ValueStorage;
 import io.github.classgraph.ClassGraph;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -18,6 +19,8 @@ public class AutoWarredTestExtension implements BeforeAllCallback, TestInstanceF
 
     @Override
     public void beforeAll(ExtensionContext context) {
+
+        ValueStorage.getInstance().read(context.getTestClass().orElseThrow(() -> new IllegalStateException("No class found in test context")));
         try (var scanResult = new ClassGraph()
                 .enableClassInfo()
                 .enableAnnotationInfo()
@@ -38,11 +41,15 @@ public class AutoWarredTestExtension implements BeforeAllCallback, TestInstanceF
                                      ExtensionContext extensionContext) {
 
         Class<?> testClass = factoryContext.getTestClass();
-        Storage storage =
-                extensionContext.getRoot().getStore(NAMESPACE)
-                        .get(CONTEXT_KEY, Storage.class);
+        Storage storage = getStorage(extensionContext);
+
 
         // Testclass wordt gemaakt met DI beans als constructor-args
         return storage.makeObject(testClass.getName());
+    }
+
+    public Storage getStorage(ExtensionContext context) {
+        return context.getRoot().getStore(NAMESPACE)
+                .get(CONTEXT_KEY, Storage.class);
     }
 }

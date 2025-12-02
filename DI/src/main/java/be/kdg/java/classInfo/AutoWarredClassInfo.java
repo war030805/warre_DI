@@ -39,8 +39,10 @@ public record AutoWarredClassInfo(
 
     public boolean hasAnnotation(Class<?> aClass) {
         return annotationInfoList.stream()
-                .anyMatch(autoWarredAnnotationInfo ->
-                        autoWarredAnnotationInfo.clazz().equals(aClass));
+                .anyMatch(autoWarredAnnotationInfo -> {
+                    if (autoWarredAnnotationInfo.clazz()==null) return false;
+                    return autoWarredAnnotationInfo.clazz().equals(aClass);
+                });
     }
 
     public Class<?> loadClass() {
@@ -50,6 +52,9 @@ public record AutoWarredClassInfo(
     public boolean aMethodHasAnnotation(Class<?> loggedClass) {
         return methodInfos.stream()
                 .flatMap(m -> m.annotationInfoList().stream())
-                .anyMatch(annotationInfo -> annotationInfo.clazz().equals(loggedClass));
+                .anyMatch(annotationInfo -> {
+                    if (annotationInfo.clazz()==null) return false;
+                    return annotationInfo.clazz().equals(loggedClass);
+                });
     }
 }

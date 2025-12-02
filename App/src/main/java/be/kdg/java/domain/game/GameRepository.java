@@ -10,4 +10,6 @@ public interface GameRepository {
     List<Game> findAllById(List<GameId> games);
 
     List<Game> findAll();
+
+    void deleteAll();
 }

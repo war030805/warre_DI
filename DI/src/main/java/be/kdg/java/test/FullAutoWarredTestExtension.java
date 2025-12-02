@@ -1,6 +1,7 @@
 package be.kdg.java.test;
 
-import be.wilms.java.listeners.ListenerManager;
+
+import be.kdg.java.listeners.ListenerManager;
 import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 

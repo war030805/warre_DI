@@ -39,4 +39,9 @@ public class InMemGameRepository implements GameRepository {
         return games.values().stream()
                 .toList();
     }
+
+    @Override
+    public void deleteAll() {
+        games.clear();
+    }
 }
