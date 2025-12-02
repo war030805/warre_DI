@@ -66,6 +66,14 @@ public record HttpRequest(RequestMethod method, String url, MediaType contentTyp
         return new HttpRequest(RequestMethod.valueOf(method), url, MediaType.parse(contentType), bodyPart, MediaType.parse(accept));
     }
 
+    public static HttpRequest create(RequestMethod method, String url, MediaType contentType, Object body, MediaType accept) {
+        String bodyString=null;
+        if (body != null && contentType != null) {
+            bodyString= contentType.fromObjectToSting(body);
+        }
+        return new HttpRequest(method, url, contentType, bodyString, accept);
+    }
+
     public String[] getUrlParts() {
         return url.split("/");
     }

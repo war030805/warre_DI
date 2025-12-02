@@ -20,6 +20,12 @@ public record HttpResponse(HttpStatus statusCode, Object body, MediaType content
         return new HttpResponse(HttpStatus.BAD_REQUEST, o, ContentTypeStorage.get());
     }
 
+    public static HttpResponse map(java.net.http.HttpResponse<String> responseJava, MediaType contentType, Class<?> clazz) {
+        Object o=  contentType.toObject(responseJava.body(), clazz);
+
+        return new HttpResponse(HttpStatus.fromValue(responseJava.statusCode()),, ContentTypeStorage.get());
+    }
+
     public String build() {
         // 1. Content-Type bepalen
 

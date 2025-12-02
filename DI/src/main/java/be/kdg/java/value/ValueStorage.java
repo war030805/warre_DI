@@ -55,7 +55,7 @@ public class ValueStorage {
                     var value=getValue(valueAnn.value());
 
                     if (value== null) {
-                        throw new ValueException("value not found for "+ valueAnn.value());
+                        value= valueAnn.defaultValue();
                     }
 
                     if (m.parameterInfos().size()>1) {

@@ -11,6 +11,25 @@ public enum HttpStatus {
         this.value = value;
     }
 
+    public static HttpStatus fromValue(int i) {
+        HttpStatus closest = null;
+        int smallestDiff = Integer.MAX_VALUE;
+        for (HttpStatus httpStatus : values()) {
+            int diff = Math.abs(httpStatus.value - i);
+
+            if (diff == 0) {
+                // exact match, klaar
+                return httpStatus;
+            }
+
+            if (diff < smallestDiff) {
+                smallestDiff = diff;
+                closest = httpStatus;
+            }
+        }
+        return closest;
+    }
+
     public int getValue() {
         return value;
     }
