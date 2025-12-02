@@ -9,7 +9,7 @@ import be.kdg.java.storage.Storage;
 import be.kdg.java.value.ValueStorage;
 
 public class AutoWarredApp {
-    public static AutoWarredLogger autoWarredLogger= AutoWarredLogger.getLogger(AutoWarredApp.class);
+    private static AutoWarredLogger autoWarredLogger= AutoWarredLogger.getLogger(AutoWarredApp.class);
     private static AutoWarredApp instance;
     private final Storage storage;
 
