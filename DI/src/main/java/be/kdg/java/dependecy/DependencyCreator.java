@@ -1,6 +1,9 @@
 package be.kdg.java.dependecy;
 
+import be.kdg.java.classInfo.AutoWarredParameterInfo;
 import be.kdg.java.dependecy.annotations.Autowired;
+import be.kdg.java.dependecy.lazy.Lazy;
+import be.kdg.java.dependecy.lazy.LazyComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.Lion;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredConstructorInfo;
@@ -88,7 +91,7 @@ public class DependencyCreator {
 
         //MethodParameterInfo
         return constructor.parameterInfosList().stream()
-                .map(p -> makeOrGetComponent(p.returnType(), new HashSet<>(namesSeen)))
+                .map(p -> makeOrGetComponentFromParameter(p.returnType(), new HashSet<>(namesSeen), p))
                 .toList();
     }
 
@@ -125,7 +128,7 @@ public class DependencyCreator {
                 }
 
                 var dependencies = method.parameterInfos().stream()
-                        .map(p -> makeOrGetComponent(p.returnType(), new HashSet<>(namesSeen)))
+                        .map(p -> makeOrGetComponentFromParameter(p.returnType(), new HashSet<>(namesSeen),p))
                         .toList();
 
                 var configuration = makeOrGetComponent(c.name(), new HashSet<>(namesSeen));
@@ -179,7 +182,7 @@ public class DependencyCreator {
                 }
 
                 var dependencies = method.parameterInfos().stream()
-                        .map(p -> makeOrGetComponent(p.returnType(), new HashSet<>()))
+                        .map(p -> makeOrGetComponentFromParameter(p.returnType(), new HashSet<>(),p))
                         .toList();
 
                 var configuration = makeOrGetComponent(c.name(), new HashSet<>());
@@ -190,5 +193,13 @@ public class DependencyCreator {
                 dependencyRelations.put(className, lionComponentDependencyRelations);
             }
         }
+    }
+
+    public ComponentMaker makeOrGetComponentFromParameter(String className, HashSet<String> namesSeen, AutoWarredParameterInfo parameterInfo) {
+        var component= makeOrGetComponent(className, namesSeen);
+        if (parameterInfo.hasAnnotation(Lazy.class)) {
+            return new LazyComponentDependencyRelations(component);
+        }
+        return component;
     }
 }
