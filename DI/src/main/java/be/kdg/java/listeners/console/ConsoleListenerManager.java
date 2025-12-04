@@ -1,5 +1,6 @@
 package be.kdg.java.listeners.console;
 
+import be.kdg.java.dependecy.list.ListComponentDependencyRelations;
 import be.kdg.java.listeners.console.annotations.ConsoleInputMapping;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
@@ -31,10 +32,15 @@ public abstract class ConsoleListenerManager {
         var annotation=methodInfo.method().getAnnotation(ConsoleInputMapping.class);
         var value= annotation.value();
         var name= classInfo.name();
-        var headClass= dependencyRelations.get(name);
+        var headClass= dependencyRelations.getOne(name);
 
         var dependencies = methodInfo.parameterInfos().stream()
-                .map(p -> dependencyRelations.get(p.returnType()))
+                .map(p -> {
+                    if (p.isCollection()) {
+                        return new ListComponentDependencyRelations(dependencyRelations.get(p.returnType()), p.returnTypeClass());
+                    }
+                    return dependencyRelations.getOne(p.returnType());
+                })
                 .toList();
 
         return new ConsoleRunner(headClass, dependencies, methodInfo, value);

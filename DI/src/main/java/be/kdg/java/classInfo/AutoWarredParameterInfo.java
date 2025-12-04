@@ -4,6 +4,7 @@ package be.kdg.java.classInfo;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.MethodParameterInfo;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
@@ -30,7 +31,14 @@ public record AutoWarredParameterInfo(
 
     public static List<AutoWarredParameterInfo> getParameterInfosFromMethod(MethodInfo methodInfo) {
         var parameterInfos = methodInfo.getParameterInfo();
-        var parameterTypes= methodInfo.loadClassAndGetMethod().getParameterTypes();
+
+        Class<?>[] parameterTypes;
+        if (methodInfo.isConstructor()) {
+            parameterTypes= methodInfo.loadClassAndGetConstructor().getParameterTypes();
+        } else {
+            parameterTypes= methodInfo.loadClassAndGetMethod().getParameterTypes();
+        }
+
 
         var autoWarredParameterInfos = new LinkedList<AutoWarredParameterInfo>();
         for (int i = 0; i < parameterTypes.length; i++) {
