@@ -45,7 +45,7 @@ public abstract class ComponentScanner {
     }
 
     public static List<Storage> checkScanComponents(ComponentStorage components) {
-        var componentsToScan=components.values().stream()
+        var componentsToScan=components.getAllValues().stream()
                 .filter(c -> !c.hasAnnotation(AutoWarredApplication.class))
                 .filter(c -> c.hasAnnotation(ComponentScan.class))
                 .filter(c -> !componentsScanned.contains(c))

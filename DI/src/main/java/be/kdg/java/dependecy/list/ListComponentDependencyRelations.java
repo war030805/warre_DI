@@ -1,0 +1,47 @@
+package be.kdg.java.dependecy.list;
+
+import be.kdg.java.classInfo.AutoWarredClassInfo;
+import be.kdg.java.dependecy.ComponentMaker;
+import be.kdg.java.dependecy.exceptions.ObjectCreationException;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.Collection;
+import java.util.List;
+
+public record ListComponentDependencyRelations(
+        List<ComponentMaker> componentMakers,
+        Class<?> returnType
+) implements ComponentMaker {
+
+    @Override
+    public Object makeObject() {
+        try {
+
+            var constructor=returnType.getConstructor(Collection.class);
+            var objects=componentMakers.stream()
+                    .map(ComponentMaker::makeObject)
+                    .toList();
+            if (returnType.isInterface()) {
+                return objects;
+            }
+            return constructor.newInstance(objects);
+        } catch (NoSuchMethodException | InvocationTargetException | InstantiationException | IllegalAccessException e) {
+            throw new ObjectCreationException(e);
+        }
+    }
+
+    @Override
+    public String getName() {
+        return returnType.getName();
+    }
+
+    @Override
+    public Class<?> loadClass() {
+        return returnType;
+    }
+
+    @Override
+    public AutoWarredClassInfo getClassInfo() {
+        return null;
+    }
+}

@@ -1,6 +1,7 @@
 package be.kdg.java.storage;
 
 import be.kdg.java.afterAppStartUp.AfterStartUpManager;
+import be.kdg.java.dependecy.ComponentMaker;
 import be.kdg.java.dependecy.annotations.Component;
 import be.kdg.java.dependecy.annotations.Configuration;
 import be.kdg.java.listeners.annotations.Controller;
@@ -47,7 +48,7 @@ public class Storage {
         singletons= new ComponentStorage();
 
         singletons.addAllAutoWarredClassInfo(
-                components.values().stream()
+                components.getAllValues().stream()
                 .filter(c -> c.hasAnnotation(Singleton.class))
                 .toList());
 
@@ -73,7 +74,7 @@ public class Storage {
     }
 
     public Object makeObject(String className) {
-        return dependencyRelations.get(className).makeObject();
+        return dependencyRelations.getOne(className).makeObject();
     }
 
     public void addAllListeners() {
@@ -85,7 +86,8 @@ public class Storage {
 
     public void makeSingletons() {
         singletons.keySet().forEach(name -> {
-            dependencyRelations.get(name).makeObject();
+            dependencyRelations.get(name)
+                    .forEach(ComponentMaker::makeObject);
         });
     }
 }

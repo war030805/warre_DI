@@ -16,7 +16,7 @@ import java.util.stream.Stream;
 
 public abstract class HttpListenerManager {
     public static HttpListener makeHttpListener(ComponentStorage controllers,DependencyStorage dependencyRelations) {
-        var listeners= controllers.values()
+        var listeners= controllers.getAllValues()
                 .stream()
                 .filter(c -> c.hasAnnotation(RestController.class))
                 .flatMap(c -> getHttpHandelers(c, dependencyRelations))
@@ -44,7 +44,7 @@ public abstract class HttpListenerManager {
         var headAnnotation= classInfo.loadClass().getAnnotation(RequestMapping.class);
         var headPath= String.join("/", headAnnotation.path());
         var name= classInfo.name();
-        var headClass= dependencyRelations.get(name);
+        var headClass= dependencyRelations.getOne(name);
 
         var reflectiveMethod = methodInfo.method();
 

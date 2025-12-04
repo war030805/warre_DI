@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 public abstract class ConsoleListenerManager {
 
     public static ConsoleListener makeConsoleListener(ComponentStorage controllers, DependencyStorage dependencyRelations) {
-        var listeners= controllers.values()
+        var listeners= controllers.getAllValues()
                 .stream()
                 .filter(c -> c.hasAnnotation(ConsoleController.class))
                 .flatMap(c -> getListeners(c, dependencyRelations))

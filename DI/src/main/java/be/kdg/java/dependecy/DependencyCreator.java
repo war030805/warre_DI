@@ -19,6 +19,7 @@ import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.ScanResult;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 
@@ -29,13 +30,15 @@ public class DependencyCreator {
     private final DependencyStorage dependencyRelations;
     private final ScanResult results;
 
-
+    public final DependencyListCreator dependencyListCreator;
 
     public DependencyCreator(ComponentStorage components, ComponentStorage configurations, DependencyStorage dependencyRelations, ScanResult results) {
         this.components = components;
         this.configurations = configurations;
         this.dependencyRelations = dependencyRelations;
         this.results = results;
+
+        this.dependencyListCreator = new DependencyListCreator(components, configurations, dependencyRelations, results, this);
     }
 
     public void makeAllDependencies() {
@@ -49,14 +52,14 @@ public class DependencyCreator {
 
     public ComponentMaker makeOrGetComponent(String className, HashSet<String> namesSeen) {
         if (dependencyRelations.containsKey(className)) {
-            return dependencyRelations.get(className);
+            return dependencyRelations.getOne(className);
         }
 
         if (namesSeen.contains(className)) {
             throw new CycleException("er is een cycle voor " + className);
         }
         namesSeen.add(className);
-        var classInfo = components.get(className);
+        var classInfo = components.getOne(className);
 
         //het kan zijn dat het dan een lion is
         if (classInfo == null) {
@@ -115,7 +118,7 @@ public class DependencyCreator {
     }
 
     public ComponentMaker makeLionComponent(String className,HashSet<String> namesSeen) {
-        for (var c : configurations.values()) {
+        for (var c : configurations.getAllValues()) {
 
             var methods = c.methodInfos().stream()
                     .filter(f -> f.hasAnnotation(Lion.class))
@@ -169,7 +172,7 @@ public class DependencyCreator {
     }
 
     public void makeLionComponents() {
-        for (var c : configurations.values()) {
+        for (var c : configurations.getAllValues()) {
             var methods = c.methodInfos().stream()
                     .filter(f -> f.hasAnnotation(Lion.class))
                     .toList();
@@ -196,7 +199,13 @@ public class DependencyCreator {
     }
 
     public ComponentMaker makeOrGetComponentFromParameter(String className, HashSet<String> namesSeen, AutoWarredParameterInfo parameterInfo) {
-        var component= makeOrGetComponent(className, namesSeen);
+        ComponentMaker component;
+        if (parameterInfo.isCollection()) {
+            component = dependencyListCreator.createAllComponents(className, namesSeen, parameterInfo);
+        } else {
+            component = makeOrGetComponent(className, namesSeen);
+        }
+
         if (parameterInfo.hasAnnotation(Lazy.class)) {
             return new LazyComponentDependencyRelations(component);
         }
