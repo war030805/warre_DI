@@ -304,6 +304,14 @@ public class StorageTest {
         }
     }
 
+    @Test
+    public void shouldReturnTestListWithList() {
+        var pack="be.kdg.java.testClasses.listInterfaces";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            var storage= new Storage(scan);
 
+
+        }
+    }
 
 }

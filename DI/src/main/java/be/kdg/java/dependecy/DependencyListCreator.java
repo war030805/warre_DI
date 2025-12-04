@@ -12,6 +12,7 @@ import be.kdg.java.dependecy.list.ListComponentDependencyRelations;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ClassInfo;
+import io.github.classgraph.ClassRefTypeSignature;
 import io.github.classgraph.ScanResult;
 
 import java.util.ArrayList;
@@ -36,15 +37,16 @@ public class DependencyListCreator {
         this.dependencyCreator = dependencyCreator;
     }
 
-    public ComponentMaker createAllComponents(String className, HashSet<String> namesSeen, AutoWarredParameterInfo parameterInfo) {
+    public ComponentMaker createAllComponents(HashSet<String> namesSeen, AutoWarredParameterInfo parameterInfo) {
         var list= new ArrayList<ComponentMaker>();
-        list.addAll(makeLionComponents(className, namesSeen));
-        list.addAll(makeInterfaceComponents(className, namesSeen));
+        list.addAll(makeLionComponents(namesSeen, parameterInfo));
+        list.addAll(makeInterfaceComponents(namesSeen, parameterInfo));
         return new ListComponentDependencyRelations(list,parameterInfo.returnTypeClass());
     }
 
 
-    public List<ComponentMaker> makeLionComponents(String className, HashSet<String> namesSeen) {
+    public List<ComponentMaker> makeLionComponents(HashSet<String> namesSeen,
+                                                   AutoWarredParameterInfo parameterInfo) {
         var list = new ArrayList<ComponentMaker>();
 
         for (var c : configurations.getAllValues()) {
@@ -55,7 +57,7 @@ public class DependencyListCreator {
 
             for (var method : methods) {
                 var mClassName = method.returnTypeStr();
-                if (!mClassName.equals(className)) {
+                if (!mClassName.equals(parameterInfo.genericType())) {
                     continue;
                 }
 
@@ -65,29 +67,30 @@ public class DependencyListCreator {
 
                 var configuration = dependencyCreator.makeOrGetComponent(c.name(), new HashSet<>(namesSeen));
 
-                var classInfo = AutoWarredClassInfo.create(results.getClassInfo(className));
+                var classInfo = AutoWarredClassInfo.create(results.getClassInfo(parameterInfo.genericType()));
                 var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration, classInfo);
 
-                dependencyRelations.put(className, lionComponentDependencyRelations);
+                dependencyRelations.put(parameterInfo.genericType(), lionComponentDependencyRelations);
                 list.add(lionComponentDependencyRelations);
             }
         }
         return list;
     }
 
-    private List<InterfaceComponentDependencyRelations> makeInterfaceComponents(String name, HashSet<String> namesSeen) {
-        var interfaceClassInfo = AutoWarredClassInfo.create(results.getClassInfo(name));
-        var classes=results.getClassesImplementing(name);
+    private List<InterfaceComponentDependencyRelations> makeInterfaceComponents(HashSet<String> namesSeen,
+                                                                                AutoWarredParameterInfo parameterInfo) {
+        var interfaceClassInfo = AutoWarredClassInfo.create(results.getClassInfo(parameterInfo.genericType()));
+        var classes=results.getClassesImplementing(interfaceClassInfo.name());
 
         if (classes.isEmpty()) {
-            throw new NotExistsException("there is no class that implements with name " + name);
+            throw new NotExistsException("there is no class that implements with name " + interfaceClassInfo.name());
         }
 
         return classes.stream()
                 .map(c -> {
                     var component=dependencyCreator.makeOrGetComponent(c.getName(), new HashSet<>(namesSeen));
                     var interfaceComponentDependencyRelations= new InterfaceComponentDependencyRelations(component, interfaceClassInfo);
-                    dependencyRelations.put(name, interfaceComponentDependencyRelations);
+                    dependencyRelations.put(interfaceClassInfo.name(), interfaceComponentDependencyRelations);
                     return interfaceComponentDependencyRelations;
                 })
                 .toList();

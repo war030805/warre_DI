@@ -201,7 +201,7 @@ public class DependencyCreator {
     public ComponentMaker makeOrGetComponentFromParameter(String className, HashSet<String> namesSeen, AutoWarredParameterInfo parameterInfo) {
         ComponentMaker component;
         if (parameterInfo.isCollection()) {
-            component = dependencyListCreator.createAllComponents(className, namesSeen, parameterInfo);
+            component = dependencyListCreator.createAllComponents(namesSeen, parameterInfo);
         } else {
             component = makeOrGetComponent(className, namesSeen);
         }

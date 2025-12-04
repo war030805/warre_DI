@@ -17,13 +17,14 @@ public record ListComponentDependencyRelations(
     public Object makeObject() {
         try {
 
-            var constructor=returnType.getConstructor(Collection.class);
+
             var objects=componentMakers.stream()
                     .map(ComponentMaker::makeObject)
                     .toList();
             if (returnType.isInterface()) {
                 return objects;
             }
+            var constructor=returnType.getConstructor(Collection.class);
             return constructor.newInstance(objects);
         } catch (NoSuchMethodException | InvocationTargetException | InstantiationException | IllegalAccessException e) {
             throw new ObjectCreationException(e);

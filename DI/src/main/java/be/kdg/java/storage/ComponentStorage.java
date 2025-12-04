@@ -1,6 +1,7 @@
 package be.kdg.java.storage;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
+import be.kdg.java.dependecy.exceptions.UnambiguousInjectionException;
 import io.github.classgraph.ClassInfo;
 
 import java.util.ArrayList;
@@ -37,7 +38,7 @@ public class ComponentStorage extends ConcurrentHashMap<String, List<AutoWarredC
             return null;
         }
         if (list.size() > 1) {
-            throw new IllegalStateException();
+            throw new UnambiguousInjectionException("there are more than one instance of "+key);
         }
         return list.getFirst();
     }
