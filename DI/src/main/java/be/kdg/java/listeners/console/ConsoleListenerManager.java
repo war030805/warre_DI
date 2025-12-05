@@ -37,7 +37,11 @@ public abstract class ConsoleListenerManager {
         var dependencies = methodInfo.parameterInfos().stream()
                 .map(p -> {
                     if (p.isCollection()) {
-                        return new ListComponentDependencyRelations(dependencyRelations.get(p.returnType()), p.returnTypeClass());
+                        return new ListComponentDependencyRelations(dependencyRelations.get(p.returnType())
+                                .stream()
+                                .toList(),
+                                p.returnTypeClass()
+                        );
                     }
                     return dependencyRelations.getOne(p.returnType());
                 })

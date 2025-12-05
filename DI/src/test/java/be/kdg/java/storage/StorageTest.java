@@ -305,12 +305,18 @@ public class StorageTest {
     }
 
     @Test
-    public void shouldReturnTestListWithList() {
+    public void shouldMakeTestWithListInterfaces() {
         var pack="be.kdg.java.testClasses.listInterfaces";
         try (var scan= TestHelper.scanPackage(pack)) {
-            var storage= new Storage(scan);
+            assertDoesNotThrow(() -> new Storage(scan));
+        }
+    }
 
-
+    @Test
+    public void shouldMakeTestWithListLions() {
+        var pack="be.kdg.java.testClasses.listLions";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            assertDoesNotThrow(() -> new Storage(scan));
         }
     }
 

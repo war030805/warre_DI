@@ -2,17 +2,13 @@ package be.kdg.java.dependecy;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredParameterInfo;
-import be.kdg.java.dependecy.annotations.Autowired;
 import be.kdg.java.dependecy.exceptions.NotExistsException;
-import be.kdg.java.dependecy.exceptions.UnambiguousInjectionException;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.Lion;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
 import be.kdg.java.dependecy.list.ListComponentDependencyRelations;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
-import io.github.classgraph.ClassInfo;
-import io.github.classgraph.ClassRefTypeSignature;
 import io.github.classgraph.ScanResult;
 
 import java.util.ArrayList;
@@ -81,10 +77,6 @@ public class DependencyListCreator {
                                                                                 AutoWarredParameterInfo parameterInfo) {
         var interfaceClassInfo = AutoWarredClassInfo.create(results.getClassInfo(parameterInfo.genericType()));
         var classes=results.getClassesImplementing(interfaceClassInfo.name());
-
-        if (classes.isEmpty()) {
-            throw new NotExistsException("there is no class that implements with name " + interfaceClassInfo.name());
-        }
 
         return classes.stream()
                 .map(c -> {

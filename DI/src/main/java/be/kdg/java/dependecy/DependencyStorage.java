@@ -1,16 +1,14 @@
 package be.kdg.java.dependecy;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class DependencyStorage extends ConcurrentHashMap<String, List<ComponentMaker>> {
+public class DependencyStorage extends ConcurrentHashMap<String, Set<ComponentMaker>> {
 
-    public List<ComponentMaker> put(String key, ComponentMaker componentMaker) {
+    public Set<ComponentMaker> put(String key, ComponentMaker componentMaker) {
         var list= this.get(key);
         if (list == null) {
-            list= new ArrayList<>();
+            list= new HashSet<>();
         }
         list.add(componentMaker);
         this.put(key, list);
@@ -25,7 +23,9 @@ public class DependencyStorage extends ConcurrentHashMap<String, List<ComponentM
         if (list.size() > 1) {
             throw new IllegalStateException();
         }
-        return list.getFirst();
+        return list.stream()
+                .toList()
+                .getFirst();
     }
 
     public Iterable<ComponentMaker> getAllValues() {
