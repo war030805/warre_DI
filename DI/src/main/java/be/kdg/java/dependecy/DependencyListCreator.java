@@ -2,7 +2,6 @@ package be.kdg.java.dependecy;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredParameterInfo;
-import be.kdg.java.dependecy.exceptions.NotExistsException;
 import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
 import be.kdg.java.dependecy.lion.Lion;
 import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
@@ -43,7 +42,12 @@ public class DependencyListCreator {
 
     public List<ComponentMaker> makeLionComponents(HashSet<String> namesSeen,
                                                    AutoWarredParameterInfo parameterInfo) {
+
         var list = new ArrayList<ComponentMaker>();
+
+        if (dependencyRelations.containsKey(parameterInfo.genericType())) {
+            list.addAll(dependencyRelations.get(parameterInfo.genericType()));
+        }
 
         for (var c : configurations.getAllValues()) {
 
@@ -54,6 +58,11 @@ public class DependencyListCreator {
             for (var method : methods) {
                 var mClassName = method.returnTypeStr();
                 if (!mClassName.equals(parameterInfo.genericType())) {
+                    continue;
+                }
+
+
+                if (dependencyRelations.containsByMethodAndConfiguration(method, c)) {
                     continue;
                 }
 

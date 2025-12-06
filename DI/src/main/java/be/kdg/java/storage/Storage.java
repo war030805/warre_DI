@@ -63,6 +63,8 @@ public class Storage {
                 .forEach(storage -> {
                     components.addAll(storage.components);
                     configurations.addAll(storage.configurations);
+                    controllers.addAll(storage.controllers);
+                    singletons.addAll(storage.singletons);
                     dependencyRelations.putAll(storage.dependencyRelations);
                 });
     }

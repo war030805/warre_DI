@@ -25,7 +25,7 @@ public abstract class ComponentScanner {
         }
 
         var packagee=clazz.getPackage().getName();
-        if (scanCom!=null && scanCom.value().isBlank()) {
+        if (scanCom!=null && !scanCom.value().isBlank()) {
             packagee=scanCom.value();
         }
 
@@ -53,7 +53,7 @@ public abstract class ComponentScanner {
 
         componentsScanned.addAll(componentsToScan);
 
-        return componentsScanned.stream()
+        return componentsToScan.stream()
                 .map(c -> scanComponents(c.loadClass()))
                 .toList();
     }

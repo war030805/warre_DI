@@ -1,5 +1,10 @@
 package be.kdg.java.dependecy;
 
+import be.kdg.java.classInfo.AutoWarredClassInfo;
+import be.kdg.java.classInfo.AutoWarredMethodInfo;
+import be.kdg.java.dependecy.exceptions.UnambiguousInjectionException;
+import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
+
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -21,17 +26,25 @@ public class DependencyStorage extends ConcurrentHashMap<String, Set<ComponentMa
             return null;
         }
         if (list.size() > 1) {
-            throw new IllegalStateException();
+            throw new UnambiguousInjectionException("there are more than one maker for key " + key);
         }
         return list.stream()
                 .toList()
                 .getFirst();
     }
 
-    public Iterable<ComponentMaker> getAllValues() {
+    public List<ComponentMaker> getAllValues() {
         return values().stream()
                 .flatMap(Collection::stream)
                 .toList();
 
+    }
+
+    public boolean containsByMethodAndConfiguration(AutoWarredMethodInfo methodInfo, AutoWarredClassInfo configurationInfo) {
+        return getAllValues().stream()
+                .filter(c -> c instanceof LionComponentDependencyRelations)
+                .map(c -> (LionComponentDependencyRelations) c)
+                .anyMatch(lc ->
+                        lc.configuration().getClassInfo().equals(configurationInfo) && lc.methodInfo().equals(methodInfo));
     }
 }

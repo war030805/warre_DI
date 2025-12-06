@@ -179,13 +179,23 @@ public class DependencyCreator {
             for (var method : methods) {
                 var className = method.returnTypeStr();
 
+                if (dependencyRelations.containsByMethodAndConfiguration(method, c)) {
+                    continue;
+                }
                 var dependencies = method.parameterInfos().stream()
                         .map(p -> makeOrGetComponentFromParameter(p.returnType(), new HashSet<>(),p))
                         .toList();
 
                 var configuration = makeOrGetComponent(c.name(), new HashSet<>());
+                var gitHubClassInfo= results.getClassInfo(className);
 
-                var classInfo = AutoWarredClassInfo.create(results.getClassInfo(className));
+                AutoWarredClassInfo classInfo;
+                if (gitHubClassInfo == null) {
+                    classInfo= dependencyRelations.getOne(className).getClassInfo();
+                } else {
+                    classInfo = AutoWarredClassInfo.create(gitHubClassInfo);
+                }
+
                 var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration, classInfo);
 
                 dependencyRelations.put(className, lionComponentDependencyRelations);

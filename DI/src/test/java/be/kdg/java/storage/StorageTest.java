@@ -320,4 +320,12 @@ public class StorageTest {
         }
     }
 
+    @Test
+    public void shouldScanComponents() {
+        var pack="be.kdg.java.testClasses.componentscan";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            var storage= new Storage(scan);
+        }
+    }
+
 }
