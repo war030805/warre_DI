@@ -1,7 +1,7 @@
 package be.kdg.java.test.http;
 
 
-import be.kdg.java.dependecy.annotations.Configuration;
+import be.kdg.java.dependency.annotations.Configuration;
 import be.kdg.java.listeners.http.MediaType;
 import be.kdg.java.listeners.http.request.data.RequestMethod;
 import be.kdg.java.value.annotations.Value;

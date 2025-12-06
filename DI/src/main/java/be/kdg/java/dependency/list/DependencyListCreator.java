@@ -1,11 +1,13 @@
-package be.kdg.java.dependecy;
+package be.kdg.java.dependency.list;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredParameterInfo;
-import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
-import be.kdg.java.dependecy.lion.Lion;
-import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
-import be.kdg.java.dependecy.list.ListComponentDependencyRelations;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.DependencyCreator;
+import be.kdg.java.dependency.DependencyStorage;
+import be.kdg.java.dependency.interfaces.InterfaceDependencyRelations;
+import be.kdg.java.dependency.lion.Lion;
+import be.kdg.java.dependency.lion.LionDependencyRelations;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ScanResult;
@@ -73,7 +75,7 @@ public class DependencyListCreator {
                 var configuration = dependencyCreator.makeOrGetComponent(c.name(), new HashSet<>(namesSeen));
 
                 var classInfo = AutoWarredClassInfo.create(results.getClassInfo(parameterInfo.genericType()));
-                var lionComponentDependencyRelations= new LionComponentDependencyRelations(method, dependencies, configuration, classInfo);
+                var lionComponentDependencyRelations= new LionDependencyRelations(method, dependencies, configuration, classInfo);
 
                 dependencyRelations.put(parameterInfo.genericType(), lionComponentDependencyRelations);
                 list.add(lionComponentDependencyRelations);
@@ -82,15 +84,15 @@ public class DependencyListCreator {
         return list;
     }
 
-    private List<InterfaceComponentDependencyRelations> makeInterfaceComponents(HashSet<String> namesSeen,
-                                                                                AutoWarredParameterInfo parameterInfo) {
+    private List<InterfaceDependencyRelations> makeInterfaceComponents(HashSet<String> namesSeen,
+                                                                       AutoWarredParameterInfo parameterInfo) {
         var interfaceClassInfo = AutoWarredClassInfo.create(results.getClassInfo(parameterInfo.genericType()));
         var classes=results.getClassesImplementing(interfaceClassInfo.name());
 
         return classes.stream()
                 .map(c -> {
                     var component=dependencyCreator.makeOrGetComponent(c.getName(), new HashSet<>(namesSeen));
-                    var interfaceComponentDependencyRelations= new InterfaceComponentDependencyRelations(component, interfaceClassInfo);
+                    var interfaceComponentDependencyRelations= new InterfaceDependencyRelations(component, interfaceClassInfo);
                     dependencyRelations.put(interfaceClassInfo.name(), interfaceComponentDependencyRelations);
                     return interfaceComponentDependencyRelations;
                 })

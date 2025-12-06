@@ -4,8 +4,8 @@ import be.kdg.java.application.GameService;
 import be.kdg.java.application.UserService;
 import be.kdg.java.console.adder.UserGameAdder;
 import be.kdg.java.console.adder.UserRandomGameAdder;
-import be.kdg.java.dependecy.annotations.Configuration;
-import be.kdg.java.dependecy.lion.Lion;
+import be.kdg.java.dependency.annotations.Configuration;
+import be.kdg.java.dependency.lion.Lion;
 import be.kdg.java.infrastructure.game.InMemGameRepository;
 import be.kdg.java.infrastructure.game.StartGameData;
 

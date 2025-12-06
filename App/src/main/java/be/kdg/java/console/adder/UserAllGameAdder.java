@@ -1,6 +1,6 @@
 package be.kdg.java.console.adder;
 
-import be.kdg.java.dependecy.annotations.Component;
+import be.kdg.java.dependency.annotations.Component;
 import be.kdg.java.application.GameService;
 import be.kdg.java.application.UserService;
 import be.kdg.java.domain.game.Game;

@@ -2,7 +2,7 @@ package be.kdg.java.listeners.http.request.handeler;
 
 import be.kdg.java.listeners.http.request.annotations.PathVariable;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.ComponentMaker;
+import be.kdg.java.dependency.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
 import be.kdg.java.listeners.http.request.data.RequestMethod;
@@ -11,7 +11,6 @@ import be.kdg.java.listeners.http.request.handeler.pathVariable.StringPathVariab
 import be.kdg.java.listeners.http.request.handeler.pathVariable.VariablePathVariableSaver;
 import be.kdg.java.listeners.http.response.HttpResponse;
 import be.kdg.java.logger.AutoWarredLogger;
-import be.kdg.java.parsing.json.GsonParser;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;

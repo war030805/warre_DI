@@ -1,8 +1,8 @@
-package be.kdg.java.dependecy.list;
+package be.kdg.java.dependency.list;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.dependecy.exceptions.ObjectCreationException;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.exceptions.ObjectCreationException;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collection;

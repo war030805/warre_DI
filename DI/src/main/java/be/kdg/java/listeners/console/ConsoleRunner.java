@@ -1,7 +1,7 @@
 package be.kdg.java.listeners.console;
 
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.ComponentMaker;
+import be.kdg.java.dependency.ComponentMaker;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.scope.ScopeManager;
 import be.kdg.java.scope.Scopes;

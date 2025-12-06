@@ -1,6 +1,6 @@
 package be.kdg.java;
 
-import be.kdg.java.dependecy.annotations.Component;
+import be.kdg.java.dependency.annotations.Component;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.domain.game.GameId;
 import be.kdg.java.domain.game.GameRepository;

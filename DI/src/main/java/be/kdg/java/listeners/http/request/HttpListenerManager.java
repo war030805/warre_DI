@@ -4,7 +4,7 @@ import be.kdg.java.listeners.http.request.annotations.RequestBody;
 import be.kdg.java.listeners.http.annotations.RestController;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.DependencyStorage;
+import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.listeners.http.request.annotations.RequestMapping;
 import be.kdg.java.listeners.http.request.handeler.HttpFullPathHandeler;
 import be.kdg.java.listeners.http.request.handeler.HttpHandeler;

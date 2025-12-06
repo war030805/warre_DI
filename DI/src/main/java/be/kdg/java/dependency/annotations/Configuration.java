@@ -1,4 +1,4 @@
-package be.kdg.java.dependecy.annotations;
+package be.kdg.java.dependency.annotations;
 
 
 import be.kdg.java.scope.annotations.Singleton;

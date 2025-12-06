@@ -1,7 +1,7 @@
 package be.kdg.java.storage;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
-import be.kdg.java.dependecy.exceptions.UnambiguousInjectionException;
+import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
 import io.github.classgraph.ClassInfo;
 
 import java.util.ArrayList;

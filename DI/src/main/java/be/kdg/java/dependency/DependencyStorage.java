@@ -1,9 +1,9 @@
-package be.kdg.java.dependecy;
+package be.kdg.java.dependency;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.exceptions.UnambiguousInjectionException;
-import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
+import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
+import be.kdg.java.dependency.lion.LionDependencyRelations;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -42,8 +42,8 @@ public class DependencyStorage extends ConcurrentHashMap<String, Set<ComponentMa
 
     public boolean containsByMethodAndConfiguration(AutoWarredMethodInfo methodInfo, AutoWarredClassInfo configurationInfo) {
         return getAllValues().stream()
-                .filter(c -> c instanceof LionComponentDependencyRelations)
-                .map(c -> (LionComponentDependencyRelations) c)
+                .filter(c -> c instanceof LionDependencyRelations)
+                .map(c -> (LionDependencyRelations) c)
                 .anyMatch(lc ->
                         lc.configuration().getClassInfo().equals(configurationInfo) && lc.methodInfo().equals(methodInfo));
     }

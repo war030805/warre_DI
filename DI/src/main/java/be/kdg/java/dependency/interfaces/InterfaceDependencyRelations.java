@@ -1,10 +1,9 @@
-package be.kdg.java.dependecy.inteface;
+package be.kdg.java.dependency.interfaces;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.scope.Scopes;
+import be.kdg.java.dependency.ComponentMaker;
 
-public record InterfaceComponentDependencyRelations(
+public record InterfaceDependencyRelations(
         ComponentMaker parent,
         AutoWarredClassInfo interfaceClassInfo) implements ComponentMaker {
 

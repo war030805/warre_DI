@@ -1,8 +1,8 @@
-package be.kdg.java.dependecy.lazy;
+package be.kdg.java.dependency.lazy;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.dependecy.exceptions.ObjectCreationException;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.exceptions.ObjectCreationException;
 import javassist.util.proxy.MethodHandler;
 import javassist.util.proxy.ProxyFactory;
 

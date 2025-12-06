@@ -3,8 +3,8 @@ package be.kdg.java.afterAppStartUp;
 import be.kdg.java.afterAppStartUp.annotations.AfterAppStartUp;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.dependecy.DependencyStorage;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.listeners.ListenerManager;
 
 import java.util.LinkedList;

@@ -1,11 +1,11 @@
-package be.kdg.java.dependecy.annotations;
+package be.kdg.java.dependency.lion;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-@Target({ElementType.CONSTRUCTOR, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface Autowired {
+@Target(ElementType.METHOD)
+public @interface Lion {
 }

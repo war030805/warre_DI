@@ -1,4 +1,4 @@
-package be.kdg.java.dependecy;
+package be.kdg.java.dependency;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 

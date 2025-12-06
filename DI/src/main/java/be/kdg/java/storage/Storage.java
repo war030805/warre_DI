@@ -1,13 +1,13 @@
 package be.kdg.java.storage;
 
 import be.kdg.java.afterAppStartUp.AfterStartUpManager;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.dependecy.annotations.Component;
-import be.kdg.java.dependecy.annotations.Configuration;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.annotations.Component;
+import be.kdg.java.dependency.annotations.Configuration;
 import be.kdg.java.listeners.annotations.Controller;
 import be.kdg.java.scope.annotations.Singleton;
-import be.kdg.java.dependecy.DependencyCreator;
-import be.kdg.java.dependecy.DependencyStorage;
+import be.kdg.java.dependency.DependencyCreator;
+import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.listeners.ListenerManager;
 import be.kdg.java.scan.ComponentScanner;
 import io.github.classgraph.ScanResult;

@@ -1,7 +1,7 @@
 package be.kdg.java.listeners.http.request.handeler;
 
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.ComponentMaker;
+import be.kdg.java.dependency.ComponentMaker;
 import be.kdg.java.listeners.http.request.data.HttpRequest;
 import be.kdg.java.listeners.http.request.data.RequestMethod;
 import be.kdg.java.listeners.http.response.HttpResponse;

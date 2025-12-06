@@ -1,13 +1,11 @@
-package be.kdg.java.dependecy.component;
+package be.kdg.java.dependency.component;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.dependecy.exceptions.ObjectCreationException;
-import be.kdg.java.exceptions.AutoWarredException;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.exceptions.ObjectCreationException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.scope.ScopeManager;
-import be.kdg.java.scope.Scopes;
 import be.kdg.java.value.ValueStorage;
 
 import java.lang.reflect.InvocationTargetException;

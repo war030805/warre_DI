@@ -1,7 +1,7 @@
 package be.kdg.java.testClasses.listLions;
 
-import be.kdg.java.dependecy.annotations.Configuration;
-import be.kdg.java.dependecy.lion.Lion;
+import be.kdg.java.dependency.annotations.Configuration;
+import be.kdg.java.dependency.lion.Lion;
 
 @Configuration
 public class LionConf {

@@ -1,4 +1,4 @@
-package be.kdg.java.dependecy.annotations;
+package be.kdg.java.dependency.annotations;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

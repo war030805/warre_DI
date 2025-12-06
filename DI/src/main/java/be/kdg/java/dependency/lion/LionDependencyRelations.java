@@ -1,10 +1,9 @@
-package be.kdg.java.dependecy.lion;
+package be.kdg.java.dependency.lion;
 
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.dependecy.exceptions.ObjectCreationException;
-import be.kdg.java.exceptions.AutoWarredException;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.exceptions.ObjectCreationException;
 import be.kdg.java.interception.InterceptionManager;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.value.ValueStorage;
@@ -13,7 +12,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
 
-public record LionComponentDependencyRelations(
+public record LionDependencyRelations(
         AutoWarredMethodInfo methodInfo,
         List<ComponentMaker> dependencies,
         ComponentMaker configuration,
@@ -21,7 +20,7 @@ public record LionComponentDependencyRelations(
 ) implements ComponentMaker {
 
 
-    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(LionComponentDependencyRelations.class);
+    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(LionDependencyRelations.class);
 
 
     @Override

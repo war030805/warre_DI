@@ -1,4 +1,4 @@
-package be.kdg.java.dependecy.exceptions;
+package be.kdg.java.dependency.exceptions;
 
 import be.kdg.java.exceptions.AutoWarredException;
 
