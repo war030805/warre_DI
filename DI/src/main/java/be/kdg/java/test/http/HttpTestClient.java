@@ -14,10 +14,6 @@ import java.net.http.HttpClient;
 public class HttpTestClient {
     private int port;
 
-    public HttpTestClient() {
-        System.out.println();
-    }
-
     @Value(value = "server.port", defaultValue = "8080")
     public void port(int port) {
         this.port = port;

@@ -51,4 +51,9 @@ public class UserController {
     ) {
         return userService.addGameToUser(new UserId(userId), new GameId(gameId));
     }
+
+    @RequestMapping(path = "/game", method = RequestMethod.GET)
+    public List<UserWithGamesDto> getAllUsersWithGames() {
+        return userService.getAllUsersWithGames();
+    }
 }

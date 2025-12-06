@@ -59,18 +59,26 @@ public class InterfaceDependencyCreator {
     }
 
     public void makeAllInterfaceComponents() {
-        var interfaces=results.getAllInterfacesAndAnnotations();
+        var interfaces=results.getAllInterfacesAndAnnotations()
+                        .filter(c -> !c.isAnnotation());
 
         interfaces.forEach(interfaceClassInfoGitHub -> {
             var interfaceClassInfo = AutoWarredClassInfo.create(interfaceClassInfoGitHub);
             var classes=results.getClassesImplementing(interfaceClassInfo.name());
 
-            classes.stream()
-                    .map(AutoWarredClassInfo::create)
+            var components=classes.stream()
                     .filter(classInfo -> classInfo.hasAnnotation(Component.class))
-                    .forEach(classInfo -> {
-                        
-                    })
+                    .map(AutoWarredClassInfo::create)
+                    .toList();
+
+            for (var componentClassInfo: components) {
+                if (dependencyRelations.containsByInterfaceAndClass(interfaceClassInfo, componentClassInfo)) {
+                    continue;
+                }
+                var component=dependencyCreator.makeOrGetComponent(componentClassInfo.name(), new HashSet<>());
+                var interfaceComponentDependencyRelations= new InterfaceDependencyRelations(component, interfaceClassInfo);
+                dependencyRelations.put(interfaceClassInfo.name(), interfaceComponentDependencyRelations);
+            }
         });
     }
 }

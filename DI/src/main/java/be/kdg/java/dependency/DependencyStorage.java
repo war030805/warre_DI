@@ -3,9 +3,14 @@ package be.kdg.java.dependency;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
+import be.kdg.java.dependency.interfaces.InterfaceDependencyCreator;
+import be.kdg.java.dependency.interfaces.InterfaceDependencyRelations;
 import be.kdg.java.dependency.lion.LionDependencyRelations;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class DependencyStorage extends ConcurrentHashMap<String, Set<ComponentMaker>> {
@@ -46,5 +51,13 @@ public class DependencyStorage extends ConcurrentHashMap<String, Set<ComponentMa
                 .map(c -> (LionDependencyRelations) c)
                 .anyMatch(lc ->
                         lc.configuration().getClassInfo().equals(configurationInfo) && lc.methodInfo().equals(methodInfo));
+    }
+
+    public boolean containsByInterfaceAndClass(AutoWarredClassInfo interfaceClassInfo, AutoWarredClassInfo classInfo) {
+        return getAllValues().stream()
+                .filter(c -> c instanceof InterfaceDependencyRelations)
+                .map(c -> (InterfaceDependencyRelations) c)
+                .anyMatch(ic ->
+                        ic.interfaceClassInfo().equals(interfaceClassInfo) && ic.parent().getClassInfo().equals(classInfo));
     }
 }

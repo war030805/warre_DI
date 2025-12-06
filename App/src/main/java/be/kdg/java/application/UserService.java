@@ -54,4 +54,12 @@ public class UserService {
 
         return UserWithGamesDto.fromDomain(user, games);
     }
+
+    public List<UserWithGamesDto> getAllUsersWithGames() {
+        var user= userRepository.getAllUsers();
+
+        return user.stream()
+                .map(u -> UserWithGamesDto.fromDomain(u, gameService.findAllById(u.getGames())))
+                .toList();
+    }
 }
