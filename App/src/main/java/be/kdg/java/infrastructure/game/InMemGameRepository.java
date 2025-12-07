@@ -3,6 +3,7 @@ package be.kdg.java.infrastructure.game;
 import be.kdg.java.domain.game.Game;
 import be.kdg.java.domain.game.GameId;
 import be.kdg.java.domain.game.GameRepository;
+import be.kdg.java.interception.logged.annotations.Logged;
 import be.kdg.java.scope.annotations.Singleton;
 
 import java.util.List;
@@ -16,6 +17,8 @@ public class InMemGameRepository implements GameRepository {
     public InMemGameRepository() {
 
     }
+
+    @Logged
     @Override
     public void save(Game game) {
         games.put(game.getGameId(), game);

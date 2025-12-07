@@ -14,12 +14,13 @@ import java.util.Properties;
 import static be.kdg.java.parsing.data.ParseData.parseToType;
 
 public class ValueStorage {
-    private static AutoWarredLogger logger= AutoWarredLogger.getLogger(ValueStorage.class);
+    private static AutoWarredLogger logger = AutoWarredLogger.getLogger(ValueStorage.class);
     private final Properties properties = new Properties();
 
     private static ValueStorage instance;
 
-    private ValueStorage() {}
+    private ValueStorage() {
+    }
 
     public static ValueStorage getInstance() {
         if (instance == null) {
@@ -51,20 +52,24 @@ public class ValueStorage {
         classInfo.methodInfos().stream()
                 .filter(m -> m.hasAnnotation(Value.class))
                 .forEach(m -> {
-                    var valueAnn=m.method().getAnnotation(Value.class);
-                    var value=getValue(valueAnn.value());
+                    var valueAnn = m.method().getAnnotation(Value.class);
+                    var value = getValue(valueAnn.value());
 
-                    if (value== null) {
-                            value= valueAnn.defaultValue();
+                    if (value == null) {
+                        value = valueAnn.defaultValue();
                     }
 
-                    if (m.parameterInfos().size()>1) {
-                        throw new ValueException("too many parameters for "+ m.name()+ " in " + classInfo.name());
+                    if (value.isEmpty()) {
+                        throw new ValueException(String.format("Value for %s is empty", m));
+                    }
+
+                    if (m.parameterInfos().size() > 1) {
+                        throw new ValueException("too many parameters for " + m.name() + " in " + classInfo.name());
                     }
 
 
-                    var paramType=  m.method().getParameterTypes()[0];
-                    var parseValue= parseToType(value, paramType);
+                    var paramType = m.method().getParameterTypes()[0];
+                    var parseValue = parseToType(value, paramType);
 
                     try {
                         m.method().invoke(object, parseValue);

@@ -63,13 +63,19 @@ public class InterfaceDependencyCreator {
                         .filter(c -> !c.isAnnotation());
 
         interfaces.forEach(interfaceClassInfoGitHub -> {
-            var interfaceClassInfo = AutoWarredClassInfo.create(interfaceClassInfoGitHub);
-            var classes=results.getClassesImplementing(interfaceClassInfo.name());
+
+            var classes=results.getClassesImplementing(interfaceClassInfoGitHub.getName());
+
 
             var components=classes.stream()
                     .filter(classInfo -> classInfo.hasAnnotation(Component.class))
                     .map(AutoWarredClassInfo::create)
                     .toList();
+
+            if (components.isEmpty()) {
+                return;
+            }
+            var interfaceClassInfo = AutoWarredClassInfo.create(interfaceClassInfoGitHub);
 
             for (var componentClassInfo: components) {
                 if (dependencyRelations.containsByInterfaceAndClass(interfaceClassInfo, componentClassInfo)) {

@@ -22,8 +22,13 @@ public record AutoWarredParameterInfo(
         String genericType = null;
         if (methodParameterInfo.getTypeSignatureOrTypeDescriptor() instanceof ClassRefTypeSignature crts) {
             if (!crts.getTypeArguments().isEmpty()) {
-                TypeArgument arg = crts.getTypeArguments().get(0);
-                genericType = arg.getTypeSignature().toString();
+                TypeArgument arg = crts.getTypeArguments().getFirst();
+                if (arg.getTypeSignature()==null) {
+                    genericType="?";
+                } else {
+                    genericType = arg.getTypeSignature().toString();
+                }
+
             }
         }
 

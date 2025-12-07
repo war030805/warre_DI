@@ -62,4 +62,12 @@ public class UserService {
                 .map(u -> UserWithGamesDto.fromDomain(u, gameService.findAllById(u.getGames())))
                 .toList();
     }
+
+    public void addAllGamesToUser(UserId userId, List<GameId> list) {
+        var user= userRepository.findById(userId);
+        for (GameId gameId : list) {
+            user.addGame(gameService.findById(gameId));
+        }
+        userRepository.save(user);
+    }
 }

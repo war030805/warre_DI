@@ -27,7 +27,7 @@ public class UserAllGameAdder implements UserGameAdder {
 
         List<Game> games = gameService.getAllGames();
 
-        games.forEach(game -> userService.addGameToUser(user.getUserId(), game.getGameId()));
+        userService.addAllGamesToUser(user.getUserId(), games.stream().map(Game::getGameId).toList());
 
         return user.getUserId();
     }
