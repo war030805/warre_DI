@@ -1,5 +1,6 @@
 package be.kdg.java.scan;
 
+import be.kdg.java.AutoWarredApp;
 import be.kdg.java.annotations.AutoWarredApplication;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.dependency.exceptions.NotExistsException;
@@ -36,7 +37,7 @@ public abstract class ComponentScanner {
                 .enableAnnotationInfo()
                 .enableFieldInfo()
                 .enableMethodInfo()
-                .acceptPackages(packagee)
+                .acceptPackages(packagee, AutoWarredApp.class.getPackageName())
                 .scan()) {
 
             return new Storage(scanResult);
