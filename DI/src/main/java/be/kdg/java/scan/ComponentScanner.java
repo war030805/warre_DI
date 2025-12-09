@@ -2,60 +2,59 @@ package be.kdg.java.scan;
 
 import be.kdg.java.AutoWarredApp;
 import be.kdg.java.annotations.AutoWarredApplication;
-import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.dependency.exceptions.NotExistsException;
 import be.kdg.java.scan.annotations.ComponentScan;
-import be.kdg.java.storage.ComponentStorage;
 import be.kdg.java.storage.Storage;
 import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfoList;
 
-import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
-import java.util.Set;
 
 public abstract class ComponentScanner {
-
-    private static final Set<AutoWarredClassInfo> componentsScanned= new HashSet<>();
     public static Storage scanComponents(Class<?> clazz) {
-
-        var scanCom=clazz.getAnnotation(ComponentScan.class);
-        var app= clazz.getAnnotation(AutoWarredApplication.class);
-
-        if (scanCom == null && app == null) {
-            throw new NotExistsException("Component scan annotation not found");
-        }
-
-        var packagee=clazz.getPackage().getName();
-        if (scanCom!=null && !scanCom.value().isBlank()) {
-            packagee=scanCom.value();
-        }
-
-
+        var packageName=clazz.getPackage().getName();
 
         try (var scanResult = new ClassGraph()
                 .enableClassInfo()
                 .enableAnnotationInfo()
                 .enableFieldInfo()
                 .enableMethodInfo()
-                .acceptPackages(packagee, AutoWarredApp.class.getPackageName())
+                .acceptPackages(packageName, AutoWarredApp.class.getPackageName())
                 .scan()) {
 
-            return new Storage(scanResult);
+            var componentScanners=scanResult.getClassesWithAnnotation(ComponentScan.class.getName()).getStandardClasses();
+
+            var extraToScan= new LinkedList<>(scanWithComponentScannerValues(componentScanners));
+
+            extraToScan.add(packageName);
+            extraToScan.add(AutoWarredApp.class.getPackageName());
+
+            var extraToScanArray= extraToScan.toArray(String[]::new);
+
+            try (var allScanResult = new ClassGraph()
+                    .enableClassInfo()
+                    .enableAnnotationInfo()
+                    .enableFieldInfo()
+                    .enableMethodInfo()
+                    .acceptPackages(extraToScanArray)
+                    .scan()) {
+
+                return new Storage(allScanResult);
+            }
+
         }
 
     }
 
-    public static List<Storage> checkScanComponents(ComponentStorage components) {
-        var componentsToScan=components.getAllValues().stream()
+    public static List<String> scanWithComponentScannerValues(ClassInfoList componentScanners) {
+        return componentScanners
+                .stream()
                 .filter(c -> !c.hasAnnotation(AutoWarredApplication.class))
-                .filter(c -> c.hasAnnotation(ComponentScan.class))
-                .filter(c -> !componentsScanned.contains(c))
-                .toList();
-
-        componentsScanned.addAll(componentsToScan);
-
-        return componentsToScan.stream()
-                .map(c -> scanComponents(c.loadClass()))
+                .map(a -> {
+                    var componentScanAn= a.loadClass().getAnnotation(ComponentScan.class);
+                    return componentScanAn.value();
+                })
                 .toList();
     }
 }

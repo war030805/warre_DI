@@ -24,7 +24,6 @@ public class Storage {
     public Storage(ScanResult results) {
         this();
         addAll(results);
-        checkScanComponents();
         makeAllDependencies(results);
         makeSingletons();
     }
@@ -58,16 +57,6 @@ public class Storage {
         new DependencyCreator(components, configurations, dependencyRelations, results).makeAllDependencies();
     }
 
-    private void checkScanComponents() {
-        ComponentScanner.checkScanComponents(components)
-                .forEach(storage -> {
-                    components.addAll(storage.components);
-                    configurations.addAll(storage.configurations);
-                    controllers.addAll(storage.controllers);
-                    singletons.addAll(storage.singletons);
-                    dependencyRelations.putAll(storage.dependencyRelations);
-                });
-    }
     private void addAll(ScanResult results) {
         components.addAll(results.getClassesWithAnnotation(Component.class).getStandardClasses());
         configurations.addAll(results.getClassesWithAnnotation(Configuration.class).getStandardClasses());
