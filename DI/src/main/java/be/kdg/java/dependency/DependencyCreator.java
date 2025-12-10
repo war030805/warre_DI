@@ -46,6 +46,7 @@ public class DependencyCreator {
 
     public ComponentMaker makeOrGetComponent(String className, HashSet<String> namesSeen) {
         if (dependencyRelations.containsKey(className)) {
+            lionDependencyCreator.checkDoubleDependency(className);
             return dependencyRelations.getOne(className);
         }
 

@@ -323,7 +323,7 @@ public class StorageTest {
 
     @Test
     public void shouldTrowMoreThenOne() {
-        var pack="be.kdg.java.testClasses.moreThenOne";
+        var pack="be.kdg.java.testClasses.moreThenOneLion";
         try (var scan= TestHelper.scanPackage(pack)) {
             assertThrows(UnambiguousInjectionException.class, () -> new Storage(scan));
         }

@@ -1,4 +1,4 @@
-package be.kdg.java.testClasses.moreThenOne;
+package be.kdg.java.testClasses.moreThenOneLion;
 
 import be.kdg.java.dependency.annotations.Configuration;
 import be.kdg.java.dependency.lion.Lion;

@@ -3,46 +3,26 @@ package be.kdg.java.dependency;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
-import be.kdg.java.dependency.interfaces.InterfaceDependencyCreator;
 import be.kdg.java.dependency.interfaces.InterfaceDependencyRelations;
 import be.kdg.java.dependency.lion.LionDependencyRelations;
+import be.kdg.java.util.map.SetConcurrentHashMap;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
+import java.security.InvalidParameterException;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
-public class DependencyStorage extends ConcurrentHashMap<String, Set<ComponentMaker>> {
+public class DependencyStorage extends SetConcurrentHashMap<String, ComponentMaker> {
 
     public Set<ComponentMaker> put(String key, ComponentMaker componentMaker) {
-        var list= this.get(key);
-        if (list == null) {
-            list= new HashSet<>();
-        }
-        list.add(componentMaker);
-        this.put(key, list);
-        return list;
+        return this.putOne(key,componentMaker);
     }
 
+    @Override
     public ComponentMaker getOne(String key) {
-        var list= this.get(key);
-        if (list == null || list.isEmpty()) {
-            return null;
+        try {
+            return super.getOne(key);
+        } catch (InvalidParameterException e) {
+            throw new UnambiguousInjectionException(e.getMessage());
         }
-        if (list.size() > 1) {
-            throw new UnambiguousInjectionException("there are more than one maker for key " + key);
-        }
-        return list.stream()
-                .toList()
-                .getFirst();
-    }
-
-    public List<ComponentMaker> getAllValues() {
-        return values().stream()
-                .flatMap(Collection::stream)
-                .toList();
-
     }
 
     public boolean containsByMethodAndConfiguration(AutoWarredMethodInfo methodInfo, AutoWarredClassInfo configurationInfo) {
