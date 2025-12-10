@@ -6,14 +6,13 @@ import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.dependency.component.ComponentDependencyRelations;
 import be.kdg.java.dependency.exceptions.CycleException;
+import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
 import be.kdg.java.dependency.interfaces.InterfaceDependencyRelations;
 import be.kdg.java.dependency.lion.LionDependencyRelations;
 import be.kdg.java.logger.LogConfigure;
-import be.kdg.java.scan.ComponentScanner;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep1;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep2;
 import be.kdg.java.testClasses.cashInterception.TestCache1;
-import be.kdg.java.testClasses.componentscan.ComponentScanTest;
 import be.kdg.java.testClasses.interfaceDependencies.ImplementingDep1;
 import be.kdg.java.testClasses.interfaceDependencies.InterfaceTestDep1;
 import be.kdg.java.testClasses.lionDependecies.LionTestDep1;
@@ -24,7 +23,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static be.kdg.java.TestHelper.addIntercept;
-import static be.kdg.java.scan.ComponentScanner.scanComponents;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -321,6 +319,15 @@ public class StorageTest {
         try (var scan= TestHelper.scanPackage(pack)) {
             assertDoesNotThrow(() -> new Storage(scan));
         }
+    }
+
+    @Test
+    public void shouldTrowMoreThenOne() {
+        var pack="be.kdg.java.testClasses.moreThenOne";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            assertThrows(UnambiguousInjectionException.class, () -> new Storage(scan));
+        }
+
     }
 
 }
