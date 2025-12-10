@@ -1,7 +1,7 @@
 package be.kdg.java.test.http;
 
 
-import be.kdg.java.dependecy.annotations.Configuration;
+import be.kdg.java.dependency.annotations.Configuration;
 import be.kdg.java.listeners.http.MediaType;
 import be.kdg.java.listeners.http.request.data.RequestMethod;
 import be.kdg.java.value.annotations.Value;
@@ -14,11 +14,7 @@ import java.net.http.HttpClient;
 public class HttpTestClient {
     private int port;
 
-    public HttpTestClient() {
-        System.out.println();
-    }
-
-    @Value(value = "server.port", defaultValue = "8080")
+    @Value(value = "server.port", defaultValue = "8090")
     public void port(int port) {
         this.port = port;
     }

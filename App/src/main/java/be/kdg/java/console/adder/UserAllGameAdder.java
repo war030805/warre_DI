@@ -1,6 +1,6 @@
 package be.kdg.java.console.adder;
 
-import be.kdg.java.dependecy.annotations.Component;
+import be.kdg.java.dependency.annotations.Component;
 import be.kdg.java.application.GameService;
 import be.kdg.java.application.UserService;
 import be.kdg.java.domain.game.Game;
@@ -27,7 +27,7 @@ public class UserAllGameAdder implements UserGameAdder {
 
         List<Game> games = gameService.getAllGames();
 
-        games.forEach(game -> userService.addGameToUser(user.getUserId(), game.getGameId()));
+        userService.addAllGamesToUser(user.getUserId(), games.stream().map(Game::getGameId).toList());
 
         return user.getUserId();
     }

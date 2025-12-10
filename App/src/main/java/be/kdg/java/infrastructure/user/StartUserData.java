@@ -1,7 +1,7 @@
 package be.kdg.java.infrastructure.user;
 
 import be.kdg.java.afterAppStartUp.annotations.AfterAppStartUp;
-import be.kdg.java.dependecy.annotations.Component;
+import be.kdg.java.dependency.annotations.Component;
 import be.kdg.java.domain.user.User;
 
 import static be.kdg.java.domain.user.UserId.getNextId;

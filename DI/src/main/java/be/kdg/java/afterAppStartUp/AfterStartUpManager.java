@@ -3,8 +3,8 @@ package be.kdg.java.afterAppStartUp;
 import be.kdg.java.afterAppStartUp.annotations.AfterAppStartUp;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.ComponentMaker;
-import be.kdg.java.dependecy.DependencyStorage;
+import be.kdg.java.dependency.ComponentMaker;
+import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.listeners.ListenerManager;
 
 import java.util.LinkedList;
@@ -25,7 +25,7 @@ public class AfterStartUpManager {
     private static final List<AfterStartupStorage> storage = new LinkedList<>();
 
     public static void createAfterStartup(DependencyStorage dependencyRelations) {
-        dependencyRelations.values().forEach(c -> {
+        dependencyRelations.getAllValues().forEach(c -> {
             addListeners(c.getClassInfo(), dependencyRelations);
         });
     }
@@ -39,7 +39,7 @@ public class AfterStartUpManager {
 
     private static void addListener(AutoWarredMethodInfo methodInfo, AutoWarredClassInfo classInfo,
                                    DependencyStorage dependencyRelations) {
-        storage.add(new AfterStartupStorage(methodInfo, dependencyRelations.get(classInfo.name())));
+        storage.add(new AfterStartupStorage(methodInfo, dependencyRelations.getOne(classInfo.name())));
     }
 
     public static void run() {

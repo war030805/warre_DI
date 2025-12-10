@@ -1,6 +1,6 @@
 package be.kdg.java.api;
 
-import be.kdg.java.dependecy.annotations.Autowired;
+import be.kdg.java.dependency.annotations.Autowired;
 import be.kdg.java.listeners.http.request.annotations.PathVariable;
 import be.kdg.java.listeners.http.request.annotations.RequestBody;
 import be.kdg.java.listeners.http.annotations.RestController;
@@ -50,5 +50,10 @@ public class UserController {
             @PathVariable("gameId") int gameId
     ) {
         return userService.addGameToUser(new UserId(userId), new GameId(gameId));
+    }
+
+    @RequestMapping(path = "/game", method = RequestMethod.GET)
+    public List<UserWithGamesDto> getAllUsersWithGames() {
+        return userService.getAllUsersWithGames();
     }
 }

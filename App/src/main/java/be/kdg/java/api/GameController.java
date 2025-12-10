@@ -1,6 +1,6 @@
 package be.kdg.java.api;
 
-import be.kdg.java.dependecy.annotations.Autowired;
+import be.kdg.java.dependency.annotations.Autowired;
 import be.kdg.java.listeners.http.request.annotations.RequestBody;
 import be.kdg.java.listeners.http.annotations.RestController;
 import be.kdg.java.listeners.http.request.annotations.RequestMapping;

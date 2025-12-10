@@ -1,6 +1,6 @@
 package be.kdg.java.config;
 
-import be.kdg.java.dependecy.annotations.Configuration;
+import be.kdg.java.dependency.annotations.Configuration;
 import be.kdg.java.value.annotations.Value;
 
 @Configuration

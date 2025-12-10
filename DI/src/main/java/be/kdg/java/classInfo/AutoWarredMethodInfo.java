@@ -6,7 +6,6 @@ import io.github.classgraph.MethodInfo;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.List;
 
 public record AutoWarredMethodInfo(
@@ -18,21 +17,23 @@ public record AutoWarredMethodInfo(
         Class<?> returnType
 ) {
 
-    private final static AutoWarredLogger logger= AutoWarredLogger.getLogger(AutoWarredMethodInfo.class);
+    private final static AutoWarredLogger logger = AutoWarredLogger.getLogger(AutoWarredMethodInfo.class);
+
     public boolean hasAnnotation(Class<?> clazz) {
         return annotationInfoList.stream().anyMatch(annotation -> {
-            if (annotation.clazz()==null) return false;
+            if (annotation.clazz() == null) return false;
             return annotation.clazz().equals(clazz);
         });
     }
 
     public static AutoWarredMethodInfo create(MethodInfo methodInfo) {
-        return new AutoWarredMethodInfo(methodInfo.getAnnotationInfo()
-                .stream()
-                .map(AutoWarredAnnotationInfo::create)
-                .toList(),
+        return new AutoWarredMethodInfo(
+                methodInfo.getAnnotationInfo()
+                        .stream()
+                        .map(AutoWarredAnnotationInfo::create)
+                        .toList(),
                 methodInfo.getTypeSignatureOrTypeDescriptor().getResultType().toString(),
-                Arrays.stream(methodInfo.getParameterInfo()).map(AutoWarredParameterInfo::create).toList(),
+                AutoWarredParameterInfo.getParameterInfosFromMethod(methodInfo),
                 methodInfo.loadClassAndGetMethod(),
                 methodInfo.getName(),
                 methodInfo.loadClassAndGetMethod().getReturnType()

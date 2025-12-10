@@ -3,11 +3,12 @@ package be.kdg.java.storage;
 import be.kdg.java.TestHelper;
 import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
-import be.kdg.java.dependecy.DependencyStorage;
-import be.kdg.java.dependecy.component.ComponentDependencyRelations;
-import be.kdg.java.dependecy.exceptions.CycleException;
-import be.kdg.java.dependecy.inteface.InterfaceComponentDependencyRelations;
-import be.kdg.java.dependecy.lion.LionComponentDependencyRelations;
+import be.kdg.java.dependency.DependencyStorage;
+import be.kdg.java.dependency.component.ComponentDependencyRelations;
+import be.kdg.java.dependency.exceptions.CycleException;
+import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
+import be.kdg.java.dependency.interfaces.InterfaceDependencyRelations;
+import be.kdg.java.dependency.lion.LionDependencyRelations;
 import be.kdg.java.logger.LogConfigure;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep1;
 import be.kdg.java.testClasses.autoWired.AutoWiredDep2;
@@ -65,7 +66,7 @@ public class StorageTest {
             var depRelationsImplementingDep1=new ComponentDependencyRelations(List.of(),
                     AutoWarredClassInfo.create(implementingDep1));
 
-            var depRelationsInterfaceDep1 = new InterfaceComponentDependencyRelations(depRelationsImplementingDep1,
+            var depRelationsInterfaceDep1 = new InterfaceDependencyRelations(depRelationsImplementingDep1,
                     AutoWarredClassInfo.create(interfaceDep1));
 
             var depRelationsTestDep1= new ComponentDependencyRelations(List.of(depRelationsInterfaceDep1),
@@ -112,7 +113,7 @@ public class StorageTest {
             var depRelationsConf= new ComponentDependencyRelations(List.of(),AutoWarredClassInfo.create(conf));
 
             var confLionMethod= conf.getMethodInfo().getSingleMethod("testDep2");
-            var depRelationsTestDep2= new LionComponentDependencyRelations(
+            var depRelationsTestDep2= new LionDependencyRelations(
                     AutoWarredMethodInfo.create(confLionMethod),
                     List.of(),
                     depRelationsConf,
@@ -304,6 +305,29 @@ public class StorageTest {
         }
     }
 
+    @Test
+    public void shouldMakeTestWithListInterfaces() {
+        var pack="be.kdg.java.testClasses.listInterfaces";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            assertDoesNotThrow(() -> new Storage(scan));
+        }
+    }
 
+    @Test
+    public void shouldMakeTestWithListLions() {
+        var pack="be.kdg.java.testClasses.listLions";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            assertDoesNotThrow(() -> new Storage(scan));
+        }
+    }
+
+    @Test
+    public void shouldTrowMoreThenOne() {
+        var pack="be.kdg.java.testClasses.moreThenOneLion";
+        try (var scan= TestHelper.scanPackage(pack)) {
+            assertThrows(UnambiguousInjectionException.class, () -> new Storage(scan));
+        }
+
+    }
 
 }
