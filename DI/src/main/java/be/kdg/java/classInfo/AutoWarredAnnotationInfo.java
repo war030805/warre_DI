@@ -8,7 +8,7 @@ import java.util.HashMap;
 public record AutoWarredAnnotationInfo(String name, Class<?> clazz) {
 
     private static final HashMap<String, AutoWarredAnnotationInfo> autoWarredAnnotationInfoHashMap = new HashMap<>();
-    private static AutoWarredLogger logger= AutoWarredLogger.getLogger(AutoWarredAnnotationInfo.class);
+    private static final AutoWarredLogger logger= AutoWarredLogger.getLogger(AutoWarredAnnotationInfo.class);
 
     public static AutoWarredAnnotationInfo create(AnnotationInfo annotationInfo) {
         if (autoWarredAnnotationInfoHashMap.containsKey(annotationInfo.getName())) {

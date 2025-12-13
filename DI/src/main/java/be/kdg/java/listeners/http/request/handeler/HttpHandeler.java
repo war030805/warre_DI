@@ -28,7 +28,7 @@ public abstract class HttpHandeler {
 
     public abstract HttpResponse activate(HttpRequest httpRequest) throws InvocationTargetException, IllegalAccessException;
 
-    protected HttpResponse activate(Object[] args) throws InvocationTargetException, IllegalAccessException {
+    protected HttpResponse activate(Object[] args) {
         var headObject = headClass.makeObject();
 
         try {

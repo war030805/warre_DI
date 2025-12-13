@@ -24,6 +24,10 @@ public class AutoWarredApp {
     }
 
 
+    /**
+     * the start of the application
+     * @param clazz the start class
+     */
     public static void run(Class<?> clazz) {
         if (instance != null) {
             throw new StartupException("AutoWarredApp already running");

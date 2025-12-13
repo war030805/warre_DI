@@ -2,7 +2,6 @@ package be.kdg.java.scan;
 
 import be.kdg.java.AutoWarredApp;
 import be.kdg.java.annotations.AutoWarredApplication;
-import be.kdg.java.dependency.exceptions.NotExistsException;
 import be.kdg.java.scan.annotations.ComponentScan;
 import be.kdg.java.storage.Storage;
 import io.github.classgraph.ClassGraph;

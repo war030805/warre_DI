@@ -1,6 +1,5 @@
 package be.kdg.java.parsing.data;
 
-import java.util.Date;
 import java.util.UUID;
 import java.util.concurrent.*;
 
@@ -29,9 +28,6 @@ public abstract class ParseData {
             return Boolean.parseBoolean(value);
         }
 
-        if (type == Date.class) {
-            return value;
-        }
         return waitForFinal(value, type);
     }
 

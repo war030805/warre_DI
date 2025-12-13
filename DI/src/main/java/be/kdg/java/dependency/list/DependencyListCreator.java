@@ -54,16 +54,11 @@ public class DependencyListCreator {
         for (var c : configurations.getAllValues()) {
 
             var methods = c.methodInfos().stream()
-                    .filter(f -> f.hasAnnotation(Lion.class))
+                    .filter(method -> method.hasAnnotation(Lion.class))
+                    .filter(method -> method.returnTypeStr().equals(parameterInfo.genericType()))
                     .toList();
 
             for (var method : methods) {
-                var mClassName = method.returnTypeStr();
-                if (!mClassName.equals(parameterInfo.genericType())) {
-                    continue;
-                }
-
-
                 if (dependencyRelations.containsByMethodAndConfiguration(method, c)) {
                     continue;
                 }

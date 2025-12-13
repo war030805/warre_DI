@@ -32,8 +32,6 @@ public class HttpTestClient {
             }
 
 
-
-
             if (contentType != null) {
                 javaRequestBuilder.header("Content-Type", contentType.getText());
             }

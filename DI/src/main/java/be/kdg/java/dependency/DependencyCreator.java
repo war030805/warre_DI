@@ -17,9 +17,7 @@ import java.util.HashSet;
 public class DependencyCreator {
     private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(DependencyCreator.class);
     private final ComponentStorage components;
-    private final ComponentStorage configurations;
     private final DependencyStorage dependencyRelations;
-    private final ScanResult results;
 
     private final DependencyListCreator dependencyListCreator;
     private final LionDependencyCreator lionDependencyCreator;
@@ -28,9 +26,7 @@ public class DependencyCreator {
 
     public DependencyCreator(ComponentStorage components, ComponentStorage configurations, DependencyStorage dependencyRelations, ScanResult results) {
         this.components = components;
-        this.configurations = configurations;
         this.dependencyRelations = dependencyRelations;
-        this.results = results;
 
         this.dependencyListCreator = new DependencyListCreator(components, configurations, dependencyRelations, results, this);
         this.lionDependencyCreator = new LionDependencyCreator(components, configurations, dependencyRelations, results, this);

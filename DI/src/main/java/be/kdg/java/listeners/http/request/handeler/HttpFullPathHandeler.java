@@ -24,7 +24,7 @@ public class HttpFullPathHandeler extends HttpHandeler {
     }
 
     @Override
-    public HttpResponse activate(HttpRequest httpRequest) throws InvocationTargetException, IllegalAccessException {
+    public HttpResponse activate(HttpRequest httpRequest) {
         Object[] args;
 
         if (bodyParamClass ==null) {

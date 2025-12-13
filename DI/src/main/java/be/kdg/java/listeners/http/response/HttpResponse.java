@@ -23,10 +23,6 @@ public record HttpResponse(HttpStatus statusCode, Object body, MediaType content
 
 
     public String build() {
-        // 1. Content-Type bepalen
-
-
-        // 2. Body naar string
         String bodyString;
         if (body == null) {
             bodyString = "";
@@ -36,10 +32,8 @@ public record HttpResponse(HttpStatus statusCode, Object body, MediaType content
 
         byte[] bodyBytes = bodyString.getBytes(StandardCharsets.UTF_8);
 
-        // 3. Reason phrase (pas aan indien je HttpStatus.getReasonPhrase() hebt)
         String reasonPhrase = statusCode.name().replace('_', ' '); // bv. OK, NOT FOUND
 
-        // 4. Status line — LET OP SPATIE NA "HTTP/1.1"
 
         return "HTTP/1.1 " +
                 statusCode.getValue() +   // 200, 404, ...

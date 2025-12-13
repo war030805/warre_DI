@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static be.kdg.java.parsing.data.ParseData.parseToType;
+import static be.kdg.java.parsing.data.ParseData. parseToType;
 
 public class HttpPathVariableHandeler extends HttpHandeler {
 
