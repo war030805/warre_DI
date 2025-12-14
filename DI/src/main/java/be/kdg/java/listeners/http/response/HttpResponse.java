@@ -2,7 +2,6 @@ package be.kdg.java.listeners.http.response;
 
 import be.kdg.java.listeners.http.ContentTypeStorage;
 import be.kdg.java.listeners.http.MediaType;
-import be.kdg.java.parsing.json.GsonParser;
 
 import java.nio.charset.StandardCharsets;
 
@@ -36,18 +35,14 @@ public record HttpResponse(HttpStatus statusCode, Object body, MediaType content
 
 
         return "HTTP/1.1 " +
-                statusCode.getValue() +   // 200, 404, ...
+                statusCode.getValue() +
                 " " +
-                reasonPhrase +            // OK, NOT FOUND, ...
+                reasonPhrase +
+
                 "\r\n" +
 
-                // 5. Headers
                 "Content-Type: " + contentType.getText() + "\r\n" +
                 "Content-Length: " + bodyBytes.length + "\r\n" +
-                // eventueel:
-                // sb.append("Connection: close\r\n");
-
-                // 6. Lege regel scheidt headers van body
                 "\r\n" +
 
                 // 7. Body

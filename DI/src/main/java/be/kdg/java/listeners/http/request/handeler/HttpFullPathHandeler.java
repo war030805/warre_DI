@@ -7,8 +7,6 @@ import be.kdg.java.listeners.http.request.data.RequestMethod;
 import be.kdg.java.listeners.http.response.HttpResponse;
 import be.kdg.java.logger.AutoWarredLogger;
 
-import java.lang.reflect.InvocationTargetException;
-
 public class HttpFullPathHandeler extends HttpHandeler {
     private final String path;
 

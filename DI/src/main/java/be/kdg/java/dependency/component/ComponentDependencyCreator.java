@@ -6,13 +6,10 @@ import be.kdg.java.dependency.ComponentMaker;
 import be.kdg.java.dependency.DependencyCreator;
 import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.dependency.annotations.Autowired;
-import be.kdg.java.dependency.exceptions.NotExistsException;
 import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
-import be.kdg.java.dependency.interfaces.InterfaceDependencyRelations;
 import be.kdg.java.exceptions.AutoWarredException;
 import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
-import io.github.classgraph.ClassInfo;
 import io.github.classgraph.ScanResult;
 
 import java.util.HashSet;

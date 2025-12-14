@@ -18,7 +18,7 @@ public abstract class LogConfigure {
             @Override
             public synchronized void publish(LogRecord record) {
                 super.publish(record);
-                flush(); // heel belangrijk, anders zie je soms niks
+                flush();
             }
         };
         infoConsoleHandler.setLevel(Level.INFO); // INFO, WARNING, SEVERE
@@ -28,7 +28,7 @@ public abstract class LogConfigure {
             @Override
             public synchronized void publish(LogRecord record) {
                 super.publish(record);
-                flush(); // heel belangrijk, anders zie je soms niks
+                flush();
             }
         };
 
