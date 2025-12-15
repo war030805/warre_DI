@@ -9,7 +9,6 @@ public record HttpRequest(RequestMethod method, String url, MediaType contentTyp
             throw new IllegalArgumentException("Empty HTTP request");
         }
 
-        // Zoek scheiding tussen headers en body
         int sepIndex = rawRequest.indexOf("\r\n\r\n");
         int sepLen = 4;
         if (sepIndex < 0) {
@@ -47,7 +46,7 @@ public record HttpRequest(RequestMethod method, String url, MediaType contentTyp
         String contentType = null;
         String accept = null;
 
-        // Headers parsen
+
         for (int i = 1; i < lines.length; i++) {
             String line = lines[i];
             int colonIndex = line.indexOf(':');

@@ -8,16 +8,16 @@ import be.kdg.java.dependency.lazy.Lazy;
 import be.kdg.java.dependency.lazy.LazyComponentDependencyRelations;
 import be.kdg.java.dependency.lion.LionDependencyCreator;
 import be.kdg.java.dependency.list.DependencyListCreator;
-import be.kdg.java.logger.AutoWarredLogger;
 import be.kdg.java.storage.ComponentStorage;
 import io.github.classgraph.ScanResult;
 
 import java.util.HashSet;
 
 public class DependencyCreator {
-    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(DependencyCreator.class);
     private final ComponentStorage components;
+    private final ComponentStorage configurations;
     private final DependencyStorage dependencyRelations;
+    private final ScanResult results;
 
     private final DependencyListCreator dependencyListCreator;
     private final LionDependencyCreator lionDependencyCreator;
@@ -26,12 +26,14 @@ public class DependencyCreator {
 
     public DependencyCreator(ComponentStorage components, ComponentStorage configurations, DependencyStorage dependencyRelations, ScanResult results) {
         this.components = components;
+        this.configurations=configurations;
         this.dependencyRelations = dependencyRelations;
+        this.results= results;
 
-        this.dependencyListCreator = new DependencyListCreator(components, configurations, dependencyRelations, results, this);
-        this.lionDependencyCreator = new LionDependencyCreator(components, configurations, dependencyRelations, results, this);
-        this.interfaceDependencyCreator = new InterfaceDependencyCreator(components, configurations, dependencyRelations, results, this);
-        this.componentDependencyCreator = new ComponentDependencyCreator(components, configurations, dependencyRelations, results, this);
+        this.dependencyListCreator = new DependencyListCreator(this);
+        this.lionDependencyCreator = new LionDependencyCreator(this);
+        this.interfaceDependencyCreator = new InterfaceDependencyCreator(this);
+        this.componentDependencyCreator = new ComponentDependencyCreator(this);
     }
 
     public void makeAllDependencies() {
@@ -80,5 +82,22 @@ public class DependencyCreator {
             return new LazyComponentDependencyRelations(component);
         }
         return component;
+    }
+
+
+    public ComponentStorage getComponents() {
+        return components;
+    }
+
+    public ComponentStorage getConfigurations() {
+        return configurations;
+    }
+
+    public DependencyStorage getDependencyRelations() {
+        return dependencyRelations;
+    }
+
+    public ScanResult getResults() {
+        return results;
     }
 }

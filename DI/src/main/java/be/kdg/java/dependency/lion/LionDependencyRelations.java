@@ -35,7 +35,7 @@ public record LionDependencyRelations(
                 .map(ComponentMaker::loadClass)
                 .toArray(Class[]::new);
 
-        logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(args)));
+
         try {
             var confO = configuration.makeObject();
             //Method
@@ -43,7 +43,11 @@ public record LionDependencyRelations(
 
 
             ValueStorage.setValues(o,returnClass);
-            return InterceptionManager.addIntercept(o, classes, args, returnClass);
+            o= InterceptionManager.addIntercept(o, classes, args, returnClass);
+
+            logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(args)));
+
+            return o;
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new ObjectCreationException(e);
         }

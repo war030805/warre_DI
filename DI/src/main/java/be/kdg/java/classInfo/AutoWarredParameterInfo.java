@@ -1,6 +1,5 @@
 package be.kdg.java.classInfo;
 
-
 import io.github.classgraph.ClassRefTypeSignature;
 import io.github.classgraph.MethodInfo;
 import io.github.classgraph.MethodParameterInfo;

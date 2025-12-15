@@ -4,12 +4,8 @@ import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredMethodInfo;
 import be.kdg.java.dependency.ComponentMaker;
 import be.kdg.java.dependency.DependencyCreator;
-import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.dependency.exceptions.UnambiguousInjectionException;
-import be.kdg.java.logger.AutoWarredLogger;
-import be.kdg.java.storage.ComponentStorage;
 import be.kdg.java.util.map.SetConcurrentHashMap;
-import io.github.classgraph.ScanResult;
 
 import java.security.InvalidParameterException;
 import java.util.HashSet;
@@ -20,29 +16,23 @@ public class LionDependencyCreator {
 
     private final SetConcurrentHashMap<String, LionDependencyInfo> lionDependencyInfoMap = new SetConcurrentHashMap<>();
 
-    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(LionDependencyCreator.class);
-    private final ComponentStorage components;
-    private final ComponentStorage configurations;
-    private final DependencyStorage dependencyRelations;
-    private final ScanResult results;
 
     private final DependencyCreator dependencyCreator;
 
-    public LionDependencyCreator(ComponentStorage components, ComponentStorage configurations, DependencyStorage dependencyRelations, ScanResult results, DependencyCreator dependencyCreator) {
-        this.components = components;
-        this.configurations = configurations;
-        this.dependencyRelations = dependencyRelations;
-        this.results = results;
+    public LionDependencyCreator(DependencyCreator dependencyCreator) {
         this.dependencyCreator = dependencyCreator;
     }
 
     public ComponentMaker makeLionComponent(String className, HashSet<String> namesSeen) {
         var info= getOne(className);
-        return makeLionDependency(info);
+        if (info==null) {
+            return null;
+        }
+        return makeLionDependency(info, namesSeen);
     }
 
     public void makeAllLionComponents() {
-        for (var c : configurations.getAllValues()) {
+        for (var c : dependencyCreator.getConfigurations().getAllValues()) {
             c.methodInfos().stream()
                     .filter(f -> f.hasAnnotation(Lion.class))
                     .forEach(m -> {
@@ -57,27 +47,27 @@ public class LionDependencyCreator {
 
             var className = method.returnTypeStr();
 
-            if (dependencyRelations.containsKey(className)) continue;
+            if (dependencyCreator.getDependencyRelations().containsKey(className)) continue;
 
-            makeLionDependency(li);
+            makeLionDependency(li, new HashSet<>());
         }
     }
 
-    private ComponentMaker makeLionDependency(LionDependencyInfo li) {
+    private ComponentMaker makeLionDependency(LionDependencyInfo li, HashSet<String> namesSeen) {
         var method = li.methodInfo;
 
         var className = method.returnTypeStr();
 
         var dependencies = method.parameterInfos().stream()
-                .map(p -> dependencyCreator.makeOrGetComponentFromParameter(p.returnType(), new HashSet<>(), p))
+                .map(p -> dependencyCreator.makeOrGetComponentFromParameter(p.returnType(), namesSeen, p))
                 .toList();
 
-        var configuration = dependencyCreator.makeOrGetComponent(li.classInfo.name(), new HashSet<>());
+        var configuration = dependencyCreator.makeOrGetComponent(li.classInfo.name(), namesSeen);
 
-        var classInfo = AutoWarredClassInfo.create(results.getClassInfo(className));
+        var classInfo = AutoWarredClassInfo.create(dependencyCreator.getResults().getClassInfo(className));
         var lionComponentDependencyRelations = new LionDependencyRelations(method, dependencies, configuration, classInfo);
 
-        dependencyRelations.put(className, lionComponentDependencyRelations);
+        dependencyCreator.getDependencyRelations().put(className, lionComponentDependencyRelations);
 
         return lionComponentDependencyRelations;
     }

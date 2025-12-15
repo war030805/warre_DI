@@ -9,7 +9,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "username": "name",
+  "username": "gert geudens",
   "email": "email"
 }
 

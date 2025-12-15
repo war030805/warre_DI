@@ -1,13 +1,12 @@
 package be.kdg.java.console;
 
-import be.kdg.java.console.adder.UserGameAdder;
-import be.kdg.java.console.adder.UserRandomGameAdder;
-import be.kdg.java.listeners.console.annotations.ConsoleInputMapping;
-import be.kdg.java.listeners.console.annotations.ConsoleController;
 import be.kdg.java.api.dto.user.UserWithGamesDto;
-import be.kdg.java.application.GameService;
 import be.kdg.java.application.UserService;
 import be.kdg.java.console.adder.UserAllGameAdder;
+import be.kdg.java.console.adder.UserGameAdder;
+import be.kdg.java.console.adder.UserRandomGameAdder;
+import be.kdg.java.listeners.console.annotations.ConsoleController;
+import be.kdg.java.listeners.console.annotations.ConsoleInputMapping;
 import be.kdg.java.logger.AutoWarredLogger;
 
 import java.util.List;

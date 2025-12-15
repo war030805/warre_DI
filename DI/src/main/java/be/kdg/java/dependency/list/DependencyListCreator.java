@@ -4,33 +4,19 @@ import be.kdg.java.classInfo.AutoWarredClassInfo;
 import be.kdg.java.classInfo.AutoWarredParameterInfo;
 import be.kdg.java.dependency.ComponentMaker;
 import be.kdg.java.dependency.DependencyCreator;
-import be.kdg.java.dependency.DependencyStorage;
 import be.kdg.java.dependency.interfaces.InterfaceDependencyRelations;
 import be.kdg.java.dependency.lion.Lion;
 import be.kdg.java.dependency.lion.LionDependencyRelations;
-import be.kdg.java.logger.AutoWarredLogger;
-import be.kdg.java.storage.ComponentStorage;
-import io.github.classgraph.ScanResult;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
 public class DependencyListCreator {
-    private static final AutoWarredLogger logger = AutoWarredLogger.getLogger(DependencyListCreator.class);
-    private final ComponentStorage components;
-    private final ComponentStorage configurations;
-    private final DependencyStorage dependencyRelations;
-    private final ScanResult results;
-
     private final DependencyCreator dependencyCreator;
 
 
-    public DependencyListCreator(ComponentStorage components, ComponentStorage configurations, DependencyStorage dependencyRelations, ScanResult results, DependencyCreator dependencyCreator) {
-        this.components = components;
-        this.configurations = configurations;
-        this.dependencyRelations = dependencyRelations;
-        this.results = results;
+    public DependencyListCreator(DependencyCreator dependencyCreator) {
         this.dependencyCreator = dependencyCreator;
     }
 
@@ -46,12 +32,14 @@ public class DependencyListCreator {
                                                    AutoWarredParameterInfo parameterInfo) {
 
         var list = new ArrayList<ComponentMaker>();
+        var dependencyRelations= dependencyCreator.getDependencyRelations();
+        var results= dependencyCreator.getResults();
 
         if (dependencyRelations.containsKey(parameterInfo.genericType())) {
             list.addAll(dependencyRelations.get(parameterInfo.genericType()));
         }
 
-        for (var c : configurations.getAllValues()) {
+        for (var c : dependencyCreator.getConfigurations().getAllValues()) {
 
             var methods = c.methodInfos().stream()
                     .filter(method -> method.hasAnnotation(Lion.class))
@@ -81,6 +69,10 @@ public class DependencyListCreator {
 
     private List<InterfaceDependencyRelations> makeInterfaceComponents(HashSet<String> namesSeen,
                                                                        AutoWarredParameterInfo parameterInfo) {
+
+        var results= dependencyCreator.getResults();
+        var dependencyRelations= dependencyCreator.getDependencyRelations();
+
         var interfaceClassInfo = AutoWarredClassInfo.create(results.getClassInfo(parameterInfo.genericType()));
         var classes=results.getClassesImplementing(interfaceClassInfo.name());
 

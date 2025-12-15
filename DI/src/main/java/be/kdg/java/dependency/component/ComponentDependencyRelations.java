@@ -46,7 +46,7 @@ public record ComponentDependencyRelations(
 
             ScopeManager.add(o, loadClass());
 
-            logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(classes)));
+            logger.info(String.format("made component %s with dependencies %s", getName(), Arrays.toString(args)));
             return o;
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
             throw new ObjectCreationException(e);
